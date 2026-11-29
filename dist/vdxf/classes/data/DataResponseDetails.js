@@ -9,7 +9,8 @@
  * USAGE AS RESPONSE TO DIFFERENT REQUEST TYPES:
  *
  * 1. AppEncryptionRequestDetails Response:
- *    - The DataDescriptor 'data' field contains the encrypted derived seed
+ *    - The DataDescriptor contains encrypted AppEncryptionResponseDetails bytes
+ *      for the final channel address and keys, never an intermediate scope key
  *    - The requestID references the original AppEncryptionRequestDetails.requestID
  *    - Enables secure delivery of application-specific encrypted keys
  *
@@ -37,6 +38,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DataResponseDetails = void 0;
+const SerializableEntityBase_1 = require("../../../utils/types/SerializableEntityBase");
 const bn_js_1 = require("bn.js");
 const varint_1 = require("../../../utils/varint");
 const bufferutils_1 = require("../../../utils/bufferutils");
@@ -44,8 +46,9 @@ const { BufferReader, BufferWriter } = bufferutils_1.default;
 const pbaas_1 = require("../../../pbaas");
 const createHash = require("create-hash");
 const CompactAddressObject_1 = require("../CompactAddressObject");
-class DataResponseDetails {
+class DataResponseDetails extends SerializableEntityBase_1.SerializableEntityBase {
     constructor(initialData) {
+        super();
         this.flags = initialData && initialData.flags ? initialData.flags : new bn_js_1.BN("0", 10);
         if (initialData === null || initialData === void 0 ? void 0 : initialData.requestID) {
             if (!this.containsRequestID())
@@ -89,8 +92,7 @@ class DataResponseDetails {
             reader.offset = this.requestID.fromBuffer(reader.buffer, reader.offset);
         }
         this.data = new pbaas_1.DataDescriptor();
-        this.data.fromBuffer(reader.buffer, reader.offset);
-        reader.offset += this.data.getByteLength();
+        reader.offset = this.data.fromBuffer(reader.buffer, reader.offset);
         return reader.offset;
     }
     toJson() {

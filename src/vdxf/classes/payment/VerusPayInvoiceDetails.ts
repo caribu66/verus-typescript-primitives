@@ -1,3 +1,4 @@
+import { SerializableEntityBase } from '../../../utils/types/SerializableEntityBase';
 import varint from '../../../utils/varint'
 import varuint from '../../../utils/varuint'
 import bufferutils from '../../../utils/bufferutils'
@@ -41,7 +42,7 @@ export type VerusPayInvoiceDetailsJson = {
   tag?: CompactAddressObjectJson
 }
 
-export class VerusPayInvoiceDetails implements SerializableEntity {
+export class VerusPayInvoiceDetails extends SerializableEntityBase implements SerializableEntity {
   verusPayVersion: BigNumber;
 
   flags: BigNumber;
@@ -63,6 +64,7 @@ export class VerusPayInvoiceDetails implements SerializableEntity {
     acceptedsystems?: Array<string>,
     tag?: CompactXAddressObject
   }, verusPayVersion: BigNumber = VERUSPAY_VERSION_CURRENT) {
+    super();
     this.flags = VERUSPAY_VALID;
     this.amount = null;
     this.destination = null;
@@ -180,7 +182,8 @@ export class VerusPayInvoiceDetails implements SerializableEntity {
 
   isValid () {
     return (
-      !!(this.flags.and(VERUSPAY_VALID).toNumber())
+      !!(this.flags.and(VERUSPAY_VALID).toNumber()) &&
+      (!this.isTagged() || (this.tag != null && this.tag.isValid()))
     )
   }
 
@@ -203,13 +206,20 @@ export class VerusPayInvoiceDetails implements SerializableEntity {
 
   private readVarUInt(reader = new BufferReader(Buffer.alloc(0))): BigNumber {
     if (this.isGTEV4()) {
-      return new BN(reader.readCompactSize());
+      return new BN(reader.readCompactSize(false));
     } else {
       return reader.readVarInt();
     }
   }
 
+  private validateTag(): void {
+    if (this.isTagged() && (this.tag == null || !this.tag.isValid())) {
+      throw new Error("Invalid VerusPay invoice tag");
+    }
+  }
+
   getByteLength(): number {
+    this.validateTag();
     let length = 0;
 
     length += this.getVarUIntEncodingLength(this.flags);
@@ -276,12 +286,14 @@ export class VerusPayInvoiceDetails implements SerializableEntity {
     return writer.buffer;
   }
 
-  fromBuffer (buffer: Buffer, offset: number = 0, verusPayVersion: BigNumber = VERUSPAY_VERSION_CURRENT, rootSystemName: string = 'VRSC') {
+  fromBuffer (buffer: Buffer, offset: number = 0, verusPayVersion: BigNumber = VERUSPAY_VERSION_CURRENT, rootSystemName?: string) {
     const reader = new BufferReader(buffer, offset);
 
     this.verusPayVersion = verusPayVersion;
 
     this.flags = this.readVarUInt(reader);
+
+    const _rootSystemName = rootSystemName ? rootSystemName : this.isTestnet() ? "VRSCTEST" : "VRSC";
     
     if (!this.acceptsAnyAmount()) this.amount = this.readVarUInt(reader);
 
@@ -310,16 +322,17 @@ export class VerusPayInvoiceDetails implements SerializableEntity {
     }
 
     if (this.isTagged()) {
-      this.tag = new CompactXAddressObject({ type: CompactAddressObject.TYPE_X_ADDRESS, address: '', rootSystemName });
+      this.tag = new CompactXAddressObject({ type: CompactAddressObject.TYPE_X_ADDRESS, address: '', rootSystemName: _rootSystemName });
 
       reader.offset = this.tag.fromBuffer(reader.buffer, reader.offset);
+      this.validateTag();
     }
 
     return reader.offset;
   }
 
   static fromJson(data: VerusPayInvoiceDetailsJson, verusPayVersion: BigNumber = VERUSPAY_VERSION_CURRENT): VerusPayInvoiceDetails {
-    return new VerusPayInvoiceDetails({
+    const details = new VerusPayInvoiceDetails({
       flags: new BN(data.flags),
       amount: data.amount != null ? new BN(data.amount) : undefined,
       destination: data.destination != null ? typeof data.destination === 'string' ? SaplingPaymentAddress.fromAddressString(data.destination) : TransferDestination.fromJson(data.destination) : undefined,
@@ -327,11 +340,14 @@ export class VerusPayInvoiceDetails implements SerializableEntity {
       expiryheight: data.expiryheight != null ? new BN(data.expiryheight) : undefined,
       maxestimatedslippage: data.maxestimatedslippage != null ? new BN(data.maxestimatedslippage) : undefined,
       acceptedsystems: data.acceptedsystems,
-      tag: data.tag ? CompactAddressObject.fromJson(data.tag) as CompactXAddressObject : undefined
+      tag: data.tag ? CompactXAddressObject.fromCompactAddressObjectJson(data.tag) : undefined
     }, verusPayVersion)
+    details.validateTag();
+    return details;
   }
 
   toJson(): VerusPayInvoiceDetailsJson {
+    this.validateTag();
     return {
       flags: this.flags.toString(),
       amount: this.acceptsAnyAmount() ? undefined : this.amount.toString(),

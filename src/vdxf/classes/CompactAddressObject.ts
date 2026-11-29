@@ -8,12 +8,13 @@
  */
 
 import { BN } from 'bn.js';
+import { SerializableEntityBase } from '../../utils/types/SerializableEntityBase';
 import bufferutils from '../../utils/bufferutils';
 import { BigNumber } from '../../utils/types/BigNumber';
 const { BufferReader, BufferWriter } = bufferutils;
 import { SerializableEntity } from '../../utils/types/SerializableEntity';
 import varuint from '../../utils/varuint';
-import { fromBase58Check, getDataKey, toBase58Check, toIAddress, toXAddress } from "../../utils/address";
+import { decodeDestination, fromBase58Check, getDataKey, toBase58Check, toIAddress, toXAddress } from "../../utils/address";
 import { HASH160_BYTE_LENGTH, I_ADDR_VERSION, X_ADDR_VERSION } from '../../constants/vdxf';
 import { DEFAULT_VERUS_CHAINID } from '../../constants/pbaas';
 
@@ -43,7 +44,7 @@ export type CompactAddressVariantAllowedType<T extends CompactAddressVariantName
   T extends CompactAddressXVariant ? `${1 | 3}` :
   never;
 
-export class CompactAddressObject<V extends CompactAddressVariantName = CompactAddressIVariant> implements SerializableEntity {
+export class CompactAddressObject<V extends CompactAddressVariantName = CompactAddressIVariant> extends SerializableEntityBase implements SerializableEntity {
   static VERSION_INVALID = new BN(0);
   static FIRST_VERSION = new BN(1);
   static LAST_VERSION = new BN(1);
@@ -60,6 +61,7 @@ export class CompactAddressObject<V extends CompactAddressVariantName = CompactA
   nameSpace: string;
 
   constructor(data?: CompactAddressObjectInterface) {
+    super();
     this.version = data?.version || new BN(CompactAddressObject.DEFAULT_VERSION);
     this.type = (data?.type.toString() as CompactAddressVariantAllowedType<V>) || ("1" as CompactAddressVariantAllowedType<V>);
     this.address = data?.address || '';
@@ -250,7 +252,7 @@ export class CompactXAddressObject extends CompactAddressObject<CompactAddressXV
     })
   }
 
-  static fromDataKey(xaddr: string, rootSystemName: "VRSC", nameSpace?: string): CompactXAddressObject {
+  static fromDataKey(xaddr: string, rootSystemName: string = "VRSC", nameSpace?: string): CompactXAddressObject {
     return new CompactXAddressObject({
       address: xaddr,
       nameSpace: nameSpace,
@@ -263,10 +265,30 @@ export class CompactXAddressObject extends CompactAddressObject<CompactAddressXV
     return this.toXAddress();
   }
 
-  static fromCompactAddressObjectJson(json: any): CompactXAddressObject {
-    const inst = CompactAddressObject.fromJson(json);
+  isValid(): boolean {
+    try {
+      if (
+        this.version.lt(CompactAddressObject.FIRST_VERSION) ||
+        this.version.gt(CompactAddressObject.LAST_VERSION) ||
+        (!this.isFQN() && !this.isXaddress()) ||
+        typeof this.address !== "string" || this.address.trim().length === 0
+      ) return false;
 
-    return inst as CompactXAddressObject;
+      decodeDestination(this.toAddress(), X_ADDR_VERSION);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  static fromCompactAddressObjectJson(json: CompactAddressObjectJson): CompactXAddressObject {
+    return new CompactXAddressObject({
+      version: new BN(json.version),
+      type: new BN(json.type),
+      address: json.address,
+      rootSystemName: json.rootsystemname,
+      nameSpace: json.namespace
+    });
   }
 };
 

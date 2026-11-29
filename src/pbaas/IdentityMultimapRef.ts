@@ -1,3 +1,4 @@
+import { SerializableEntityBase } from '../utils/types/SerializableEntityBase';
 import varint from '../utils/varint'
 import varuint from '../utils/varuint'
 import { fromBase58Check, toBase58Check } from "../utils/address";
@@ -19,7 +20,7 @@ export interface IdentityMultimapRefJson {
   datahash?: string;
   systemid?: string;
 }
-export class IdentityMultimapRef implements SerializableEntity {
+export class IdentityMultimapRef extends SerializableEntityBase implements SerializableEntity {
   version: BigNumber;
   flags: BigNumber;
   idID: string;
@@ -37,6 +38,7 @@ export class IdentityMultimapRef implements SerializableEntity {
   static CURRENT_VERSION = new BN(1)
 
   constructor(data?) {
+    super();
 
     if (data) {
       const deprecated = ['id_ID', 'height_start', 'height_end', 'data_hash', 'system_id'].filter(k => k in data);
@@ -52,6 +54,7 @@ export class IdentityMultimapRef implements SerializableEntity {
       this.heightEnd = data.heightEnd || new BN(0);
       this.dataHash = data.dataHash || Buffer.alloc(0);
       this.systemId = data.systemId || "";
+      this.validateDataHashLength();
     }
   }
 
@@ -70,12 +73,20 @@ export class IdentityMultimapRef implements SerializableEntity {
   /** @deprecated Use systemId instead */
   get system_id(): string { return this.systemId; }
 
+  private validateDataHashLength() {
+    if (this.dataHash && this.dataHash.length !== 0 && this.dataHash.length !== HASH256_BYTE_LENGTH) {
+      throw new Error(`IdentityMultimapRef dataHash must be exactly ${HASH256_BYTE_LENGTH} bytes`);
+    }
+  }
+
   setFlags() {
+    this.validateDataHashLength();
     this.flags = this.flags.and(IdentityMultimapRef.FLAG_NO_DELETION);
-    if (this.dataHash && this.dataHash.length > 0) {
+    // The daemon omits zero uint256/uint160 values, even when supplied in JSON.
+    if (this.dataHash && this.dataHash.some(byte => byte !== 0)) {
       this.flags = this.flags.or(IdentityMultimapRef.FLAG_HAS_DATAHASH);
     }
-    if (this.systemId && this.systemId.length > 0) {
+    if (this.systemId && fromBase58Check(this.systemId).hash.some(byte => byte !== 0)) {
       this.flags = this.flags.or(IdentityMultimapRef.FLAG_HAS_SYSTEM);
     }
   }
@@ -134,18 +145,25 @@ export class IdentityMultimapRef implements SerializableEntity {
 
     if (this.flags.and(IdentityMultimapRef.FLAG_HAS_DATAHASH).gt(new BN(0))) {
       this.dataHash = reader.readSlice(32);
+    } else {
+      this.dataHash = Buffer.alloc(0);
     }
 
     if (this.flags.and(IdentityMultimapRef.FLAG_HAS_SYSTEM).gt(new BN(0))) {
       this.systemId = toBase58Check(reader.readSlice(20), I_ADDR_VERSION);
+    } else {
+      this.systemId = "";
     }
     return reader.offset;
   }
 
   isValid(): boolean {
+    const allowedFlags = IdentityMultimapRef.FLAG_NO_DELETION
+      .or(IdentityMultimapRef.FLAG_HAS_DATAHASH)
+      .or(IdentityMultimapRef.FLAG_HAS_SYSTEM);
     return this.version.gte(IdentityMultimapRef.FIRST_VERSION) &&
       this.version.lte(IdentityMultimapRef.LAST_VERSION) &&
-      this.flags.and(IdentityMultimapRef.FLAG_HAS_DATAHASH.add(IdentityMultimapRef.FLAG_HAS_SYSTEM)).eq(IdentityMultimapRef.FLAG_HAS_DATAHASH.add(IdentityMultimapRef.FLAG_HAS_SYSTEM)) &&
+      !this.flags.isNeg() && this.flags.and(allowedFlags).eq(this.flags) &&
       !(!this.idID || this.idID.length === 0) && !(!this.key || this.key.length === 0);
   }
 
@@ -158,6 +176,7 @@ export class IdentityMultimapRef implements SerializableEntity {
   }
 
   toJson() {
+    this.setFlags();
 
     let retval: IdentityMultimapRefJson = {
 
@@ -180,15 +199,25 @@ export class IdentityMultimapRef implements SerializableEntity {
   }
 
   static fromJson(data: IdentityMultimapRefJson): IdentityMultimapRef {
-    return new IdentityMultimapRef({
+    let dataHash = Buffer.alloc(0);
+    if (data.datahash != null && data.datahash !== '') {
+      if (!/^[0-9a-fA-F]{64}$/.test(data.datahash)) {
+        throw new Error(`IdentityMultimapRef datahash must be exactly ${HASH256_BYTE_LENGTH} bytes of hexadecimal data`);
+      }
+      dataHash = Buffer.from(data.datahash, 'hex').reverse();
+    }
+
+    const reference = new IdentityMultimapRef({
       version: new BN(data.version),
       flags: new BN(data.flags),
       key: data.vdxfkey,
       idID: data.identityid,
       heightStart: new BN(data.startheight),
       heightEnd: new BN(data.endheight),
-      dataHash: Buffer.from(data.datahash, 'hex').reverse(),
+      dataHash,
       systemId: data.systemid
-    })
+    });
+    reference.setFlags();
+    return reference;
   }
 }

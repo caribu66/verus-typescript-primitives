@@ -35,8 +35,9 @@ declare class BufferReader {
     readUInt32(): number;
     readUInt64(): number;
     readInt64(): BigNumber;
-    readCompactSize(): number;
-    readVarInt(): import("bn.js");
+    readCompactSize(rangeCheck?: boolean): number;
+    /** Bound protocol fields during decoding; maxBits counts nonnegative value bits. */
+    readVarInt(maxBits?: number): import("bn.js");
     readSlice(n: number): Buffer<ArrayBuffer>;
     readVarSlice(): Buffer<ArrayBuffer>;
     readVector(): any[];

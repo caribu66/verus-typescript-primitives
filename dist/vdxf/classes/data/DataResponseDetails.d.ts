@@ -8,7 +8,8 @@
  * USAGE AS RESPONSE TO DIFFERENT REQUEST TYPES:
  *
  * 1. AppEncryptionRequestDetails Response:
- *    - The DataDescriptor 'data' field contains the encrypted derived seed
+ *    - The DataDescriptor contains encrypted AppEncryptionResponseDetails bytes
+ *      for the final channel address and keys, never an intermediate scope key
  *    - The requestID references the original AppEncryptionRequestDetails.requestID
  *    - Enables secure delivery of application-specific encrypted keys
  *
@@ -35,6 +36,7 @@
  * - Response validation and integrity checking via SHA-256 is required
  */
 import { BigNumber } from '../../../utils/types/BigNumber';
+import { SerializableEntityBase } from '../../../utils/types/SerializableEntityBase';
 import { SerializableEntity } from '../../../utils/types/SerializableEntity';
 import { DataDescriptor, DataDescriptorJson } from '../../../pbaas';
 import { CompactAddressObjectJson, CompactIAddressObject } from '../CompactAddressObject';
@@ -48,7 +50,7 @@ export interface DataResponseDetailsJson {
     requestid?: CompactAddressObjectJson;
     data: DataDescriptorJson;
 }
-export declare class DataResponseDetails implements SerializableEntity {
+export declare class DataResponseDetails extends SerializableEntityBase implements SerializableEntity {
     flags?: BigNumber;
     requestID?: CompactIAddressObject;
     data: DataDescriptor;

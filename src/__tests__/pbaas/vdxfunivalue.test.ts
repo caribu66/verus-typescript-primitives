@@ -38,7 +38,7 @@ describe('Encodes and decodes VdxfUniValue', () => {
     const vFromBuf = new VdxfUniValue();
 
     vFromBuf.fromBuffer(v.toBuffer(), 0);
-    vFromBuf.fromBuffer(v.toBuffer(), 0);
+    expect(() => vFromBuf.fromBuffer(v.toBuffer(), 0)).toThrow("Deserialization already attempted");
 
     expect(vFromBuf.toBuffer().toString('hex')).toBe(v.toBuffer().toString('hex'));
     expect(VdxfUniValue.fromJson(v.toJson()).toBuffer().toString('hex')).toBe(vFromBuf.toBuffer().toString('hex'));
@@ -232,7 +232,9 @@ describe('Encodes and decodes VdxfUniValue', () => {
     const byteVectorData = 'ae377010192abb2513f705519f62066046e63acc0111103cc8db378593b7a6d32883a3948bb1d0'
     const vectorObject = new VdxfUniValue();
     vectorObject.fromBuffer(Buffer.from(byteVectorData, 'hex'));
-    expect(vectorObject.values[0]).toStrictEqual(jsonData.find(item => item[VDXF_Data.DataByteVectorKey.vdxfid] != undefined));
+    expect(vectorObject.values[0][VDXF_Data.DataByteVectorKey.vdxfid]).toEqual(
+      Buffer.from('3cc8db378593b7a6d32883a3948bb1d0', 'hex')
+    );
     expect(vectorObject.toBuffer().toString('hex')).toBe(byteVectorData);
     expect(byteVectorData).toBe(VdxfUniValue.fromJson({ "iKMhRLX1JHQihVZx2t2pAWW2uzmK6AzwW3": "3cc8db378593b7a6d32883a3948bb1d0" }).toBuffer().toString('hex'));
 
@@ -315,9 +317,9 @@ describe('Encodes and decodes VdxfUniValue', () => {
     const urldata = 'd6ae5ac0571b22d161261b87c748f6e0aee0334d01140202001068747470733a2f2f76657275732e696f'
     const urlObject = new VdxfUniValue();
     urlObject.fromBuffer(Buffer.from(urldata, 'hex'));
-    expect(urlObject.toJson()).toStrictEqual(jsonData[14]);
+    expect(() => urlObject.toJson()).toThrow('only version 1');
     expect(urlObject.toBuffer().toString('hex')).toBe(urldata);
-    expect(urldata).toBe(VdxfUniValue.fromJson(jsonData[14]).toBuffer().toString('hex'));
+    expect(() => VdxfUniValue.fromJson(jsonData[14])).toThrow('only version 1');
 
     //Credential
     const credentialdata = '6d7401412e7ee923567eb8ac2d9f0c7102c2fb090151010101f503c4f232c4599167a02357c25b75d5ad3ff0177b226e616d65223a2254657374204163636f756e74227d1a7b2261646472657373223a22546573742041646472657373227d074c6162656c2031'
@@ -330,6 +332,45 @@ describe('Encodes and decodes VdxfUniValue', () => {
 
   });
 
+});
+
+describe.each([
+  ['VdxfUniValue', (json: VdxfUniValueJson) => VdxfUniValue.fromJson(json)],
+  ['FqnVdxfUniValue', (json: VdxfUniValueJson) => FqnVdxfUniValue.fromJson(json)],
+])('%s fixed-size integer JSON serialization', (_name, fromJson) => {
+  test.each([
+    [VDXF_Data.DataInt16Key.vdxfid, -123, '85ff'],
+    [VDXF_Data.DataUint16Key.vdxfid, 123, '7b00'],
+    [VDXF_Data.DataInt32Key.vdxfid, -123456, 'c01dfeff'],
+    [VDXF_Data.DataUint32Key.vdxfid, 4000000000, '00286bee'],
+    // Use a decimal string so the value is not rounded through JavaScript's
+    // Number type before it reaches the serializer.
+    [VDXF_Data.DataInt64Key.vdxfid, '9007199254740993', '0100000000002000'],
+  ])('serializes %s from daemon-compatible JSON', (key, jsonValue, expectedHex) => {
+    const value = fromJson({ [key]: jsonValue } as VdxfUniValueJson);
+
+    expect(value.toBuffer().toString('hex')).toBe(expectedHex);
+    expect(value.toJson()).toEqual({ [key]: String(jsonValue) });
+  });
+});
+
+describe('VdxfUniValue uint256 JSON serialization', () => {
+  test('writes the daemon-compatible 32 raw little-endian bytes', () => {
+    const hashHex = Array.from(
+      { length: 32 },
+      (_, index) => index.toString(16).padStart(2, '0'),
+    ).join('');
+    const expectedHex = Buffer.from(hashHex, 'hex').reverse().toString('hex');
+    const value = VdxfUniValue.fromJson({
+      [VDXF_Data.DataUint256Key.vdxfid]: hashHex,
+    });
+
+    expect(value.getByteLength()).toBe(32);
+    expect(value.toBuffer().toString('hex')).toBe(expectedHex);
+    expect(value.toJson()).toEqual({
+      [VDXF_Data.DataUint256Key.vdxfid]: hashHex,
+    });
+  });
 });
 
 describe('VdxfUniValue FQN key support', () => {
@@ -567,7 +608,7 @@ describe('FqnVdxfUniValue', () => {
   // Tests for lines 800 (DataByteKey: value as Buffer) and 839 (DataUint256Key: value as Buffer)
   describe('FqnVdxfUniValue DataByteKey and DataUint256Key serialization', () => {
     test('DataByteKey fromJson stores Buffer and toBuffer writes 1 raw byte', () => {
-      const uni = FqnVdxfUniValue.fromJson({ [VDXF_Data.DataByteKeyName]: "ff" });
+      const uni = FqnVdxfUniValue.fromJson({ [VDXF_Data.DataByteKeyName]: 255 });
 
       // getByteLength says 1; toBuffer writes 1 byte via writeSlice (no varuint prefix)
       expect(uni.getByteLength()).toBe(1);
@@ -575,14 +616,14 @@ describe('FqnVdxfUniValue', () => {
     });
 
     test('DataByteKey JSON round-trip preserves value', () => {
-      const uni = FqnVdxfUniValue.fromJson({ [VDXF_Data.DataByteKeyName]: "ab" });
+      const uni = FqnVdxfUniValue.fromJson({ [VDXF_Data.DataByteKeyName]: 171 });
       const json = uni.toJson() as any;
 
-      expect(json[VDXF_Data.DataByteKeyName]).toBe('ab');
+      expect(json[VDXF_Data.DataByteKeyName]).toBe(171);
     });
 
     test('DataByteKey toBuffer does not mutate the stored Buffer', () => {
-      const uni = FqnVdxfUniValue.fromJson({ [VDXF_Data.DataByteKeyName]: "cd" });
+      const uni = FqnVdxfUniValue.fromJson({ [VDXF_Data.DataByteKeyName]: 205 });
       uni.toBuffer();
       // Second call must produce the same result
       expect(uni.toBuffer().toString('hex')).toBe('cd');
@@ -596,7 +637,7 @@ describe('FqnVdxfUniValue', () => {
       expect(uni.getByteLength()).toBe(32);
     });
 
-    test('DataUint256Key toBuffer writes reversed hash preceded by a varuint length prefix', () => {
+    test('DataUint256Key toBuffer writes the reversed hash without a varuint length prefix', () => {
       const hashHex = 'aa'.repeat(32);
       const uni = FqnVdxfUniValue.fromJson({ [VDXF_Data.DataUint256KeyName]: hashHex });
 
@@ -604,14 +645,10 @@ describe('FqnVdxfUniValue', () => {
     });
 
     test('DataUint256Key toBuffer does not mutate the stored Buffer (no in-place reverse)', () => {
-      // The refactor changed .reverse() to Buffer.from(oneHash).reverse() to avoid
-      // mutating the value stored in _kvValues. We verify the stored value is unchanged
-      // by checking toJson() still returns the original hex after a toBuffer() call.
-      // If this test is changed to not throw once getByteLength is fixed, also add this check.
       const hashHex = 'bb'.repeat(32);
       const uni = FqnVdxfUniValue.fromJson({ [VDXF_Data.DataUint256KeyName]: hashHex });
-      // toBuffer currently throws due to getByteLength/writeVarSlice mismatch;
-      // toJson() must still work correctly regardless.
+
+      uni.toBuffer();
       const json = uni.toJson() as any;
       expect(json[VDXF_Data.DataUint256KeyName]).toBe(hashHex);
     });

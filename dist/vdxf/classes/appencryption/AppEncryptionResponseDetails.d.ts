@@ -1,9 +1,14 @@
+import { SerializableEntityBase } from '../../../utils/types/SerializableEntityBase';
 import { BigNumber } from '../../../utils/types/BigNumber';
 import { SerializableEntity } from '../../../utils/types/SerializableEntity';
 import { SaplingPaymentAddress } from '../../../pbaas';
 import { SaplingExtendedSpendingKey } from '../../../pbaas/SaplingExtendedSpendingKey';
 import { SaplingExtendedViewingKey } from '../../../pbaas/SaplingExtendedViewingKey';
 import { CompactAddressObjectJson, CompactIAddressObject } from '../CompactAddressObject';
+/**
+ * Final channel address and keys. When the request includes derivationID, these
+ * are the second derivation's results; the intermediate app scope key is private.
+ */
 export interface AppEncryptionResponseDetailsInterface {
     version: BigNumber;
     flags?: BigNumber;
@@ -22,7 +27,7 @@ export interface AppEncryptionResponseDetailsJson {
     address: string;
     extendedspendingkey?: string;
 }
-export declare class AppEncryptionResponseDetails implements SerializableEntity {
+export declare class AppEncryptionResponseDetails extends SerializableEntityBase implements SerializableEntity {
     version: BigNumber;
     flags: BigNumber;
     requestID?: CompactIAddressObject;

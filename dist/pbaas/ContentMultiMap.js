@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FqnContentMultiMap = exports.ContentMultiMap = exports.KvContent = void 0;
 exports.isKvValueArrayItemVdxfUniValueJson = isKvValueArrayItemVdxfUniValueJson;
+const SerializableEntityBase_1 = require("../utils/types/SerializableEntityBase");
 const varuint_1 = require("../utils/varuint");
 const bufferutils_1 = require("../utils/bufferutils");
 const address_1 = require("../utils/address");
@@ -30,8 +31,9 @@ function isKvValueArrayItemVdxfUniValueJson(x) {
 class KvContent extends KvMap_1.KvMap {
 }
 exports.KvContent = KvContent;
-class ContentMultiMap {
+class ContentMultiMap extends SerializableEntityBase_1.SerializableEntityBase {
     constructor(data) {
+        super();
         if (data === null || data === void 0 ? void 0 : data.kvContent)
             this.kvContent = data.kvContent;
     }
@@ -66,7 +68,10 @@ class ContentMultiMap {
     toBuffer() {
         const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.kvContent.size);
-        for (const [key, value] of this.kvContent.entries()) {
+        // CIdentity groups its std::multimap by sorted raw uint160 keys.
+        // Sort a copy so canonical serialization does not mutate caller data.
+        const entries = Array.from(this.kvContent.entries()).sort(([left], [right]) => (0, address_1.fromBase58Check)(left.toIAddress()).hash.compare((0, address_1.fromBase58Check)(right.toIAddress()).hash));
+        for (const [key, value] of entries) {
             writer.writeSlice((0, address_1.fromBase58Check)(key.toIAddress()).hash);
             if (Array.isArray(value)) {
                 writer.writeCompactSize(value.length);

@@ -10,14 +10,16 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CompactIAddressObject = exports.CompactXAddressObject = exports.CompactAddressObject = void 0;
 const bn_js_1 = require("bn.js");
+const SerializableEntityBase_1 = require("../../utils/types/SerializableEntityBase");
 const bufferutils_1 = require("../../utils/bufferutils");
 const { BufferReader, BufferWriter } = bufferutils_1.default;
 const varuint_1 = require("../../utils/varuint");
 const address_1 = require("../../utils/address");
 const vdxf_1 = require("../../constants/vdxf");
 const pbaas_1 = require("../../constants/pbaas");
-class CompactAddressObject {
+class CompactAddressObject extends SerializableEntityBase_1.SerializableEntityBase {
     constructor(data) {
+        super();
         this.version = (data === null || data === void 0 ? void 0 : data.version) || new bn_js_1.BN(CompactAddressObject.DEFAULT_VERSION);
         this.type = (data === null || data === void 0 ? void 0 : data.type.toString()) || "1";
         this.address = (data === null || data === void 0 ? void 0 : data.address) || '';
@@ -197,7 +199,7 @@ class CompactXAddressObject extends CompactAddressObject {
             type: CompactAddressObject.TYPE_X_ADDRESS
         });
     }
-    static fromDataKey(xaddr, rootSystemName, nameSpace) {
+    static fromDataKey(xaddr, rootSystemName = "VRSC", nameSpace) {
         return new CompactXAddressObject({
             address: xaddr,
             nameSpace: nameSpace,
@@ -208,9 +210,28 @@ class CompactXAddressObject extends CompactAddressObject {
     toAddress() {
         return this.toXAddress();
     }
+    isValid() {
+        try {
+            if (this.version.lt(CompactAddressObject.FIRST_VERSION) ||
+                this.version.gt(CompactAddressObject.LAST_VERSION) ||
+                (!this.isFQN() && !this.isXaddress()) ||
+                typeof this.address !== "string" || this.address.trim().length === 0)
+                return false;
+            (0, address_1.decodeDestination)(this.toAddress(), vdxf_1.X_ADDR_VERSION);
+            return true;
+        }
+        catch (_a) {
+            return false;
+        }
+    }
     static fromCompactAddressObjectJson(json) {
-        const inst = CompactAddressObject.fromJson(json);
-        return inst;
+        return new CompactXAddressObject({
+            version: new bn_js_1.BN(json.version),
+            type: new bn_js_1.BN(json.type),
+            address: json.address,
+            rootSystemName: json.rootsystemname,
+            nameSpace: json.namespace
+        });
     }
 }
 exports.CompactXAddressObject = CompactXAddressObject;

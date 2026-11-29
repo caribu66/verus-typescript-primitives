@@ -1,3 +1,4 @@
+import { SerializableEntityBase } from '../utils/types/SerializableEntityBase';
 import { BigNumber } from '../utils/types/BigNumber';
 import { SerializableEntity } from '../utils/types/SerializableEntity';
 import { CurrencyValueMap } from './CurrencyValueMap';
@@ -16,7 +17,7 @@ export declare const VDXF_UNI_VALUE_VERSION_INVALID: import("bn.js");
 export declare const VDXF_UNI_VALUE_VERSION_CURRENT: import("bn.js");
 export type VdxfUniType = string | Buffer | BigNumber | CurrencyValueMap | Rating | TransferDestination | ContentMultiMapRemove | CrossChainDataRef | SignatureData | DataDescriptor | MMRDescriptor | URLRef | IdentityMultimapRef | Credential;
 export interface VdxfUniValueInterface {
-    [key: string]: string | number | RatingJson | TransferDestinationJson | ContentMultiMapRemoveJson | CrossChainDataRefJson | SignatureJsonDataInterface | DataDescriptorJson | MMRDescriptorJson | VdxfUniValueInterface;
+    [key: string]: string | number | RatingJson | TransferDestinationJson | ContentMultiMapRemoveJson | CrossChainDataRefJson | SignatureJsonDataInterface | DataDescriptorJson | MMRDescriptorJson | VdxfUniValueInterface | undefined;
     serializedhex?: string;
     serializedbase64?: string;
     message?: string;
@@ -24,7 +25,7 @@ export interface VdxfUniValueInterface {
 export type VdxfUniValueJson = string | VdxfUniValueInterface;
 export type VdxfUniValueJsonArray = Array<VdxfUniValueJson>;
 export type JsonSerializableObject = CurrencyValueMap | Rating | TransferDestination | ContentMultiMapRemove | CrossChainDataRef | SignatureData | DataDescriptor | MMRDescriptor | Credential;
-export declare class VdxfUniValue implements SerializableEntity {
+export declare class VdxfUniValue extends SerializableEntityBase implements SerializableEntity {
     private _values;
     version: BigNumber;
     get values(): Array<{
@@ -42,8 +43,13 @@ export declare class VdxfUniValue implements SerializableEntity {
     getByteLength(): number;
     toBuffer(): Buffer;
     fromBuffer(buffer: Buffer, offset?: number): number;
+    /** Parse the supported lossless daemon JSON representation. */
     static fromJson(obj: any): VdxfUniValue;
+    /** Explicit RPC spelling of the same JSON contract. */
+    static fromDaemonJson(obj: any): VdxfUniValue;
     toJson(): VdxfUniValueJsonArray | VdxfUniValueJson;
+    /** Explicit RPC spelling of the same JSON contract. */
+    toDaemonJson(): VdxfUniValueJsonArray | VdxfUniValueJson;
 }
 /**
  * FqnVdxfUniValue is a VdxfUniValue variant used exclusively within FqnContentMultiMap.
@@ -77,6 +83,6 @@ export declare class FqnVdxfUniValue extends VdxfUniValue {
     getByteLength(): number;
     toBuffer(): Buffer;
     fromBuffer(buffer: Buffer, offset?: number): number;
-    static fromJson(obj: VdxfUniValueJson | VdxfUniValueJson[]): FqnVdxfUniValue;
+    static fromJson(obj: any): FqnVdxfUniValue;
     toJson(): VdxfUniValueJsonArray | VdxfUniValueJson;
 }

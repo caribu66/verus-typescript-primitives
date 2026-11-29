@@ -11,7 +11,8 @@
  * USAGE AS RESPONSE TO DIFFERENT REQUEST TYPES:
  * 
  * 1. AppEncryptionRequestDetails Response:
- *    - The DataDescriptor 'data' field contains the encrypted derived seed
+ *    - The DataDescriptor contains encrypted AppEncryptionResponseDetails bytes
+ *      for the final channel address and keys, never an intermediate scope key
  *    - The requestID references the original AppEncryptionRequestDetails.requestID
  *    - Enables secure delivery of application-specific encrypted keys
  * 
@@ -39,6 +40,7 @@
  */
 
 import { BigNumber } from '../../../utils/types/BigNumber';
+import { SerializableEntityBase } from '../../../utils/types/SerializableEntityBase';
 import { BN } from 'bn.js';
 import varint from '../../../utils/varint';
 import bufferutils from '../../../utils/bufferutils';
@@ -60,7 +62,7 @@ export interface DataResponseDetailsJson {
   data: DataDescriptorJson;   
 }
 
-export class DataResponseDetails implements SerializableEntity {
+export class DataResponseDetails extends SerializableEntityBase implements SerializableEntity {
   flags?: BigNumber;
   requestID?: CompactIAddressObject;              // ID of request, to be referenced in response
   data: DataDescriptor;    
@@ -68,6 +70,7 @@ export class DataResponseDetails implements SerializableEntity {
   static FLAG_HAS_REQUEST_ID = new BN(1, 10);
 
   constructor (initialData?: DataResponseDetailsInterface) {
+    super();
     this.flags = initialData && initialData.flags ? initialData.flags : new BN("0", 10);
 
     if (initialData?.requestID) {
@@ -130,8 +133,7 @@ export class DataResponseDetails implements SerializableEntity {
     }
 
     this.data = new DataDescriptor();
-    this.data.fromBuffer(reader.buffer, reader.offset);
-    reader.offset += this.data.getByteLength();
+    reader.offset = this.data.fromBuffer(reader.buffer, reader.offset);
 
     return reader.offset;
   }
