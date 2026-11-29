@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { SerializableEntity } from "../../../utils/types/SerializableEntity";
 import { GenericEnvelope, GenericEnvelopeInterface, GenericEnvelopeJson, GenericRequestHandlerIdentifier } from "../envelope/GenericEnvelope";
 import { BigNumber } from '../../../utils/types/BigNumber';

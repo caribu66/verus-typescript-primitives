@@ -6,7 +6,6 @@
  * or as an identity address (iaddress) or as an x address (tag/index). The class includes methods for serialization, deserialization,
  * and validation of the compact id object.
  */
-import { Buffer } from 'buffer';
 import { BigNumber } from '../../utils/types/BigNumber';
 import { SerializableEntity } from '../../utils/types/SerializableEntity';
 export interface CompactAddressObjectJson {

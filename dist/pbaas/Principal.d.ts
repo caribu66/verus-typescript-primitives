@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { BigNumber } from '../utils/types/BigNumber';
 import { KeyID } from './KeyID';
 import { SerializableEntity } from '../utils/types/SerializableEntity';

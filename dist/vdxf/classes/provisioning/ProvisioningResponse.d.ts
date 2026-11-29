@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { VerusIDSignatureInterface } from "../../";
 import { ProvisioningDecisionInterface } from "./ProvisioningDecision";
 import { Response } from "../Response";

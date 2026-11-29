@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { SerializableDataEntity } from "../../../utils/types/SerializableEntity";
 import { OrdinalVDXFObjectInterfaceTemplate, OrdinalVDXFObjectJsonTemplate } from "./OrdinalVDXFObject";
 import { MarketplaceCloseOfferRequestDetails, MarketplaceCloseOfferRequestDetailsJson } from "../request/MarketplaceCloseOfferRequestDetails";

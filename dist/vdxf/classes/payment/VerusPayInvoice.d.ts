@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { VDXFObject, VerusIDSignature, VerusIDSignatureInterface, VerusIDSignatureJson } from "../../";
 import { VerusPayInvoiceDetails, VerusPayInvoiceDetailsJson } from "./VerusPayInvoiceDetails";
 import { BigNumber } from "../../../utils/types/BigNumber";

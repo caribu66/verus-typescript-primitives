@@ -2,7 +2,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.decodeEthDestination = exports.decodeDestination = exports.toXAddress = exports.toIAddress = exports.fqnToParentAddress = exports.fqnToParentFqn = exports.fqnToAddress = exports.nameAndParentAddrToIAddr = exports.nameAndParentAddrToAddr = exports.toBase58Check = exports.fromBase58Check = void 0;
 exports.getDataKey = getDataKey;
-const buffer_1 = require("buffer");
 const pbaas_1 = require("../constants/pbaas");
 const vdxf_1 = require("../constants/vdxf");
 const hash_1 = require("./hash");
@@ -21,7 +20,7 @@ const fromBase58Check = (address) => {
     var hash = payload.slice(offset);
     // Turn hash to buffer with Buffer.from due to strange bug where certain JS engines
     // don't keep hash a buffer
-    return { version: version, hash: buffer_1.Buffer.from(hash) };
+    return { version: version, hash: Buffer.from(hash) };
 };
 exports.fromBase58Check = fromBase58Check;
 const toBase58Check = (hash, version) => {
@@ -30,7 +29,7 @@ const toBase58Check = (hash, version) => {
     var multibyte = version > 0xff;
     var size = multibyte ? 22 : 21;
     var offset = multibyte ? 2 : 1;
-    var payload = buffer_1.Buffer.allocUnsafe(size);
+    var payload = Buffer.allocUnsafe(size);
     multibyte
         ? payload.writeUInt16BE(version, 0)
         : payload.writeUInt8(version, 0);
@@ -40,7 +39,7 @@ const toBase58Check = (hash, version) => {
 exports.toBase58Check = toBase58Check;
 const nameAndParentAddrToAddr = (name, parentIAddr, version = vdxf_1.I_ADDR_VERSION) => {
     let idHash;
-    const nameBuffer = buffer_1.Buffer.from((0, tolower_1.toLowerCaseCLocale)(name), "utf8");
+    const nameBuffer = Buffer.from((0, tolower_1.toLowerCaseCLocale)(name), "utf8");
     if (parentIAddr == null) {
         idHash = (0, hash_1.hash)(nameBuffer);
     }
@@ -69,7 +68,7 @@ const fqnToAddress = (fullyqualifiedname, rootSystemName = "", version = vdxf_1.
     let Parent;
     for (let i = splitFqnDot.length - 1; i >= 0; i--) {
         let idHash;
-        const parentName = buffer_1.Buffer.from((0, tolower_1.toLowerCaseCLocale)(splitFqnDot[i]), "utf8");
+        const parentName = Buffer.from((0, tolower_1.toLowerCaseCLocale)(splitFqnDot[i]), "utf8");
         if (parentName.length > 0) {
             if (Parent == null) {
                 idHash = (0, hash_1.hash)(parentName);
@@ -82,7 +81,7 @@ const fqnToAddress = (fullyqualifiedname, rootSystemName = "", version = vdxf_1.
         }
     }
     let idHash;
-    const nameBuffer = buffer_1.Buffer.from((0, tolower_1.toLowerCaseCLocale)(name), "utf8");
+    const nameBuffer = Buffer.from((0, tolower_1.toLowerCaseCLocale)(name), "utf8");
     if (Parent == null) {
         idHash = (0, hash_1.hash)(nameBuffer);
     }
@@ -237,7 +236,7 @@ function cleanName(name, parent, removeDuals = false, verusChainName = pbaas_1.D
     }
     // Build up the parent hash from right to left
     for (let i = subNames.length - 1; i > 0; i--) {
-        const parentNameStr = buffer_1.Buffer.from((0, tolower_1.toLowerCaseCLocale)(subNames[i]), 'utf8');
+        const parentNameStr = Buffer.from((0, tolower_1.toLowerCaseCLocale)(subNames[i]), 'utf8');
         let idHash;
         if (!newParent) {
             idHash = (0, hash_1.hash)(parentNameStr); // Hash from a string
@@ -291,6 +290,6 @@ const decodeEthDestination = (destination) => {
     if (destination.length !== 40) {
         throw new Error("Invalid Ethereum address: " + destination);
     }
-    return buffer_1.Buffer.from(destination, "hex");
+    return Buffer.from(destination, "hex");
 };
 exports.decodeEthDestination = decodeEthDestination;

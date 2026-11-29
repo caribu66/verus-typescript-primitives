@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { VDXFObject } from "../../";
 export declare class SignedSessionObjectData extends VDXFObject {
     session_id: string;

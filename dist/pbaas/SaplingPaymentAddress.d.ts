@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { SerializableEntity } from '../utils/types/SerializableEntity';
 export declare class SaplingPaymentAddress implements SerializableEntity {
     d: Buffer;

@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { Identity, IDENTITY_FLAG_TOKENIZED_CONTROL } from "../../../pbaas/Identity";
 import { OptCCParams } from "../../../pbaas/OptCCParams";
 import { IdentityScript } from "../../../pbaas/transaction/IdentityScript";

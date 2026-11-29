@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.OptCCParams = void 0;
-const buffer_1 = require("buffer");
 const bscript = require("../utils/script");
 const evals_1 = require("../utils/evals");
 const varuint_1 = require("../utils/varuint");
@@ -115,10 +114,10 @@ class OptCCParams {
                 (this.evalCode.lte(new bn_js_1.BN(26)) && this.m.lte(this.n))));
     }
     static fromChunk(chunk) {
-        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(varuint_1.default.encodingLength(chunk.length)), 0);
+        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(varuint_1.default.encodingLength(chunk.length)), 0);
         writer.writeCompactSize(chunk.length);
         const params = new OptCCParams();
-        params.fromBuffer(buffer_1.Buffer.concat([writer.buffer, chunk]));
+        params.fromBuffer(Buffer.concat([writer.buffer, chunk]));
         return params;
     }
     toChunk() {
@@ -129,7 +128,7 @@ class OptCCParams {
         const scriptInVector = reader.readVarSlice();
         const chunks = bscript.decompile(scriptInVector);
         const firstChunk = chunks[0];
-        if (!buffer_1.Buffer.isBuffer(firstChunk)) {
+        if (!Buffer.isBuffer(firstChunk)) {
             throw new Error('invalid first chunk date type');
         }
         if (firstChunk.length !== 4) {
@@ -158,20 +157,20 @@ class OptCCParams {
         let loop;
         for (loop = 1; this.version && loop < limit.toNumber(); loop++) {
             const currChunk = chunks[loop];
-            if (buffer_1.Buffer.isBuffer(currChunk)) {
+            if (Buffer.isBuffer(currChunk)) {
                 const oneDest = TxDestination_1.TxDestination.fromChunk(currChunk);
                 this.destinations.push(oneDest);
             }
         }
         for (; this.version && loop < chunks.length; loop++) {
             const currChunk = chunks[loop];
-            if (buffer_1.Buffer.isBuffer(currChunk))
+            if (Buffer.isBuffer(currChunk))
                 this.vData.push(currChunk);
         }
         return offset;
     }
     internalGetByteLength(asChunk) {
-        const chunks = [buffer_1.Buffer.alloc(4)];
+        const chunks = [Buffer.alloc(4)];
         chunks[0][0] = this.version.toNumber();
         chunks[0][1] = this.evalCode.toNumber();
         chunks[0][2] = this.m.toNumber();
@@ -189,7 +188,7 @@ class OptCCParams {
         return this.internalGetByteLength(false);
     }
     internalToBuffer(asChunk) {
-        const chunks = [buffer_1.Buffer.alloc(4)];
+        const chunks = [Buffer.alloc(4)];
         chunks[0][0] = this.version.toNumber();
         chunks[0][1] = this.evalCode.toNumber();
         chunks[0][2] = this.m.toNumber();
@@ -203,7 +202,7 @@ class OptCCParams {
         const scriptStore = bscript.compile(chunks);
         const buf = bscript.compile(chunks);
         const len = asChunk ? buf.length : varuint_1.default.encodingLength(buf.length) + buf.length;
-        const buffer = buffer_1.Buffer.alloc(len);
+        const buffer = Buffer.alloc(len);
         const writer = new bufferutils_1.default.BufferWriter(buffer);
         if (asChunk) {
             writer.writeSlice(scriptStore);

@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.parseVdxfObjectString = parseVdxfObjectString;
-const base64url_1 = require("../utils/base64url");
+const base64url_1 = require("base64url");
 const classes_1 = require("./classes");
 const keys_1 = require("./keys");
 const bufferutils_1 = require("../utils/bufferutils");
@@ -28,7 +28,7 @@ function parseVdxfObjectString(str) {
             throw new Error("Unrecognized vdxf object type " + deeplinkType);
     }
     else {
-        const objBuf = (0, base64url_1.decodeBase64Url)(str);
+        const objBuf = base64url_1.default.toBuffer(str);
         const reader = new bufferutils_1.default.BufferReader(objBuf, 0);
         const vdxfKeyBuf = reader.readSlice(vdxf_1.HASH160_BYTE_LENGTH);
         const vdxfKey = (0, address_1.toBase58Check)(vdxfKeyBuf, vdxf_1.I_ADDR_VERSION);

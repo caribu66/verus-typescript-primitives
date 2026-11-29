@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { BigNumber } from '../utils/types/BigNumber';
 import { SerializableEntity } from '../utils/types/SerializableEntity';
 export declare const DEST_INVALID: import("bn.js");

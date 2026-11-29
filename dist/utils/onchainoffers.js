@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.buildListingOpReturnScript = exports.buildListingDepositScript = exports.deriveOfferIndexKey = exports.OFFER_FOR_CURRENCY_BASE_KEY = exports.OFFER_FOR_IDENTITY_BASE_KEY = exports.CURRENCY_OFFER_BASE_KEY = exports.IDENTITY_OFFER_BASE_KEY = void 0;
-const buffer_1 = require("buffer");
 const crypto_1 = require("crypto");
 const address_1 = require("./address");
 /**
@@ -37,8 +36,8 @@ const hash160 = (b) => (0, crypto_1.createHash)("ripemd160").update(sha256(b)).d
  */
 const deriveOfferIndexKey = (baseKeyHash160Hex, targetIAddress) => {
     const target = (0, address_1.fromBase58Check)(targetIAddress).hash;
-    const base = buffer_1.Buffer.from(baseKeyHash160Hex, "hex").reverse();
-    return hash160(dsha256(buffer_1.Buffer.concat([target, base])));
+    const base = Buffer.from(baseKeyHash160Hex, "hex").reverse();
+    return hash160(dsha256(Buffer.concat([target, base])));
 };
 exports.deriveOfferIndexKey = deriveOfferIndexKey;
 /**
@@ -50,32 +49,32 @@ const buildListingDepositScript = (forIndexKey, offerIndexKey, ownerHash160) => 
     if (forIndexKey.length !== 20 || offerIndexKey.length !== 20 || ownerHash160.length !== 20) {
         throw new Error("Index keys and owner hash must be 20 bytes");
     }
-    return buffer_1.Buffer.concat([
-        buffer_1.Buffer.from("2f0403000202", "hex"),
-        buffer_1.Buffer.from("14", "hex"),
+    return Buffer.concat([
+        Buffer.from("2f0403000202", "hex"),
+        Buffer.from("14", "hex"),
         forIndexKey,
-        buffer_1.Buffer.from("14", "hex"),
+        Buffer.from("14", "hex"),
         offerIndexKey,
-        buffer_1.Buffer.from("cc", "hex"),
-        buffer_1.Buffer.from("3b0403110101", "hex"),
-        buffer_1.Buffer.from("14", "hex"),
+        Buffer.from("cc", "hex"),
+        Buffer.from("3b0403110101", "hex"),
+        Buffer.from("14", "hex"),
         ownerHash160,
-        buffer_1.Buffer.from("20", "hex"),
-        buffer_1.Buffer.alloc(32),
-        buffer_1.Buffer.from("75", "hex"),
+        Buffer.from("20", "hex"),
+        Buffer.alloc(32),
+        Buffer.from("75", "hex"),
     ]);
 };
 exports.buildListingDepositScript = buildListingDepositScript;
 const compactSize = (n) => {
     if (n < 0xfd)
-        return buffer_1.Buffer.from([n]);
+        return Buffer.from([n]);
     if (n <= 0xffff) {
-        const b = buffer_1.Buffer.alloc(3);
+        const b = Buffer.alloc(3);
         b[0] = 0xfd;
         b.writeUInt16LE(n, 1);
         return b;
     }
-    const b = buffer_1.Buffer.alloc(5);
+    const b = Buffer.alloc(5);
     b[0] = 0xfe;
     b.writeUInt32LE(n, 1);
     return b;
@@ -85,23 +84,23 @@ const compactSize = (n) => {
  * CCrossChainProof/CPartialTransactionProof envelope getoffers parses.
  */
 const buildListingOpReturnScript = (signedOfferTxHex) => {
-    const tx = buffer_1.Buffer.from(signedOfferTxHex, "hex");
-    const payload = buffer_1.Buffer.concat([
-        buffer_1.Buffer.from("0500000003000201000000000100000000", "hex"),
+    const tx = Buffer.from(signedOfferTxHex, "hex");
+    const payload = Buffer.concat([
+        Buffer.from("0500000003000201000000000100000000", "hex"),
         compactSize(tx.length),
         tx,
-        buffer_1.Buffer.alloc(4),
+        Buffer.alloc(4),
     ]);
     let push;
     if (payload.length <= 75)
-        push = buffer_1.Buffer.from([payload.length]);
+        push = Buffer.from([payload.length]);
     else if (payload.length <= 0xff)
-        push = buffer_1.Buffer.from([0x4c, payload.length]);
+        push = Buffer.from([0x4c, payload.length]);
     else {
-        push = buffer_1.Buffer.alloc(3);
+        push = Buffer.alloc(3);
         push[0] = 0x4d;
         push.writeUInt16LE(payload.length, 1);
     }
-    return buffer_1.Buffer.concat([buffer_1.Buffer.from("6a", "hex"), push, payload]);
+    return Buffer.concat([Buffer.from("6a", "hex"), push, payload]);
 };
 exports.buildListingOpReturnScript = buildListingOpReturnScript;

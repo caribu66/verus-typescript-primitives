@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { bech32 } from "bech32";
 
 export const fromBech32 = (address: string): { version: number, prefix: string, data: Buffer } => {

@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { BN } from 'bn.js';
 import { BigNumber } from '../utils/types/BigNumber';
 import { IdentityID } from './IdentityID';

@@ -1,10 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UnknownID = void 0;
-const buffer_1 = require("buffer");
 const bufferutils_1 = require("../utils/bufferutils");
 class UnknownID {
-    constructor(bytes = buffer_1.Buffer.alloc(0)) {
+    constructor(bytes = Buffer.alloc(0)) {
         this.bytes = bytes;
     }
     getByteLength() {
@@ -16,7 +15,7 @@ class UnknownID {
         return reader.offset;
     }
     toBuffer() {
-        const buffer = buffer_1.Buffer.alloc(this.getByteLength());
+        const buffer = Buffer.alloc(this.getByteLength());
         const writer = new bufferutils_1.default.BufferWriter(buffer);
         writer.writeSlice(this.bytes);
         return writer.buffer;

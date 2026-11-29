@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 export declare class MMRLayer<NODE_TYPE> {
     private vSize;
     private nodes;

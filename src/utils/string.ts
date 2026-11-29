@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import bufferutils from "../utils/bufferutils";
 
 export const isHexString = (s: string) => {

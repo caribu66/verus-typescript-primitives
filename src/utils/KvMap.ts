@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { CompactIAddressObject } from '../vdxf/classes/CompactAddressObject';
 
 /**

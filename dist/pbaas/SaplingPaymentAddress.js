@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SaplingPaymentAddress = void 0;
-const buffer_1 = require("buffer");
 const bufferutils_1 = require("../utils/bufferutils");
 const sapling_1 = require("../utils/sapling");
 const { BufferReader, BufferWriter } = bufferutils_1.default;
@@ -26,7 +25,7 @@ class SaplingPaymentAddress {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeSlice(this.d);
         writer.writeSlice(this.pkD);
         return writer.buffer;

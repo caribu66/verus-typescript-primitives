@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.GenericResponse = void 0;
-const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const GenericEnvelope_1 = require("../envelope/GenericEnvelope");
 const bufferutils_1 = require("../../../utils/bufferutils");
@@ -54,7 +53,7 @@ class GenericResponse extends GenericEnvelope_1.GenericEnvelope {
         return length;
     }
     toBufferOptionalSig(includeSig = true, forHashing = false) {
-        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.getByteLengthOptionalSig(includeSig, forHashing)));
+        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.getByteLengthOptionalSig(includeSig, forHashing)));
         const superBuf = super.toBufferOptionalSig(includeSig, forHashing);
         writer.writeSlice(superBuf);
         if (this.hasRequestHash()) {

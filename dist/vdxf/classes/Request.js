@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Request = void 0;
-const buffer_1 = require("buffer");
 const __1 = require("../");
 const keys_1 = require("../keys");
 const Challenge_1 = require("./Challenge");
@@ -10,7 +9,7 @@ const bufferutils_1 = require("../../utils/bufferutils");
 const vdxf_1 = require("../../constants/vdxf");
 const address_1 = require("../../utils/address");
 const createHash = require("create-hash");
-const base64url_1 = require("../../utils/base64url");
+const base64url_1 = require("base64url");
 class Request extends __1.VDXFObject {
     constructor(request = {
         system_id: "",
@@ -26,7 +25,7 @@ class Request extends __1.VDXFObject {
         this.challenge = new Challenge_1.Challenge(request.challenge);
     }
     getChallengeHash(signedBlockheight, signatureVersion = 2) {
-        var heightBufferWriter = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.allocUnsafe(4));
+        var heightBufferWriter = new bufferutils_1.default.BufferWriter(Buffer.allocUnsafe(4));
         heightBufferWriter.writeUInt32(signedBlockheight);
         if (signatureVersion === 1) {
             return createHash("sha256")
@@ -72,7 +71,7 @@ class Request extends __1.VDXFObject {
         return length;
     }
     _toDataBuffer(signer = this.signing_id) {
-        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.dataByteLength()));
+        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.dataByteLength()));
         const _signing_id = Hash160_1.Hash160.fromAddress(signer);
         const _signature = this.signature
             ? this.signature
@@ -127,7 +126,7 @@ class Request extends __1.VDXFObject {
     static fromWalletDeeplinkUri(uri) {
         const split = uri.split(`${__1.LOGIN_CONSENT_REQUEST_VDXF_KEY.vdxfid}=`);
         const req = new Request();
-        req.fromBuffer((0, base64url_1.decodeBase64Url)(split[1]));
+        req.fromBuffer(base64url_1.default.toBuffer(split[1]));
         return req;
     }
     toQrString() {
@@ -137,7 +136,7 @@ class Request extends __1.VDXFObject {
     }
     static fromQrString(qrstring) {
         const req = new Request();
-        req.fromBuffer((0, base64url_1.decodeBase64Url)(qrstring));
+        req.fromBuffer(base64url_1.default.toBuffer(qrstring));
         return req;
     }
 }

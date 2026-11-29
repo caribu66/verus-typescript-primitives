@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import {
   LOGIN_CONSENT_REQUEST_VDXF_KEY,
   WALLET_VDXF_KEY,
@@ -14,7 +13,7 @@ import bufferutils from "../../../utils/bufferutils";
 import { HASH160_BYTE_LENGTH, I_ADDR_VERSION, R_ADDR_VERSION, VERUS_DATA_SIGNATURE_PREFIX } from "../../../constants/vdxf";
 import { fromBase58Check, toBase58Check } from "../../../utils/address";
 import createHash = require("create-hash");
-import { decodeBase64Url } from '../../../utils/base64url';
+import base64url from "base64url";
 import { VerusPayInvoiceDetails, VerusPayInvoiceDetailsJson } from "./VerusPayInvoiceDetails";
 import { BN } from 'bn.js';
 import { BigNumber } from "../../../utils/types/BigNumber";
@@ -220,7 +219,7 @@ export class VerusPayInvoice extends VDXFObject {
   static fromWalletDeeplinkUri(uri: string): VerusPayInvoice {
     const split = uri.split(`${VERUSPAY_INVOICE_VDXF_KEY.vdxfid}/`);
     const inv = new VerusPayInvoice();
-    inv.fromBuffer(decodeBase64Url(split[1]), 0, VERUSPAY_INVOICE_VDXF_KEY.vdxfid);
+    inv.fromBuffer(base64url.toBuffer(split[1]), 0, VERUSPAY_INVOICE_VDXF_KEY.vdxfid);
 
     return inv;
   }
@@ -231,7 +230,7 @@ export class VerusPayInvoice extends VDXFObject {
 
   static fromQrString(qrstring: string): VerusPayInvoice {
     const inv = new VerusPayInvoice();
-    inv.fromBuffer(decodeBase64Url(qrstring), 0);
+    inv.fromBuffer(base64url.toBuffer(qrstring), 0);
 
     return inv;
   }

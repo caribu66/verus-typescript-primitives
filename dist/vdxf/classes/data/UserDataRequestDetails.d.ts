@@ -19,7 +19,6 @@
  *
  * Flags are reserved for optional fields only (signer, requested keys, request ID).
  */
-import { Buffer } from 'buffer';
 import { BigNumber } from '../../../utils/types/BigNumber';
 import { SerializableEntity } from '../../../utils/types/SerializableEntity';
 import { CompactIAddressObject, CompactAddressObjectJson } from '../CompactAddressObject';

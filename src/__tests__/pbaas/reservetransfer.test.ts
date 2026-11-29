@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { BN } from "bn.js";
 import { CurrencyValueMap } from "../../pbaas/CurrencyValueMap";
 import { ReserveTransfer } from "../../pbaas/ReserveTransfer";

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MarketplaceMakeOfferRequestDetails = exports.MarketplaceMakeBuyOfferParams = exports.MarketplaceMakeOfferParams = void 0;
-const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const varuint_1 = require("../../../utils/varuint");
 const varint_1 = require("../../../utils/varint");
@@ -37,7 +36,7 @@ class MarketplaceMakeOfferParams {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeSlice((0, address_1.fromBase58Check)(this.offeredIdentityId).hash);
         writer.writeSlice(this.payoutDestination.toBuffer());
         writer.writeSlice((0, address_1.fromBase58Check)(this.forCurrencyId).hash);
@@ -109,7 +108,7 @@ class MarketplaceMakeBuyOfferParams {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeSlice((0, address_1.fromBase58Check)(this.targetIdentityId).hash);
         writer.writeSlice((0, address_1.fromBase58Check)(this.offeredCurrencyId).hash);
         writer.writeVarInt(this.offeredAmountSats);
@@ -236,12 +235,12 @@ class MarketplaceMakeOfferRequestDetails {
         let length = 0;
         length += varuint_1.default.encodingLength(this.flags.toNumber());
         if (this.containsRawTx()) {
-            length += varuint_1.default.encodingLength(buffer_1.Buffer.from(this.rawTransactionHex, 'hex').length);
-            length += buffer_1.Buffer.from(this.rawTransactionHex, 'hex').length;
+            length += varuint_1.default.encodingLength(Buffer.from(this.rawTransactionHex, 'hex').length);
+            length += Buffer.from(this.rawTransactionHex, 'hex').length;
         }
         if (this.containsDesc()) {
-            length += varuint_1.default.encodingLength(buffer_1.Buffer.from(this.offerDescription, 'utf8').length);
-            length += buffer_1.Buffer.from(this.offerDescription, 'utf8').length;
+            length += varuint_1.default.encodingLength(Buffer.from(this.offerDescription, 'utf8').length);
+            length += Buffer.from(this.offerDescription, 'utf8').length;
         }
         if (this.containsOfferParams()) {
             const paramsLength = this.offerParams.getByteLength();
@@ -256,13 +255,13 @@ class MarketplaceMakeOfferRequestDetails {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.flags.toNumber());
         if (this.containsRawTx()) {
-            writer.writeVarSlice(buffer_1.Buffer.from(this.rawTransactionHex, 'hex'));
+            writer.writeVarSlice(Buffer.from(this.rawTransactionHex, 'hex'));
         }
         if (this.containsDesc()) {
-            writer.writeVarSlice(buffer_1.Buffer.from(this.offerDescription, 'utf8'));
+            writer.writeVarSlice(Buffer.from(this.offerDescription, 'utf8'));
         }
         if (this.containsOfferParams()) {
             writer.writeVarSlice(this.offerParams.toBuffer());

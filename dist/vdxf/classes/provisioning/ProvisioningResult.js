@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ProvisioningResult = exports.ProvisioningTxid = void 0;
-const buffer_1 = require("buffer");
 const __1 = require("../..");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const varuint_1 = require("../../../utils/varuint");
@@ -14,7 +13,7 @@ class ProvisioningTxid extends __1.HexDataVdxfObject {
     fromDataBuffer(buffer, offset) {
         const reader = new bufferutils_1.default.BufferReader(buffer, offset);
         const provisioningTxidSlice = reader.readVarSlice();
-        const provisioningTxidBuf = buffer_1.Buffer.alloc(provisioningTxidSlice.length);
+        const provisioningTxidBuf = Buffer.alloc(provisioningTxidSlice.length);
         const provisioningTxidWriter = new bufferutils_1.default.BufferWriter(provisioningTxidBuf);
         provisioningTxidWriter.writeSlice(provisioningTxidSlice);
         this.data = (0, bufferutils_1.reverseBuffer)(provisioningTxidWriter.buffer).toString('hex');
@@ -43,8 +42,8 @@ class ProvisioningResult extends __1.VDXFObject {
             ? Hash160_1.Hash160.fromAddress(this.error_key, true).byteLength()
             : Hash160_1.Hash160.getEmpty().byteLength();
         const errorDescBuf = this.error_desc == null
-            ? buffer_1.Buffer.alloc(0)
-            : buffer_1.Buffer.from(this.error_desc, "utf-8");
+            ? Buffer.alloc(0)
+            : Buffer.from(this.error_desc, "utf-8");
         const errorDescLength = errorDescBuf.length + varuint_1.default.encodingLength(errorDescBuf.length);
         const idAddrLength = this.identity_address
             ? Hash160_1.Hash160.fromAddress(this.identity_address, true).byteLength()
@@ -53,13 +52,13 @@ class ProvisioningResult extends __1.VDXFObject {
             ? Hash160_1.Hash160.fromAddress(this.system_id, true).byteLength()
             : Hash160_1.Hash160.getEmpty().byteLength();
         const nameBuf = this.fully_qualified_name == null
-            ? buffer_1.Buffer.alloc(0)
-            : buffer_1.Buffer.from(this.fully_qualified_name, "utf-8");
+            ? Buffer.alloc(0)
+            : Buffer.from(this.fully_qualified_name, "utf-8");
         const nameLength = nameBuf.length + varuint_1.default.encodingLength(nameBuf.length);
         const parentLength = this.parent
             ? Hash160_1.Hash160.fromAddress(this.parent, true).byteLength()
             : Hash160_1.Hash160.getEmpty().byteLength();
-        const infoUriBuf = this.info_uri == null ? buffer_1.Buffer.alloc(0) : buffer_1.Buffer.from(this.info_uri, "utf-8");
+        const infoUriBuf = this.info_uri == null ? Buffer.alloc(0) : Buffer.from(this.info_uri, "utf-8");
         const infoUriLength = infoUriBuf.length + varuint_1.default.encodingLength(infoUriBuf.length);
         const _provisioning_txids = this.provisioning_txids ? this.provisioning_txids : [];
         let length = (stateLength +
@@ -75,23 +74,23 @@ class ProvisioningResult extends __1.VDXFObject {
         return length;
     }
     toDataBuffer() {
-        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.dataByteLength()));
+        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.dataByteLength()));
         writer.writeSlice(Hash160_1.Hash160.fromAddress(this.state).toBuffer());
         writer.writeSlice(this.error_key
             ? Hash160_1.Hash160.fromAddress(this.error_key, true).toBuffer()
             : Hash160_1.Hash160.getEmpty().toBuffer());
-        writer.writeVarSlice(this.error_desc == null ? buffer_1.Buffer.alloc(0) : buffer_1.Buffer.from(this.error_desc, "utf-8"));
+        writer.writeVarSlice(this.error_desc == null ? Buffer.alloc(0) : Buffer.from(this.error_desc, "utf-8"));
         writer.writeSlice(this.identity_address
             ? Hash160_1.Hash160.fromAddress(this.identity_address, true).toBuffer()
             : Hash160_1.Hash160.getEmpty().toBuffer());
         writer.writeSlice(this.system_id
             ? Hash160_1.Hash160.fromAddress(this.system_id, true).toBuffer()
             : Hash160_1.Hash160.getEmpty().toBuffer());
-        writer.writeVarSlice(this.fully_qualified_name == null ? buffer_1.Buffer.alloc(0) : buffer_1.Buffer.from(this.fully_qualified_name, "utf-8"));
+        writer.writeVarSlice(this.fully_qualified_name == null ? Buffer.alloc(0) : Buffer.from(this.fully_qualified_name, "utf-8"));
         writer.writeSlice(this.parent
             ? Hash160_1.Hash160.fromAddress(this.parent, true).toBuffer()
             : Hash160_1.Hash160.getEmpty().toBuffer());
-        writer.writeVarSlice(this.info_uri == null ? buffer_1.Buffer.alloc(0) : buffer_1.Buffer.from(this.info_uri, "utf-8"));
+        writer.writeVarSlice(this.info_uri == null ? Buffer.alloc(0) : Buffer.from(this.info_uri, "utf-8"));
         const _provisioning_txids = this.provisioning_txids ? this.provisioning_txids : [];
         writer.writeArray(_provisioning_txids.map((x) => x.toBuffer()));
         return writer.buffer;

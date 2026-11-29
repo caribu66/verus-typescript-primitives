@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { IdentityID } from "../../pbaas/IdentityID";
 import { KeyID } from "../../pbaas/KeyID";
 import { NoDestination } from "../../pbaas/NoDestination";

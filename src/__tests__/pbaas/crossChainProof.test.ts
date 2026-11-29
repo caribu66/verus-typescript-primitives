@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { CrossChainProof } from '../../pbaas/CrossChainProof';
 import { chainobjectsjsonobj, CrossChainProofjsonob } from "../constants/fixtures";
 import * as VDXF_Data from '../../vdxf/vdxfdatakeys';

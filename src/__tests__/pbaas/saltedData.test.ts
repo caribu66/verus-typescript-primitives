@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { BN } from "bn.js";
 import { PRINCIPAL_DEFAULT_FLAGS, PRINCIPAL_VERSION_CURRENT, Principal } from "../../pbaas/Principal";
 import { Rating } from "../../pbaas/Rating";

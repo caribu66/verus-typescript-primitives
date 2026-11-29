@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { SerializableEntity } from "../utils/types/SerializableEntity";
 import { Hash160 } from "../vdxf/classes";
 import { Hash160SerEnt } from "../vdxf/classes/Hash160";

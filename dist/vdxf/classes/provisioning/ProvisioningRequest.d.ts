@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { VerusIDSignatureInterface } from "../../";
 import { Request } from "../Request";
 import { ProvisioningChallenge, ProvisioningChallengeInterface } from "./ProvisioningChallenge";

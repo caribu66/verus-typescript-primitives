@@ -20,7 +20,6 @@ exports.encodingLength = exports.decode = exports.encode = void 0;
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
-const buffer_1 = require("buffer");
 // Number.MAX_SAFE_INTEGER
 const MAX_SAFE_INTEGER = 9007199254740991;
 const checkUInt53 = (n) => {
@@ -30,8 +29,8 @@ const checkUInt53 = (n) => {
 const encode = (number, buffer, offset) => {
     checkUInt53(number);
     if (!buffer)
-        buffer = buffer_1.Buffer.alloc((0, exports.encodingLength)(number));
-    if (!buffer_1.Buffer.isBuffer(buffer))
+        buffer = Buffer.alloc((0, exports.encodingLength)(number));
+    if (!Buffer.isBuffer(buffer))
         throw new TypeError("buffer must be a Buffer instance");
     if (!offset)
         offset = 0;
@@ -64,7 +63,7 @@ const encode = (number, buffer, offset) => {
 };
 exports.encode = encode;
 const decode = (buffer, offset) => {
-    if (!buffer_1.Buffer.isBuffer(buffer))
+    if (!Buffer.isBuffer(buffer))
         throw new TypeError("buffer must be a Buffer instance");
     if (!offset)
         offset = 0;

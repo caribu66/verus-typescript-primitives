@@ -10,7 +10,6 @@ exports.toASM = toASM;
 exports.fromASM = fromASM;
 exports.isCanonicalPubKey = isCanonicalPubKey;
 exports.isDefinedHashType = isDefinedHashType;
-const buffer_1 = require("buffer");
 const pushdata = require("./pushdata");
 const ops_1 = require("./ops");
 const reverseops_1 = require("./reverseops");
@@ -22,7 +21,7 @@ function isOPInt(value) {
         (value === ops_1.OPS.OP_1NEGATE));
 }
 function isPushOnlyChunk(value) {
-    return buffer_1.Buffer.isBuffer(value) || isOPInt(value);
+    return Buffer.isBuffer(value) || isOPInt(value);
 }
 function isPushOnly(value) {
     return value.every(isPushOnlyChunk);
@@ -38,10 +37,10 @@ function asMinimalOP(buffer) {
         return ops_1.OPS.OP_1NEGATE;
 }
 function compile(chunks) {
-    if (buffer_1.Buffer.isBuffer(chunks))
+    if (Buffer.isBuffer(chunks))
         return chunks;
     const bufferSize = chunks.reduce(function (accum, chunk) {
-        if (buffer_1.Buffer.isBuffer(chunk)) {
+        if (Buffer.isBuffer(chunk)) {
             // adhere to BIP62.3, minimal push policy
             if (chunk.length === 1 && asMinimalOP(chunk) !== undefined) {
                 return accum + 1;
@@ -53,11 +52,11 @@ function compile(chunks) {
             return accum + 1;
         }
     }, 0.0);
-    var buffer = buffer_1.Buffer.alloc(bufferSize);
+    var buffer = Buffer.alloc(bufferSize);
     var offset = 0;
     chunks.forEach(function (chunk) {
         // data chunk
-        if (buffer_1.Buffer.isBuffer(chunk)) {
+        if (Buffer.isBuffer(chunk)) {
             // adhere to BIP62.3, minimal push policy
             var opcode = asMinimalOP(chunk);
             if (opcode !== undefined) {
@@ -96,7 +95,7 @@ function decompile(buffer) {
             // attempt to read too much data? empty script
             if (i + d.number > buffer.length)
                 return [];
-            var data = buffer_1.Buffer.from(buffer.subarray(i, i + d.number));
+            var data = Buffer.from(buffer.subarray(i, i + d.number));
             i += d.number;
             // decompile minimally
             var op = asMinimalOP(data);
@@ -115,12 +114,12 @@ function decompile(buffer) {
     return chunks;
 }
 function toASM(chunks) {
-    if (buffer_1.Buffer.isBuffer(chunks)) {
+    if (Buffer.isBuffer(chunks)) {
         chunks = decompile(chunks);
     }
     return chunks.map(function (chunk) {
         // data?
-        if (buffer_1.Buffer.isBuffer(chunk)) {
+        if (Buffer.isBuffer(chunk)) {
             var op = asMinimalOP(chunk);
             if (op === undefined)
                 return chunk.toString('hex');
@@ -138,11 +137,11 @@ function fromASM(asm) {
         if (!(0, string_1.isHexString)(chunkStr))
             throw new Error("Expected hex in fromASM");
         // data!
-        return buffer_1.Buffer.from(chunkStr, 'hex');
+        return Buffer.from(chunkStr, 'hex');
     }));
 }
 function isCanonicalPubKey(buffer) {
-    if (!buffer_1.Buffer.isBuffer(buffer))
+    if (!Buffer.isBuffer(buffer))
         return false;
     if (buffer.length < 33)
         return false;

@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { ContentMultiMap, ContentMultiMapJsonValue, FqnContentMultiMap, KvContent } from "../../pbaas/ContentMultiMap";
 import { DATA_TYPE_STRING } from "../../vdxf";
 import { VDXF_UNI_VALUE_VERSION_CURRENT, VdxfUniValue } from "../../pbaas/VdxfUniValue";

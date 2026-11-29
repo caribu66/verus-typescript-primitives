@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { BigNumber } from "../../../utils/types/BigNumber";
 import { OrdinalVDXFObject, OrdinalVDXFObjectJson } from "../ordinals/OrdinalVDXFObject";
 import { SerializableEntity } from "../../../utils/types/SerializableEntity";

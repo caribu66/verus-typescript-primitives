@@ -1,10 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.readLimitedString = exports.isHexString = void 0;
-const buffer_1 = require("buffer");
 const isHexString = (s) => {
     try {
-        const striBuf = buffer_1.Buffer.from(s, 'hex');
+        const striBuf = Buffer.from(s, 'hex');
         striBuf.toString('hex');
         return true;
     }

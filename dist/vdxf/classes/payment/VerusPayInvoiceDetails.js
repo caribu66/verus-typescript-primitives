@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VerusPayInvoiceDetails = exports.VERUSPAY_IS_BURN_CHANGE_PRICE = exports.VERUSPAY_IS_TAGGED = exports.VERUSPAY_DESTINATION_IS_SAPLING_PAYMENT_ADDRESS = exports.VERUSPAY_IS_PRECONVERT = exports.VERUSPAY_IS_TESTNET = exports.VERUSPAY_EXCLUDES_VERUS_BLOCKCHAIN = exports.VERUSPAY_ACCEPTS_ANY_AMOUNT = exports.VERUSPAY_ACCEPTS_ANY_DESTINATION = exports.VERUSPAY_EXPIRES = exports.VERUSPAY_ACCEPTS_NON_VERUS_SYSTEMS = exports.VERUSPAY_ACCEPTS_CONVERSION = exports.VERUSPAY_VALID = exports.VERUSPAY_INVALID = void 0;
-const buffer_1 = require("buffer");
 const varint_1 = require("../../../utils/varint");
 const varuint_1 = require("../../../utils/varuint");
 const bufferutils_1 = require("../../../utils/bufferutils");
@@ -146,7 +145,7 @@ class VerusPayInvoiceDetails {
     getVarUIntEncodingLength(uint) {
         return this.isGTEV4() ? varuint_1.default.encodingLength(uint.toNumber()) : varint_1.default.encodingLength(uint);
     }
-    writeVarUInt(writer = new BufferWriter(buffer_1.Buffer.alloc(0)), uint) {
+    writeVarUInt(writer = new BufferWriter(Buffer.alloc(0)), uint) {
         if (this.isGTEV4()) {
             return writer.writeCompactSize(uint.toNumber());
         }
@@ -154,7 +153,7 @@ class VerusPayInvoiceDetails {
             return writer.writeVarInt(uint);
         }
     }
-    readVarUInt(reader = new BufferReader(buffer_1.Buffer.alloc(0))) {
+    readVarUInt(reader = new BufferReader(Buffer.alloc(0))) {
         if (this.isGTEV4()) {
             return new bn_js_1.BN(reader.readCompactSize());
         }
@@ -190,7 +189,7 @@ class VerusPayInvoiceDetails {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         this.writeVarUInt(writer, this.flags);
         if (!this.acceptsAnyAmount())
             this.writeVarUInt(writer, this.amount);

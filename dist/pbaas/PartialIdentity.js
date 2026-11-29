@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PartialIdentity = void 0;
-const buffer_1 = require("buffer");
 const Identity_1 = require("./Identity");
 const ContentMultiMap_1 = require("./ContentMultiMap");
 const VdxfUniValue_1 = require("./VdxfUniValue");
@@ -157,7 +156,7 @@ class PartialIdentity extends Identity_1.Identity {
         return reader.offset;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getPartialIdentityByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getPartialIdentityByteLength()));
         writer.writeVarInt(this.contains);
         writer.writeSlice(super.toBuffer());
         return writer.buffer;
@@ -236,7 +235,7 @@ class PartialIdentity extends Identity_1.Identity {
                         if (innerKey === '')
                             return inner;
                         const compactAddr = new CompactAddressObject_1.CompactIAddressObject();
-                        compactAddr.fromBuffer(buffer_1.Buffer.from(innerKey, 'hex'), 0);
+                        compactAddr.fromBuffer(Buffer.from(innerKey, 'hex'), 0);
                         return { [compactAddr.toIAddress()]: inner[innerKey] };
                     });
                     return new VdxfUniValue_1.VdxfUniValue({ values: resolvedValues, version: v.version });

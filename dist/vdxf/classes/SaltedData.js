@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SaltedData = void 0;
-const buffer_1 = require("buffer");
 const varint_1 = require("../../utils/varint");
 const varuint_1 = require("../../utils/varuint");
 const address_1 = require("../../utils/address");
@@ -13,7 +12,7 @@ const { BufferReader, BufferWriter } = bufferutils_1.default;
 const createHash = require("create-hash");
 const vdxfdatakeys_1 = require("../vdxfdatakeys");
 class SaltedData extends __1.VDXFData {
-    constructor(data, salt = buffer_1.Buffer.alloc(0)) {
+    constructor(data, salt = Buffer.alloc(0)) {
         super(data);
         if (salt.length != 0) {
             this.salt = salt;
@@ -30,9 +29,9 @@ class SaltedData extends __1.VDXFData {
                 saltedData.version = SaltedData.DEFAULT_VERSION;
             }
             if (data.salt)
-                saltedData.salt = buffer_1.Buffer.from(data.salt, 'hex');
+                saltedData.salt = Buffer.from(data.salt, 'hex');
             if (data.data)
-                saltedData.data = buffer_1.Buffer.from(data.data, 'hex');
+                saltedData.data = Buffer.from(data.data, 'hex');
             if (data.key)
                 saltedData.vdxfkey = data.key;
         }
@@ -47,10 +46,10 @@ class SaltedData extends __1.VDXFData {
         return byteLength;
     }
     toBuffer() {
-        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const bufferWriter = new BufferWriter(Buffer.alloc(this.getByteLength()));
         bufferWriter.writeSlice((0, address_1.fromBase58Check)(this.vdxfkey).hash);
         bufferWriter.writeVarInt(this.version);
-        bufferWriter.writeVarSlice(buffer_1.Buffer.concat([this.data, this.salt]));
+        bufferWriter.writeVarSlice(Buffer.concat([this.data, this.salt]));
         return bufferWriter.buffer;
     }
     fromBuffer(buffer, offset = 0) {
@@ -71,7 +70,7 @@ class SaltedData extends __1.VDXFData {
         };
     }
     getHash(hw) {
-        const hash = hw(buffer_1.Buffer.concat([this.data, this.salt]));
+        const hash = hw(Buffer.concat([this.data, this.salt]));
         return hash;
     }
 }

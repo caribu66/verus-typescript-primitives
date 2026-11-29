@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SignedSessionObject = void 0;
-const buffer_1 = require("buffer");
 const __1 = require("../../");
 const keys_1 = require("../../keys");
 const Hash160_1 = require("../Hash160");
@@ -25,7 +24,7 @@ class SignedSessionObject extends __1.VDXFObject {
         this.data = new SignedSessionObjectData_1.SignedSessionObjectData(request.data);
     }
     getDataHash(signedBlockheight, signatureVersion = 2) {
-        var heightBufferWriter = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.allocUnsafe(4));
+        var heightBufferWriter = new bufferutils_1.default.BufferWriter(Buffer.allocUnsafe(4));
         heightBufferWriter.writeUInt32(signedBlockheight);
         if (signatureVersion === 1) {
             return createHash("sha256")
@@ -69,7 +68,7 @@ class SignedSessionObject extends __1.VDXFObject {
         return length;
     }
     _toDataBuffer(signer = this.signing_id) {
-        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.dataByteLength()));
+        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.dataByteLength()));
         const _signing_id = Hash160_1.Hash160.fromAddress(signer);
         const _signature = this.signature
             ? this.signature

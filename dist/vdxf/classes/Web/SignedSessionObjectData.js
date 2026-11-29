@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SignedSessionObjectData = void 0;
-const buffer_1 = require("buffer");
 const __1 = require("../../");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const varuint_1 = require("../../../utils/varuint");
@@ -25,7 +24,7 @@ class SignedSessionObjectData extends __1.VDXFObject {
     dataByteLength() {
         let length = 0;
         const _session_id = Hash160_1.Hash160.fromAddress(this.session_id, false);
-        const _body = buffer_1.Buffer.from(this.body, 'utf8');
+        const _body = Buffer.from(this.body, 'utf8');
         length += _session_id.byteLength();
         length += 8; // timestamp_micro
         length += varuint_1.default.encodingLength(_body.length);
@@ -33,10 +32,10 @@ class SignedSessionObjectData extends __1.VDXFObject {
         return length;
     }
     toDataBuffer() {
-        const buffer = buffer_1.Buffer.alloc(this.dataByteLength());
+        const buffer = Buffer.alloc(this.dataByteLength());
         const writer = new bufferutils_1.default.BufferWriter(buffer);
         const _session_id = Hash160_1.Hash160.fromAddress(this.session_id, false);
-        const _body = buffer_1.Buffer.from(this.body, 'utf8');
+        const _body = Buffer.from(this.body, 'utf8');
         writer.writeSlice(_session_id.toBuffer());
         writer.writeUInt64(this.timestamp_micro);
         writer.writeVarSlice(_body);

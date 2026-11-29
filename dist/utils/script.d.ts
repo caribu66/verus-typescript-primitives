@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 export type ScriptChunk = Buffer | number;
 export declare function isOPInt(value: number): boolean;
 export declare function isPushOnlyChunk(value: ScriptChunk): boolean;

@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { VDXFObject } from "..";
 import { Attestation } from "./Challenge";
 import { Context } from "./Context";

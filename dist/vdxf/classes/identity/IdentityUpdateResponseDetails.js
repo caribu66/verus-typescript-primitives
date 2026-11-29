@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.IdentityUpdateResponseDetails = void 0;
-const buffer_1 = require("buffer");
 const varint_1 = require("../../../utils/varint");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const createHash = require("create-hash");
@@ -50,7 +49,7 @@ class IdentityUpdateResponseDetails {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeVarInt(this.flags);
         if (this.containsRequestID()) {
             writer.writeSlice(this.requestID.toBuffer());
@@ -75,10 +74,10 @@ class IdentityUpdateResponseDetails {
         return reader.offset;
     }
     getTxidString() {
-        return (buffer_1.Buffer.from(this.txid.toString('hex'), 'hex').reverse()).toString('hex');
+        return (Buffer.from(this.txid.toString('hex'), 'hex').reverse()).toString('hex');
     }
     setTxidFromString(txid) {
-        this.txid = buffer_1.Buffer.from(txid, 'hex').reverse();
+        this.txid = Buffer.from(txid, 'hex').reverse();
         if (!this.containsTxid())
             this.toggleContainsTxid();
     }
@@ -93,7 +92,7 @@ class IdentityUpdateResponseDetails {
         return new IdentityUpdateResponseDetails({
             flags: new bn_js_1.BN(json.flags, 10),
             requestID: json.requestid ? CompactAddressObject_1.CompactIAddressObject.fromCompactAddressObjectJson(json.requestid) : undefined,
-            txid: json.txid ? buffer_1.Buffer.from(json.txid, 'hex').reverse() : undefined
+            txid: json.txid ? Buffer.from(json.txid, 'hex').reverse() : undefined
         });
     }
 }

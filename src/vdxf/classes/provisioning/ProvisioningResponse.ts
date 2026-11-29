@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { LOGIN_CONSENT_PROVISIONING_RESPONSE_VDXF_KEY, VerusIDSignatureInterface } from "../../";
 import { ProvisioningDecision, ProvisioningDecisionInterface } from "./ProvisioningDecision";
 import { Response } from "../Response";

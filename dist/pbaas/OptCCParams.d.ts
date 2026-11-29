@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { TxDestination } from './TxDestination';
 import { SerializableEntity } from '../utils/types/SerializableEntity';
 import { BigNumber } from '../utils/types/BigNumber';

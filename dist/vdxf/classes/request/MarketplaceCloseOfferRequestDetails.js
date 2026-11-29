@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MarketplaceCloseOfferRequestDetails = exports.MarketplaceCloseOfferParams = void 0;
-const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const varuint_1 = require("../../../utils/varuint");
 const bufferutils_1 = require("../../../utils/bufferutils");
@@ -22,8 +21,8 @@ class MarketplaceCloseOfferParams {
         return 32;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
-        writer.writeSlice(buffer_1.Buffer.from(this.offerTxid, 'hex'));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        writer.writeSlice(Buffer.from(this.offerTxid, 'hex'));
         return writer.buffer;
     }
     fromBuffer(buffer, offset = 0) {
@@ -90,8 +89,8 @@ class MarketplaceCloseOfferRequestDetails {
         let length = 0;
         length += varuint_1.default.encodingLength(this.flags.toNumber());
         if (this.containsDesc()) {
-            length += varuint_1.default.encodingLength(buffer_1.Buffer.from(this.offerDescription, 'utf8').length);
-            length += buffer_1.Buffer.from(this.offerDescription, 'utf8').length;
+            length += varuint_1.default.encodingLength(Buffer.from(this.offerDescription, 'utf8').length);
+            length += Buffer.from(this.offerDescription, 'utf8').length;
         }
         if (this.containsCloseOfferParams()) {
             const paramsLength = this.closeOfferParams.getByteLength();
@@ -101,10 +100,10 @@ class MarketplaceCloseOfferRequestDetails {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.flags.toNumber());
         if (this.containsDesc()) {
-            writer.writeVarSlice(buffer_1.Buffer.from(this.offerDescription, 'utf8'));
+            writer.writeVarSlice(Buffer.from(this.offerDescription, 'utf8'));
         }
         if (this.containsCloseOfferParams()) {
             writer.writeVarSlice(this.closeOfferParams.toBuffer());

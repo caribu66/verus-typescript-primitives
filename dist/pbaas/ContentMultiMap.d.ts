@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { VdxfUniValue, VdxfUniValueJson } from './VdxfUniValue';
 import { SerializableEntity } from '../utils/types/SerializableEntity';
 import { KvMap } from '../utils/KvMap';

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ProvisioningChallenge = void 0;
-const buffer_1 = require("buffer");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const varuint_1 = require("../../../utils/varuint");
 const keys_1 = require("../../keys");
@@ -20,7 +19,7 @@ class ProvisioningChallenge extends Challenge_1.Challenge {
         this.parent = challenge.parent;
     }
     dataByteLength() {
-        const nameBuf = buffer_1.Buffer.from(this.name, 'utf-8');
+        const nameBuf = Buffer.from(this.name, 'utf-8');
         let length = 0;
         length += nameBuf.length;
         length += varuint_1.default.encodingLength(nameBuf.length);
@@ -33,7 +32,7 @@ class ProvisioningChallenge extends Challenge_1.Challenge {
     toDataBuffer() {
         const superBuf = super.toDataBuffer();
         const writer = new bufferutils_1.default.BufferWriter(superBuf, super.dataByteLength());
-        writer.writeVarSlice(buffer_1.Buffer.from(this.name, 'utf-8'));
+        writer.writeVarSlice(Buffer.from(this.name, 'utf-8'));
         writer.writeSlice(this.system_id
             ? Hash160_1.Hash160.fromAddress(this.system_id, true).toBuffer()
             : Hash160_1.Hash160.getEmpty().toBuffer());

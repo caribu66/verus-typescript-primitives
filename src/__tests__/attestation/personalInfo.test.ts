@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { DataDescriptor } from "../../pbaas/DataDescriptor";
 import { MMRDescriptor, MMRDescriptorJson } from "../../pbaas/MMRDescriptor";
 import { SignatureData } from "../../pbaas/SignatureData";

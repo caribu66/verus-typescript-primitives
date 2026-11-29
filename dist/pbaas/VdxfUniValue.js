@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FqnVdxfUniValue = exports.VdxfUniValue = exports.VDXF_UNI_VALUE_VERSION_CURRENT = exports.VDXF_UNI_VALUE_VERSION_INVALID = void 0;
-const buffer_1 = require("buffer");
 const varuint_1 = require("../utils/varuint");
 const bufferutils_1 = require("../utils/bufferutils");
 const address_1 = require("../utils/address");
@@ -46,7 +45,7 @@ class VdxfUniValue {
             const key = Object.keys(inner)[0];
             const value = inner[key];
             if (key === "") {
-                length += buffer_1.Buffer.from(value, "hex").length;
+                length += Buffer.from(value, "hex").length;
                 continue;
             }
             // Fixed-size primitive types: no HASH160 prefix, just raw bytes
@@ -76,7 +75,7 @@ class VdxfUniValue {
             length += vdxf_1.HASH160_BYTE_LENGTH;
             switch (key) {
                 case VDXF_Data.DataStringKey.vdxfid: {
-                    const valBuf = buffer_1.Buffer.from(value, "utf-8");
+                    const valBuf = Buffer.from(value, "utf-8");
                     length += varint_1.default.encodingLength(new bn_js_1.BN(1));
                     // NOTE: 3 is from ss type + ver + vdxfIdVersion
                     length += varuint_1.default.encodingLength(valBuf.length);
@@ -84,7 +83,7 @@ class VdxfUniValue {
                     break;
                 }
                 case VDXF_Data.DataByteVectorKey.vdxfid: {
-                    const valBuf = buffer_1.Buffer.from(value, "hex");
+                    const valBuf = Buffer.from(value, "hex");
                     length += varint_1.default.encodingLength(new bn_js_1.BN(1));
                     length += varuint_1.default.encodingLength(valBuf.length);
                     length += totalStreamLength(valBuf.length);
@@ -151,7 +150,7 @@ class VdxfUniValue {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         for (const inner of this.values) {
             const key = Object.keys(inner)[0];
             const value = inner[key];
@@ -161,38 +160,38 @@ class VdxfUniValue {
             }
             switch (key) {
                 case VDXF_Data.DataByteKey.vdxfid: {
-                    const oneByte = buffer_1.Buffer.from(value, "hex");
+                    const oneByte = Buffer.from(value, "hex");
                     if (oneByte.length != 1)
                         throw new Error("contentmap: byte data must be exactly one byte");
                     writer.writeSlice(oneByte);
                     break;
                 }
                 case VDXF_Data.DataInt16Key.vdxfid: {
-                    const buf = buffer_1.Buffer.alloc(2);
+                    const buf = Buffer.alloc(2);
                     buf.writeInt16LE(value.toNumber());
                     writer.writeSlice(buf);
                     break;
                 }
                 case VDXF_Data.DataUint16Key.vdxfid: {
-                    const buf = buffer_1.Buffer.alloc(2);
+                    const buf = Buffer.alloc(2);
                     buf.writeUInt16LE(value.toNumber());
                     writer.writeSlice(buf);
                     break;
                 }
                 case VDXF_Data.DataInt32Key.vdxfid: {
-                    const buf = buffer_1.Buffer.alloc(4);
+                    const buf = Buffer.alloc(4);
                     buf.writeInt32LE(value.toNumber());
                     writer.writeSlice(buf);
                     break;
                 }
                 case VDXF_Data.DataUint32Key.vdxfid: {
-                    const buf = buffer_1.Buffer.alloc(4);
+                    const buf = Buffer.alloc(4);
                     buf.writeUInt32LE(value.toNumber());
                     writer.writeSlice(buf);
                     break;
                 }
                 case VDXF_Data.DataInt64Key.vdxfid: {
-                    const buf = buffer_1.Buffer.alloc(8);
+                    const buf = Buffer.alloc(8);
                     buf.writeBigInt64LE(BigInt(value.toString()));
                     writer.writeSlice(buf);
                     break;
@@ -201,14 +200,14 @@ class VdxfUniValue {
                     writer.writeSlice((0, address_1.fromBase58Check)(value).hash);
                     break;
                 case VDXF_Data.DataUint256Key.vdxfid: {
-                    const oneHash = buffer_1.Buffer.from(value, "hex");
+                    const oneHash = Buffer.from(value, "hex");
                     if (oneHash.length != vdxf_1.HASH256_BYTE_LENGTH)
                         throw new Error("contentmap: hash data must be exactly 32 bytes");
                     writer.writeVarSlice(oneHash.reverse());
                     break;
                 }
                 case VDXF_Data.DataStringKey.vdxfid: {
-                    const valBuf = buffer_1.Buffer.from(value, "utf-8");
+                    const valBuf = Buffer.from(value, "utf-8");
                     writer.writeSlice((0, address_1.fromBase58Check)(key).hash);
                     writer.writeVarInt(new bn_js_1.BN(1));
                     writer.writeCompactSize(valBuf.length + varuint_1.default.encodingLength(valBuf.length));
@@ -216,7 +215,7 @@ class VdxfUniValue {
                     break;
                 }
                 case VDXF_Data.DataByteVectorKey.vdxfid: {
-                    const valBuf = buffer_1.Buffer.from(value, "hex");
+                    const valBuf = Buffer.from(value, "hex");
                     writer.writeSlice((0, address_1.fromBase58Check)(key).hash);
                     writer.writeVarInt(new bn_js_1.BN(1));
                     writer.writeCompactSize(varuint_1.default.encodingLength(valBuf.length) + valBuf.length);
@@ -431,25 +430,25 @@ class VdxfUniValue {
                 if (typeof obj != 'string')
                     throw new Error('Not JSON string as expected');
                 return new VdxfUniValue({ values: [{ [""]: (0, string_1.isHexString)(obj)
-                                ? buffer_1.Buffer.from(obj, "hex")
-                                : buffer_1.Buffer.from(obj, "utf-8") }] });
+                                ? Buffer.from(obj, "hex")
+                                : Buffer.from(obj, "utf-8") }] });
             }
             if (obj.serializedhex) {
                 if (!(0, string_1.isHexString)(obj.serializedhex)) {
                     throw new Error("contentmap: If the \"serializedhex\" key is present, it's data must be only valid hex and complete");
                 }
-                return new VdxfUniValue({ values: [{ [""]: buffer_1.Buffer.from(obj.serializedhex, "hex") }] });
+                return new VdxfUniValue({ values: [{ [""]: Buffer.from(obj.serializedhex, "hex") }] });
             }
             if (obj.serializedbase64) {
                 try {
-                    return new VdxfUniValue({ values: [{ [""]: buffer_1.Buffer.from(obj.serializedbase64, "base64") }] });
+                    return new VdxfUniValue({ values: [{ [""]: Buffer.from(obj.serializedbase64, "base64") }] });
                 }
                 catch (e) {
                     throw new Error("contentmap: If the \"serializedbase64\" key is present, it's data must be only valid base64 and complete");
                 }
             }
             if (obj.message) {
-                return new VdxfUniValue({ values: [{ [""]: buffer_1.Buffer.from(obj.message, "utf-8") }] });
+                return new VdxfUniValue({ values: [{ [""]: Buffer.from(obj.message, "utf-8") }] });
             }
             obj = [obj];
         }
@@ -459,8 +458,8 @@ class VdxfUniValue {
                 if (typeof item != 'string')
                     throw new Error('Not JSON string as expected');
                 arrayItem.push({ [""]: (0, string_1.isHexString)(item)
-                        ? buffer_1.Buffer.from(item, "hex")
-                        : buffer_1.Buffer.from(item, "utf-8") });
+                        ? Buffer.from(item, "hex")
+                        : Buffer.from(item, "utf-8") });
                 continue;
             }
             for (const [rawKey, val] of Object.entries(item)) {
@@ -469,38 +468,38 @@ class VdxfUniValue {
                     : rawKey;
                 switch (objTypeKey) {
                     case VDXF_Data.DataByteKey.vdxfid: {
-                        const oneByte = buffer_1.Buffer.from(val, "hex");
+                        const oneByte = Buffer.from(val, "hex");
                         if (oneByte.length != 1)
                             throw new Error("contentmap: byte data must be exactly one byte");
                         arrayItem.push({ [objTypeKey]: oneByte });
                         break;
                     }
                     case VDXF_Data.DataInt16Key.vdxfid: {
-                        const buf = buffer_1.Buffer.alloc(2);
+                        const buf = Buffer.alloc(2);
                         buf.writeInt16LE(val);
                         arrayItem.push({ [objTypeKey]: buf });
                         break;
                     }
                     case VDXF_Data.DataUint16Key.vdxfid: {
-                        const buf = buffer_1.Buffer.alloc(2);
+                        const buf = Buffer.alloc(2);
                         buf.writeUInt16LE(val);
                         arrayItem.push({ [objTypeKey]: buf });
                         break;
                     }
                     case VDXF_Data.DataInt32Key.vdxfid: {
-                        const buf = buffer_1.Buffer.alloc(4);
+                        const buf = Buffer.alloc(4);
                         buf.writeInt32LE(val);
                         arrayItem.push({ [objTypeKey]: buf });
                         break;
                     }
                     case VDXF_Data.DataUint32Key.vdxfid: {
-                        const buf = buffer_1.Buffer.alloc(4);
+                        const buf = Buffer.alloc(4);
                         buf.writeUInt32LE(val);
                         arrayItem.push({ [objTypeKey]: buf });
                         break;
                     }
                     case VDXF_Data.DataInt64Key.vdxfid: {
-                        const buf = buffer_1.Buffer.alloc(8);
+                        const buf = Buffer.alloc(8);
                         buf.writeIntLE(val, 0, 8);
                         arrayItem.push({ [objTypeKey]: buf });
                         break;
@@ -510,7 +509,7 @@ class VdxfUniValue {
                         arrayItem.push({ [objTypeKey]: val });
                         break;
                     case VDXF_Data.DataUint256Key.vdxfid: {
-                        const oneHash = buffer_1.Buffer.from(val, "hex");
+                        const oneHash = Buffer.from(val, "hex");
                         if (oneHash.length != vdxf_1.HASH256_BYTE_LENGTH)
                             throw new Error("contentmap: hash data must be exactly 32 bytes");
                         arrayItem.push({ [objTypeKey]: oneHash });
@@ -522,7 +521,7 @@ class VdxfUniValue {
                     case VDXF_Data.DataByteVectorKey.vdxfid:
                         if (!(0, string_1.isHexString)(val))
                             throw new Error("contentmap: bytevector data must be valid hex");
-                        arrayItem.push({ [objTypeKey]: buffer_1.Buffer.from(val, "hex") });
+                        arrayItem.push({ [objTypeKey]: Buffer.from(val, "hex") });
                         break;
                     case VDXF_Data.DataCurrencyMapKey.vdxfid:
                         arrayItem.push({ [objTypeKey]: CurrencyValueMap_1.CurrencyValueMap.fromJson(val, true) });
@@ -563,10 +562,10 @@ class VdxfUniValue {
         for (const inner of this.values) {
             const key = Object.keys(inner)[0];
             const value = inner[key];
-            if (key === "" && buffer_1.Buffer.isBuffer(value)) {
+            if (key === "" && Buffer.isBuffer(value)) {
                 ret.push(value.toString('hex'));
             }
-            else if (buffer_1.Buffer.isBuffer(value)) {
+            else if (Buffer.isBuffer(value)) {
                 ret.push({ [key]: value.toString('hex') });
             }
             else if (typeof value === 'string') {
@@ -629,7 +628,7 @@ class FqnVdxfUniValue extends VdxfUniValue {
             }
             else {
                 const compact = new CompactAddressObject_1.CompactIAddressObject();
-                compact.fromBuffer(buffer_1.Buffer.from(key, 'hex'), 0);
+                compact.fromBuffer(Buffer.from(key, 'hex'), 0);
                 this._kvValues.set(compact, inner[key]);
             }
         }
@@ -687,7 +686,7 @@ class FqnVdxfUniValue extends VdxfUniValue {
             length += compact.getByteLength();
             switch (switchKey) {
                 case VDXF_Data.DataStringKey.vdxfid: {
-                    const valBuf = buffer_1.Buffer.from(value, "utf-8");
+                    const valBuf = Buffer.from(value, "utf-8");
                     length += varint_1.default.encodingLength(new bn_js_1.BN(1));
                     length += varuint_1.default.encodingLength(valBuf.length);
                     length += totalStreamLength(valBuf.length);
@@ -764,7 +763,7 @@ class FqnVdxfUniValue extends VdxfUniValue {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         for (const [compact, value] of this._kvValues.entries()) {
             const switchKey = compact.toIAddress();
             // Fixed-size primitive types: no key prefix
@@ -777,31 +776,31 @@ class FqnVdxfUniValue extends VdxfUniValue {
                     continue;
                 }
                 case VDXF_Data.DataInt16Key.vdxfid: {
-                    const buf = buffer_1.Buffer.alloc(2);
+                    const buf = Buffer.alloc(2);
                     buf.writeInt16LE(value.toNumber());
                     writer.writeSlice(buf);
                     continue;
                 }
                 case VDXF_Data.DataUint16Key.vdxfid: {
-                    const buf = buffer_1.Buffer.alloc(2);
+                    const buf = Buffer.alloc(2);
                     buf.writeUInt16LE(value.toNumber());
                     writer.writeSlice(buf);
                     continue;
                 }
                 case VDXF_Data.DataInt32Key.vdxfid: {
-                    const buf = buffer_1.Buffer.alloc(4);
+                    const buf = Buffer.alloc(4);
                     buf.writeInt32LE(value.toNumber());
                     writer.writeSlice(buf);
                     continue;
                 }
                 case VDXF_Data.DataUint32Key.vdxfid: {
-                    const buf = buffer_1.Buffer.alloc(4);
+                    const buf = Buffer.alloc(4);
                     buf.writeUInt32LE(value.toNumber());
                     writer.writeSlice(buf);
                     continue;
                 }
                 case VDXF_Data.DataInt64Key.vdxfid: {
-                    const buf = buffer_1.Buffer.alloc(8);
+                    const buf = Buffer.alloc(8);
                     buf.writeBigInt64LE(BigInt(value.toString()));
                     writer.writeSlice(buf);
                     continue;
@@ -813,7 +812,7 @@ class FqnVdxfUniValue extends VdxfUniValue {
                     const oneHash = value;
                     if (oneHash.length != vdxf_1.HASH256_BYTE_LENGTH)
                         throw new Error("contentmap: hash data must be exactly 32 bytes");
-                    writer.writeSlice(buffer_1.Buffer.from(oneHash).reverse());
+                    writer.writeSlice(Buffer.from(oneHash).reverse());
                     continue;
                 }
             }
@@ -821,7 +820,7 @@ class FqnVdxfUniValue extends VdxfUniValue {
             writer.writeSlice(compact.toBuffer());
             switch (switchKey) {
                 case VDXF_Data.DataStringKey.vdxfid: {
-                    const valBuf = buffer_1.Buffer.from(value, "utf-8");
+                    const valBuf = Buffer.from(value, "utf-8");
                     writer.writeVarInt(new bn_js_1.BN(1));
                     writer.writeCompactSize(valBuf.length + varuint_1.default.encodingLength(valBuf.length));
                     writer.writeVarSlice(valBuf);
@@ -1056,7 +1055,7 @@ class FqnVdxfUniValue extends VdxfUniValue {
                 if (typeof obj != 'string')
                     throw new Error('Not JSON string as expected');
                 const inst = new FqnVdxfUniValue();
-                inst._rawBytes = (0, string_1.isHexString)(obj) ? buffer_1.Buffer.from(obj, "hex") : buffer_1.Buffer.from(obj, "utf-8");
+                inst._rawBytes = (0, string_1.isHexString)(obj) ? Buffer.from(obj, "hex") : Buffer.from(obj, "utf-8");
                 return inst;
             }
             if (obj.serializedhex) {
@@ -1064,13 +1063,13 @@ class FqnVdxfUniValue extends VdxfUniValue {
                     throw new Error("contentmap: If the \"serializedhex\" key is present, it's data must be only valid hex and complete");
                 }
                 const inst = new FqnVdxfUniValue();
-                inst._rawBytes = buffer_1.Buffer.from(obj.serializedhex, "hex");
+                inst._rawBytes = Buffer.from(obj.serializedhex, "hex");
                 return inst;
             }
             if (obj.serializedbase64) {
                 try {
                     const inst = new FqnVdxfUniValue();
-                    inst._rawBytes = buffer_1.Buffer.from(obj.serializedbase64, "base64");
+                    inst._rawBytes = Buffer.from(obj.serializedbase64, "base64");
                     return inst;
                 }
                 catch (e) {
@@ -1079,7 +1078,7 @@ class FqnVdxfUniValue extends VdxfUniValue {
             }
             if (obj.message) {
                 const inst = new FqnVdxfUniValue();
-                inst._rawBytes = buffer_1.Buffer.from(obj.message, "utf-8");
+                inst._rawBytes = Buffer.from(obj.message, "utf-8");
                 return inst;
             }
             obj = [obj];
@@ -1090,8 +1089,8 @@ class FqnVdxfUniValue extends VdxfUniValue {
                 if (typeof item != 'string')
                     throw new Error('Not JSON string as expected');
                 inst._rawBytes = (0, string_1.isHexString)(item)
-                    ? buffer_1.Buffer.from(item, "hex")
-                    : buffer_1.Buffer.from(item, "utf-8");
+                    ? Buffer.from(item, "hex")
+                    : Buffer.from(item, "utf-8");
                 continue;
             }
             for (const [rawKey, val] of Object.entries(item)) {
@@ -1099,38 +1098,38 @@ class FqnVdxfUniValue extends VdxfUniValue {
                 const switchKey = compact.toIAddress();
                 switch (switchKey) {
                     case VDXF_Data.DataByteKey.vdxfid: {
-                        const oneByte = buffer_1.Buffer.from(val, "hex");
+                        const oneByte = Buffer.from(val, "hex");
                         if (oneByte.length != 1)
                             throw new Error("contentmap: byte data must be exactly one byte");
                         inst._kvValues.set(compact, oneByte);
                         break;
                     }
                     case VDXF_Data.DataInt16Key.vdxfid: {
-                        const buf = buffer_1.Buffer.alloc(2);
+                        const buf = Buffer.alloc(2);
                         buf.writeInt16LE(val);
                         inst._kvValues.set(compact, buf);
                         break;
                     }
                     case VDXF_Data.DataUint16Key.vdxfid: {
-                        const buf = buffer_1.Buffer.alloc(2);
+                        const buf = Buffer.alloc(2);
                         buf.writeUInt16LE(val);
                         inst._kvValues.set(compact, buf);
                         break;
                     }
                     case VDXF_Data.DataInt32Key.vdxfid: {
-                        const buf = buffer_1.Buffer.alloc(4);
+                        const buf = Buffer.alloc(4);
                         buf.writeInt32LE(val);
                         inst._kvValues.set(compact, buf);
                         break;
                     }
                     case VDXF_Data.DataUint32Key.vdxfid: {
-                        const buf = buffer_1.Buffer.alloc(4);
+                        const buf = Buffer.alloc(4);
                         buf.writeUInt32LE(val);
                         inst._kvValues.set(compact, buf);
                         break;
                     }
                     case VDXF_Data.DataInt64Key.vdxfid: {
-                        const buf = buffer_1.Buffer.alloc(8);
+                        const buf = Buffer.alloc(8);
                         buf.writeIntLE(val, 0, 8);
                         inst._kvValues.set(compact, buf);
                         break;
@@ -1140,7 +1139,7 @@ class FqnVdxfUniValue extends VdxfUniValue {
                         inst._kvValues.set(compact, val);
                         break;
                     case VDXF_Data.DataUint256Key.vdxfid: {
-                        const oneHash = buffer_1.Buffer.from(val, "hex");
+                        const oneHash = Buffer.from(val, "hex");
                         if (oneHash.length != vdxf_1.HASH256_BYTE_LENGTH)
                             throw new Error("contentmap: hash data must be exactly 32 bytes");
                         inst._kvValues.set(compact, oneHash);
@@ -1152,7 +1151,7 @@ class FqnVdxfUniValue extends VdxfUniValue {
                     case VDXF_Data.DataByteVectorKey.vdxfid:
                         if (!(0, string_1.isHexString)(val))
                             throw new Error("contentmap: bytevector data must be valid hex");
-                        inst._kvValues.set(compact, buffer_1.Buffer.from(val, "hex"));
+                        inst._kvValues.set(compact, Buffer.from(val, "hex"));
                         break;
                     case VDXF_Data.DataCurrencyMapKey.vdxfid:
                         inst._kvValues.set(compact, CurrencyValueMap_1.CurrencyValueMap.fromJson(val, true));
@@ -1192,7 +1191,7 @@ class FqnVdxfUniValue extends VdxfUniValue {
         const ret = [];
         for (const [compact, value] of this._kvValues.entries()) {
             const jsonKey = compact.address;
-            if (buffer_1.Buffer.isBuffer(value)) {
+            if (Buffer.isBuffer(value)) {
                 ret.push({ [jsonKey]: value.toString('hex') });
             }
             else if (typeof value === 'string') {

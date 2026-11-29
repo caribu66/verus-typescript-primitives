@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TxDestination = void 0;
-const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const IdentityID_1 = require("./IdentityID");
 const KeyID_1 = require("./KeyID");
@@ -76,13 +75,13 @@ class TxDestination {
         return reader.offset;
     }
     toBuffer() {
-        const buffer = buffer_1.Buffer.alloc(this.getByteLength());
+        const buffer = Buffer.alloc(this.getByteLength());
         const writer = new BufferWriter(buffer);
         if (this.type.eq(TxDestination.TYPE_PKH) || this.type.eq(TxDestination.TYPE_PK)) {
             writer.writeVarSlice(this.data.toBuffer());
         }
         else {
-            const subWriter = new BufferWriter(buffer_1.Buffer.alloc(1 + this.data.getByteLength()));
+            const subWriter = new BufferWriter(Buffer.alloc(1 + this.data.getByteLength()));
             subWriter.writeUInt8(this.type.toNumber());
             subWriter.writeSlice(this.data.toBuffer());
             writer.writeVarSlice(subWriter.buffer);
@@ -90,14 +89,14 @@ class TxDestination {
         return writer.buffer;
     }
     static fromChunk(chunk) {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(varuint_1.default.encodingLength(chunk.length)));
+        const writer = new BufferWriter(Buffer.alloc(varuint_1.default.encodingLength(chunk.length)));
         writer.writeCompactSize(chunk.length);
         const dest = new TxDestination();
-        dest.fromBuffer(buffer_1.Buffer.concat([writer.buffer, chunk]));
+        dest.fromBuffer(Buffer.concat([writer.buffer, chunk]));
         return dest;
     }
     toChunk() {
-        return buffer_1.Buffer.from(this.toBuffer().subarray(varuint_1.default.encodingLength(this.data.toBuffer().length)));
+        return Buffer.from(this.toBuffer().subarray(varuint_1.default.encodingLength(this.data.toBuffer().length)));
     }
 }
 exports.TxDestination = TxDestination;

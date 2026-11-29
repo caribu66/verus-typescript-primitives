@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppEncryptionResponseDetails = void 0;
-const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const varint_1 = require("../../../utils/varint");
 const bufferutils_1 = require("../../../utils/bufferutils");
@@ -16,7 +15,7 @@ class AppEncryptionResponseDetails {
         var _a, _b, _c, _d, _e;
         this.version = (_a = data === null || data === void 0 ? void 0 : data.version) !== null && _a !== void 0 ? _a : new bn_js_1.BN(1);
         this.flags = (_b = data === null || data === void 0 ? void 0 : data.flags) !== null && _b !== void 0 ? _b : new bn_js_1.BN(0, 10);
-        this.incomingViewingKey = (_c = data === null || data === void 0 ? void 0 : data.incomingViewingKey) !== null && _c !== void 0 ? _c : buffer_1.Buffer.alloc(32);
+        this.incomingViewingKey = (_c = data === null || data === void 0 ? void 0 : data.incomingViewingKey) !== null && _c !== void 0 ? _c : Buffer.alloc(32);
         this.extendedViewingKey = (_d = data === null || data === void 0 ? void 0 : data.extendedViewingKey) !== null && _d !== void 0 ? _d : new SaplingExtendedViewingKey_1.SaplingExtendedViewingKey();
         this.address = (_e = data === null || data === void 0 ? void 0 : data.address) !== null && _e !== void 0 ? _e : new pbaas_1.SaplingPaymentAddress();
         if (data === null || data === void 0 ? void 0 : data.requestID) {
@@ -60,7 +59,7 @@ class AppEncryptionResponseDetails {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeVarInt(this.flags);
         if (this.containsRequestID()) {
             writer.writeSlice(this.requestID.toBuffer());
@@ -108,7 +107,7 @@ class AppEncryptionResponseDetails {
             version: new bn_js_1.BN(json.version, 10),
             flags: new bn_js_1.BN((_a = json.flags) !== null && _a !== void 0 ? _a : 0, 10),
             requestID: json.requestid ? CompactAddressObject_1.CompactIAddressObject.fromCompactAddressObjectJson(json.requestid) : undefined,
-            incomingViewingKey: buffer_1.Buffer.from(json.incomingviewingkey, 'hex'),
+            incomingViewingKey: Buffer.from(json.incomingviewingkey, 'hex'),
             extendedViewingKey: SaplingExtendedViewingKey_1.SaplingExtendedViewingKey.fromKeyString(json.extendedviewingkey),
             address: pbaas_1.SaplingPaymentAddress.fromAddressString(json.address),
             extendedSpendingKey: json.extendedspendingkey ? SaplingExtendedSpendingKey_1.SaplingExtendedSpendingKey.fromKeyString(json.extendedspendingkey) : undefined

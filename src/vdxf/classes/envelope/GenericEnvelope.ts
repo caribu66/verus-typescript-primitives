@@ -1,6 +1,5 @@
-import { Buffer } from 'buffer';
 import bufferutils from "../../../utils/bufferutils";
-import { encodeBase64Url } from '../../../utils/base64url';
+import base64url from "base64url";
 import { BN } from 'bn.js';
 import { BigNumber } from "../../../utils/types/BigNumber";
 import { OrdinalVDXFObject, OrdinalVDXFObjectJson } from "../ordinals/OrdinalVDXFObject";
@@ -407,7 +406,7 @@ export class GenericEnvelope implements SerializableEntity {
   }
 
   toString() {
-    return encodeBase64Url(this.toBuffer());
+    return base64url.encode(this.toBuffer());
   }
 
   toJson(): GenericEnvelopeJson {

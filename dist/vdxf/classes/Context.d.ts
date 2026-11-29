@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { VDXFObject } from "..";
 export declare class Context extends VDXFObject {
     kv: {

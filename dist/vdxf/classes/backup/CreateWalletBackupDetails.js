@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateWalletBackupDetails = void 0;
-const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const varuint_1 = require("../../../utils/varuint");
@@ -17,7 +16,7 @@ class CreateWalletBackupDetails {
         return varuint_1.default.encodingLength(this.backupType.toNumber());
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.backupType.toNumber());
         return writer.buffer;
     }

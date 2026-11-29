@@ -20,7 +20,6 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-import { Buffer } from 'buffer';
 import { BigNumber } from "./types/BigNumber";
 import varuint from "./varuint";
 import varint from './varint'
@@ -146,11 +145,8 @@ class BufferReader {
   buffer: Buffer;
   offset: number;
 
-  constructor(buffer: Uint8Array, offset: number = 0) {
-    // Decode through the local Buffer implementation while sharing the original bytes.
-    this.buffer = Buffer.isBuffer(buffer)
-      ? buffer
-      : Buffer.from(buffer.buffer, buffer.byteOffset, buffer.byteLength);
+  constructor(buffer: Buffer, offset: number = 0) {
+    this.buffer = buffer;
     this.offset = offset;
   }
 

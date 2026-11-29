@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import bufferutils from "../../../utils/bufferutils";
 import { SerializableEntity } from "../../../utils/types/SerializableEntity";
 import varuint from "../../../utils/varuint";

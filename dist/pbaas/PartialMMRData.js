@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PartialMMRData = void 0;
-const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const varint_1 = require("../utils/varint");
 const bufferutils_1 = require("../utils/bufferutils");
@@ -108,7 +107,7 @@ class PartialMMRData {
         return reader.offset;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getPartialMMRDataByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getPartialMMRDataByteLength()));
         // Serialize flags
         writer.writeVarInt(this.flags);
         writer.writeCompactSize(this.data.length);
@@ -173,13 +172,13 @@ class PartialMMRData {
                 else {
                     return {
                         type: new bn_js_1.BN(x.type, 10),
-                        data: buffer_1.Buffer.from(x.data, 'hex')
+                        data: Buffer.from(x.data, 'hex')
                     };
                 }
             }) : undefined,
-            salt: json.salt ? json.salt.map(x => buffer_1.Buffer.from(x, 'hex')) : undefined,
+            salt: json.salt ? json.salt.map(x => Buffer.from(x, 'hex')) : undefined,
             mmrhashtype: json.mmrhashtype ? new bn_js_1.BN(json.mmrhashtype, 10) : undefined,
-            priormmr: json.priormmr ? json.priormmr.map(x => buffer_1.Buffer.from(x, 'hex')) : undefined,
+            priormmr: json.priormmr ? json.priormmr.map(x => Buffer.from(x, 'hex')) : undefined,
         });
     }
     toCLIJson() {
@@ -267,7 +266,7 @@ class PartialMMRData {
         let mmrhashtype;
         for (const unit of json.mmrdata) {
             if (typeof unit === 'string') {
-                data.push({ type: pbaas_1.DATA_TYPE_RAWSTRINGDATA, data: buffer_1.Buffer.from(unit, 'hex') });
+                data.push({ type: pbaas_1.DATA_TYPE_RAWSTRINGDATA, data: Buffer.from(unit, 'hex') });
             }
             else {
                 const unitMmrData = unit["vdxfdata"] ? unit : unit;
@@ -275,22 +274,22 @@ class PartialMMRData {
                 const dataValue = unitMmrData[dataKey];
                 switch (dataKey) {
                     case "filename":
-                        data.push({ type: pbaas_1.DATA_TYPE_FILENAME, data: buffer_1.Buffer.from(dataValue, 'utf-8') });
+                        data.push({ type: pbaas_1.DATA_TYPE_FILENAME, data: Buffer.from(dataValue, 'utf-8') });
                         break;
                     case "message":
-                        data.push({ type: pbaas_1.DATA_TYPE_MESSAGE, data: buffer_1.Buffer.from(dataValue, 'utf-8') });
+                        data.push({ type: pbaas_1.DATA_TYPE_MESSAGE, data: Buffer.from(dataValue, 'utf-8') });
                         break;
                     case "vdxfdata":
                         data.push({ type: pbaas_1.DATA_TYPE_VDXFDATA, data: VdxfUniValue_1.VdxfUniValue.fromJson(dataValue) });
                         break;
                     case "serializedhex":
-                        data.push({ type: pbaas_1.DATA_TYPE_HEX, data: buffer_1.Buffer.from(dataValue, 'hex') });
+                        data.push({ type: pbaas_1.DATA_TYPE_HEX, data: Buffer.from(dataValue, 'hex') });
                         break;
                     case "serializedbase64":
-                        data.push({ type: pbaas_1.DATA_TYPE_BASE64, data: buffer_1.Buffer.from(dataValue, 'base64') });
+                        data.push({ type: pbaas_1.DATA_TYPE_BASE64, data: Buffer.from(dataValue, 'base64') });
                         break;
                     case "datahash":
-                        data.push({ type: pbaas_1.DATA_TYPE_DATAHASH, data: buffer_1.Buffer.from(dataValue, 'hex') });
+                        data.push({ type: pbaas_1.DATA_TYPE_DATAHASH, data: Buffer.from(dataValue, 'hex') });
                         break;
                     default:
                         throw new Error("Unrecognized data key type");
@@ -298,10 +297,10 @@ class PartialMMRData {
             }
         }
         if (json.mmrsalt) {
-            salt = json.mmrsalt.map(x => buffer_1.Buffer.from(x, 'hex'));
+            salt = json.mmrsalt.map(x => Buffer.from(x, 'hex'));
         }
         if (json.priormmr) {
-            priormmr = json.priormmr.map(x => buffer_1.Buffer.from(x, 'hex'));
+            priormmr = json.priormmr.map(x => Buffer.from(x, 'hex'));
         }
         if (json.mmrhashtype) {
             switch (json.mmrhashtype) {

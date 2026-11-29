@@ -1,9 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.GenericEnvelope = void 0;
-const buffer_1 = require("buffer");
 const bufferutils_1 = require("../../../utils/bufferutils");
-const base64url_1 = require("../../../utils/base64url");
+const base64url_1 = require("base64url");
 const bn_js_1 = require("bn.js");
 const OrdinalVDXFObject_1 = require("../ordinals/OrdinalVDXFObject");
 const varuint_1 = require("../../../utils/varuint");
@@ -140,7 +139,7 @@ class GenericEnvelope {
         return length;
     }
     getDetailsBuffer() {
-        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.getDetailsBufferLength()));
+        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.getDetailsBufferLength()));
         if (this.detailsAreEncrypted()) {
             writer.writeSlice(this.getEncryptedDetailsDescriptor().toBuffer());
         }
@@ -205,7 +204,7 @@ class GenericEnvelope {
         return length;
     }
     getDataBufferAfterSig() {
-        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.getDataBufferLengthAfterSig()));
+        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.getDataBufferLengthAfterSig()));
         if (this.hasRequestID()) {
             writer.writeSlice(this.requestID.toBuffer());
         }
@@ -238,7 +237,7 @@ class GenericEnvelope {
         return this.getByteLengthOptionalSig(true);
     }
     toBufferOptionalSig(includeSig = true, forHashing = false) {
-        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.internalGetByteLength(includeSig, forHashing)));
+        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.internalGetByteLength(includeSig, forHashing)));
         writer.writeCompactSize(this.version.toNumber());
         writer.writeCompactSize(this.flags.toNumber());
         if (this.isSigned() && includeSig) {
@@ -280,7 +279,7 @@ class GenericEnvelope {
         return reader.offset;
     }
     toString() {
-        return (0, base64url_1.encodeBase64Url)(this.toBuffer());
+        return base64url_1.default.encode(this.toBuffer());
     }
     toJson() {
         const details = [];

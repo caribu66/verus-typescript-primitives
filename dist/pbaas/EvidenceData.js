@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EvidenceData = exports.MultiPartDescriptor = exports.ETypes = void 0;
-const buffer_1 = require("buffer");
 const varint_1 = require("../utils/varint");
 const varuint_1 = require("../utils/varuint");
 const address_1 = require("../utils/address");
@@ -32,7 +31,7 @@ class MultiPartDescriptor {
         return byteLength;
     }
     toBuffer() {
-        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const bufferWriter = new BufferWriter(Buffer.alloc(this.getByteLength()));
         bufferWriter.writeVarInt(this.index);
         bufferWriter.writeVarInt(this.total_length);
         bufferWriter.writeVarInt(this.start);
@@ -53,7 +52,7 @@ class EvidenceData {
         this.type = (data === null || data === void 0 ? void 0 : data.type) || new bn_js_1.BN(ETypes.TYPE_DATA); // holding a transaction proof of export with finalization referencing finalization of root notarization
         this.md = data === null || data === void 0 ? void 0 : data.md;
         this.vdxfd = data === null || data === void 0 ? void 0 : data.vdxfd;
-        this.data_vec = (data === null || data === void 0 ? void 0 : data.data_vec) || buffer_1.Buffer.alloc(0);
+        this.data_vec = (data === null || data === void 0 ? void 0 : data.data_vec) || Buffer.alloc(0);
     }
     getByteLength() {
         let byteLength = 0;
@@ -72,7 +71,7 @@ class EvidenceData {
         return byteLength;
     }
     toBuffer() {
-        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const bufferWriter = new BufferWriter(Buffer.alloc(this.getByteLength()));
         //yes read twice
         bufferWriter.writeVarInt(this.version);
         bufferWriter.writeVarInt(this.version);
@@ -116,7 +115,7 @@ class EvidenceData {
     }
     static fromJson(data) {
         const newEvidenceData = new EvidenceData();
-        newEvidenceData.fromBuffer(buffer_1.Buffer.from(data.hex, 'hex'));
+        newEvidenceData.fromBuffer(Buffer.from(data.hex, 'hex'));
         return newEvidenceData;
     }
 }

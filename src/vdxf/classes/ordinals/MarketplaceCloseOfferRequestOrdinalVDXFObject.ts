@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { MARKETPLACE_CLOSEOFFER_REQUEST_VDXF_ORDINAL } from "../../../constants/ordinals/ordinals";
 import { SerializableDataEntity } from "../../../utils/types/SerializableEntity";
 import { OrdinalVDXFObjectInterfaceTemplate, OrdinalVDXFObjectJsonTemplate } from "./OrdinalVDXFObject";

@@ -15,7 +15,6 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthenticationRequestDetails = void 0;
-const buffer_1 = require("buffer");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const bn_js_1 = require("bn.js");
 const varuint_1 = require("../../../utils/varuint");
@@ -68,7 +67,7 @@ class AuthenticationRequestDetails {
         return length;
     }
     toBuffer() {
-        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.flags.toNumber());
         if (this.hasRequestID()) {
             writer.writeSlice(this.requestID.toBuffer());

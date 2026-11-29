@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CrossChainDataRef = void 0;
-const buffer_1 = require("buffer");
 const bufferutils_1 = require("../utils/bufferutils");
 const PBaaSEvidenceRef_1 = require("./PBaaSEvidenceRef");
 const IdentityMultimapRef_1 = require("./IdentityMultimapRef");
@@ -28,7 +27,7 @@ class CrossChainDataRef {
         return byteLength;
     }
     toBuffer() {
-        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const bufferWriter = new BufferWriter(Buffer.alloc(this.getByteLength()));
         bufferWriter.writeUInt8(this.which());
         bufferWriter.writeSlice(this.ref.toBuffer());
         return bufferWriter.buffer;

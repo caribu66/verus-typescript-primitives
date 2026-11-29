@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Decision = void 0;
-const buffer_1 = require("buffer");
 const __1 = require("..");
 const bufferutils_1 = require("../../utils/bufferutils");
 const varuint_1 = require("../../utils/varuint");
@@ -45,7 +44,7 @@ class Decision extends __1.VDXFObject {
         return length;
     }
     toDataBuffer() {
-        const buffer = buffer_1.Buffer.alloc(this.dataByteLength());
+        const buffer = Buffer.alloc(this.dataByteLength());
         const writer = new bufferutils_1.default.BufferWriter(buffer);
         const _decision_id = Hash160_1.Hash160.fromAddress(this.decision_id, true);
         const _created_at = this.created_at;

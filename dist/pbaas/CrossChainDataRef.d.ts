@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { SerializableEntity } from '../utils/types/SerializableEntity';
 import { PBaaSEvidenceRef, PBaaSEvidenceRefJson } from './PBaaSEvidenceRef';
 import { IdentityMultimapRef, IdentityMultimapRefJson } from './IdentityMultimapRef';

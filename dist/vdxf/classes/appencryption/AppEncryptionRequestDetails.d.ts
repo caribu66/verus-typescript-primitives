@@ -15,7 +15,6 @@
  *
  * The FLAG_RETURN_ESK flag can be set to signal that the Extended Spending Key should be returned.
  */
-import { Buffer } from 'buffer';
 import { BigNumber } from '../../../utils/types/BigNumber';
 import { SerializableEntity } from '../../../utils/types/SerializableEntity';
 import { CompactIAddressObject, CompactAddressObjectJson } from '../CompactAddressObject';

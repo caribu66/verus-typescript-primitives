@@ -1,6 +1,5 @@
-import { Buffer } from 'buffer';
 import { BN } from 'bn.js';
-import { decodeBase64Url } from '../../utils/base64url';
+import base64url from 'base64url';
 import { createHash } from 'crypto';
 import { DATA_TYPE_MMRDATA, DEFAULT_VERUS_CHAINID, HASH_TYPE_SHA256, NULL_I_ADDR } from '../../constants/pbaas';
 import { ContentMultiMap, CreateWalletBackupDetails, DEST_PKH, fromBase58Check, GenericRequest, IDENTITY_VERSION_PBAAS, IdentityID, IdentityUpdateRequestDetails, KeyID, PartialIdentity, PartialMMRData, PartialSignData, PartialSignDataInitData, ResponseURI, SaplingPaymentAddress, SpendableKeyDetails, TransferDestination, VerusPayInvoiceDetails } from '../../';
@@ -433,7 +432,7 @@ describe('GenericRequest — buffer / URI / QR operations', () => {
     const req = new GenericRequest({ details: [detail] });
 
     const str = req.toString();
-    const buf = decodeBase64Url(str);
+    const buf = base64url.toBuffer(str);
     const parsed = new GenericRequest();
     parsed.fromBuffer(buf, 0);
     expect(parsed.details[0].toJson()).toEqual(detail.toJson());

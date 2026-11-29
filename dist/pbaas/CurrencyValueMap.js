@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CurrencyValueMap = void 0;
-const buffer_1 = require("buffer");
 const varint_1 = require("../utils/varint");
 const varuint_1 = require("../utils/varuint");
 const address_1 = require("../utils/address");
@@ -37,7 +36,7 @@ class CurrencyValueMap {
         return byteLength;
     }
     toBuffer() {
-        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const bufferWriter = new BufferWriter(Buffer.alloc(this.getByteLength()));
         if (this.multivalue) {
             const entries = [];
             bufferWriter.writeCompactSize(this.valueMap.size);
@@ -50,14 +49,14 @@ class CurrencyValueMap {
             entries.sort((a, b) => {
                 const aKey = Object.keys(a)[0];
                 const bKey = Object.keys(b)[0];
-                const aBuf = buffer_1.Buffer.from(aKey, 'hex');
-                const bBuf = buffer_1.Buffer.from(bKey, 'hex');
+                const aBuf = Buffer.from(aKey, 'hex');
+                const bBuf = Buffer.from(bKey, 'hex');
                 return aBuf.compare(bBuf);
             });
             for (const value of entries) {
                 const key = Object.keys(value)[0];
                 const innervalue = value[key];
-                bufferWriter.writeSlice(buffer_1.Buffer.from(key, 'hex'));
+                bufferWriter.writeSlice(Buffer.from(key, 'hex'));
                 bufferWriter.writeInt64(innervalue);
             }
         }

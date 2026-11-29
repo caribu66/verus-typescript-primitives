@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { BigNumber } from "./types/BigNumber";
 export declare const readUInt64LE: (buffer: Buffer, offset: number) => number;
 export declare const writeUInt64LE: (buffer: Buffer, value: number, offset: number) => number;
@@ -29,7 +28,7 @@ declare class BufferWriter {
 declare class BufferReader {
     buffer: Buffer;
     offset: number;
-    constructor(buffer: Uint8Array, offset?: number);
+    constructor(buffer: Buffer, offset?: number);
     readUInt8(): number;
     readUInt16(): number;
     readInt32(): number;

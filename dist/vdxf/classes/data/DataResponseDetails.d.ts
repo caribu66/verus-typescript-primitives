@@ -34,7 +34,6 @@
  * - Timestamp metadata (createdAt) is needed for the response
  * - Response validation and integrity checking via SHA-256 is required
  */
-import { Buffer } from 'buffer';
 import { BigNumber } from '../../../utils/types/BigNumber';
 import { SerializableEntity } from '../../../utils/types/SerializableEntity';
 import { DataDescriptor, DataDescriptorJson } from '../../../pbaas';

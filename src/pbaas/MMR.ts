@@ -3,7 +3,6 @@
 
 var blake2b = require('blake2b')
 
-import { Buffer } from 'buffer';
 import { BN } from 'bn.js';
 import { VDXFObject } from "../vdxf";
 import varuint from '../utils/varuint'

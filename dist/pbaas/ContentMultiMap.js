@@ -2,7 +2,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FqnContentMultiMap = exports.ContentMultiMap = exports.KvContent = void 0;
 exports.isKvValueArrayItemVdxfUniValueJson = isKvValueArrayItemVdxfUniValueJson;
-const buffer_1 = require("buffer");
 const varuint_1 = require("../utils/varuint");
 const bufferutils_1 = require("../utils/bufferutils");
 const address_1 = require("../utils/address");
@@ -17,7 +16,7 @@ function isKvValueArrayItemVdxfUniValueJson(x) {
         const val = x[key];
         try {
             const { version, hash } = (0, address_1.fromBase58Check)(key);
-            return version === vdxf_1.I_ADDR_VERSION && (buffer_1.Buffer.isBuffer(val) || typeof val === 'string');
+            return version === vdxf_1.I_ADDR_VERSION && (Buffer.isBuffer(val) || typeof val === 'string');
         }
         catch (e) {
             return false;
@@ -50,7 +49,7 @@ class ContentMultiMap {
                         length += varuint_1.default.encodingLength(nCMMNOLength);
                         length += nCMMNOLength;
                     }
-                    else if (buffer_1.Buffer.isBuffer(n)) {
+                    else if (Buffer.isBuffer(n)) {
                         const nBuf = n;
                         length += varuint_1.default.encodingLength(nBuf.length);
                         length += nBuf.length;
@@ -65,7 +64,7 @@ class ContentMultiMap {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.kvContent.size);
         for (const [key, value] of this.kvContent.entries()) {
             writer.writeSlice((0, address_1.fromBase58Check)(key.toIAddress()).hash);
@@ -76,7 +75,7 @@ class ContentMultiMap {
                         const nCMMNOBuf = n.toBuffer();
                         writer.writeVarSlice(nCMMNOBuf);
                     }
-                    else if (buffer_1.Buffer.isBuffer(n)) {
+                    else if (Buffer.isBuffer(n)) {
                         const nBuf = n;
                         writer.writeVarSlice(nBuf);
                     }
@@ -125,13 +124,13 @@ class ContentMultiMap {
             if (keybytes && value != null) {
                 const valueArray = Array.isArray(value) ? value : [value];
                 if (typeof value === 'string' && (0, string_1.isHexString)(value)) {
-                    content.set(compactKey, [buffer_1.Buffer.from(value, 'hex')]);
+                    content.set(compactKey, [Buffer.from(value, 'hex')]);
                 }
                 else if (Array.isArray(value) || typeof value === 'object') {
                     const items = [];
                     for (const x of valueArray) {
                         if (typeof x === 'string') {
-                            items.push(buffer_1.Buffer.from(x, 'hex'));
+                            items.push(Buffer.from(x, 'hex'));
                         }
                         else if (typeof x === 'object' && x != null) {
                             const uniVal = VdxfUniValue_1.VdxfUniValue.fromJson(x);
@@ -158,7 +157,7 @@ class ContentMultiMap {
                     if (n instanceof VdxfUniValue_1.VdxfUniValue) {
                         items.push(n.toJson());
                     }
-                    else if (buffer_1.Buffer.isBuffer(n)) {
+                    else if (Buffer.isBuffer(n)) {
                         items.push(n.toString('hex'));
                     }
                     else
@@ -194,7 +193,7 @@ class FqnContentMultiMap extends ContentMultiMap {
                         length += varuint_1.default.encodingLength(nCMMNOLength);
                         length += nCMMNOLength;
                     }
-                    else if (buffer_1.Buffer.isBuffer(n)) {
+                    else if (Buffer.isBuffer(n)) {
                         const nBuf = n;
                         length += varuint_1.default.encodingLength(nBuf.length);
                         length += nBuf.length;
@@ -209,7 +208,7 @@ class FqnContentMultiMap extends ContentMultiMap {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.kvContent.size);
         for (const [key, value] of this.kvContent.entries()) {
             writer.writeSlice(key.toBuffer());
@@ -220,7 +219,7 @@ class FqnContentMultiMap extends ContentMultiMap {
                         const nCMMNOBuf = n.toBuffer();
                         writer.writeVarSlice(nCMMNOBuf);
                     }
-                    else if (buffer_1.Buffer.isBuffer(n)) {
+                    else if (Buffer.isBuffer(n)) {
                         const nBuf = n;
                         writer.writeVarSlice(nBuf);
                     }
@@ -268,13 +267,13 @@ class FqnContentMultiMap extends ContentMultiMap {
             if (keybytes && value != null) {
                 const valueArray = Array.isArray(value) ? value : [value];
                 if (typeof value === 'string' && (0, string_1.isHexString)(value)) {
-                    content.set(compactKey, [buffer_1.Buffer.from(value, 'hex')]);
+                    content.set(compactKey, [Buffer.from(value, 'hex')]);
                 }
                 else if (Array.isArray(value) || typeof value === 'object') {
                     const items = [];
                     for (const x of valueArray) {
                         if (typeof x === 'string') {
-                            items.push(buffer_1.Buffer.from(x, 'hex'));
+                            items.push(Buffer.from(x, 'hex'));
                         }
                         else if (typeof x === 'object' && x != null) {
                             const uniVal = VdxfUniValue_1.FqnVdxfUniValue.fromJson(x);

@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { VerifiableSignatureData } from "../../vdxf/classes/VerifiableSignatureData";
 import { CompactAddressObject, CompactIAddressObject } from "../../vdxf/classes/CompactAddressObject";
 import { HASH_TYPE_SHA256 } from '../../constants/pbaas';

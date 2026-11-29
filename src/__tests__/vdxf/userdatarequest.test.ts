@@ -1,5 +1,4 @@
 
-import { Buffer } from 'buffer';
 import { CompactAddressObject, CompactIAddressObject, UserDataRequestDetails, UserDataRequestJson } from "../../vdxf/classes";
 import { DEFAULT_HASH_TYPE, HASH_TYPE_SHA256D } from "../../constants/pbaas";
 

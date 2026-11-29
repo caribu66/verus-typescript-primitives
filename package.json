@@ -20,10 +20,10 @@
   "repository": "https://github.com/VerusCoin/verus-typescript-primitives.git",
   "license": "MIT",
   "dependencies": {
+    "base64url": "3.0.1",
     "blake2b": "https://github.com/VerusCoin/blake2b",
     "bn.js": "5.2.3",
     "bs58check": "2.0.0",
-    "buffer": "^6.0.3",
     "create-hash": "1.2.0",
     "bech32": "2.0.0"
   },

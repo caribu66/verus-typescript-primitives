@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { BN } from 'bn.js';
 import { SerializableEntity } from '../../../utils/types/SerializableEntity';
 import varuint from '../../../utils/varuint';

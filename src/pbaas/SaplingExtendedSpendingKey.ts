@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import bufferutils from '../utils/bufferutils';
 import { decodeSaplingExtendedSpendingKey, encodeSaplingExtendedSpendingKey, SaplingExtendedSpendingKeyData } from '../utils/sapling';
 import { SerializableEntity } from '../utils/types/SerializableEntity';

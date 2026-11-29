@@ -38,7 +38,6 @@
  * - Response validation and integrity checking via SHA-256 is required
  */
 
-import { Buffer } from 'buffer';
 import { BigNumber } from '../../../utils/types/BigNumber';
 import { BN } from 'bn.js';
 import varint from '../../../utils/varint';

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.GeneralTypeOrdinalVDXFObject = exports.OrdinalVDXFObject = exports.getOrdinalVDXFObjectClassForType = void 0;
-const buffer_1 = require("buffer");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const bn_js_1 = require("bn.js");
 const varuint_1 = require("../../../utils/varuint");
@@ -40,7 +39,7 @@ class OrdinalVDXFObject {
                 this.data = request.data;
             }
             else
-                this.data = buffer_1.Buffer.alloc(0);
+                this.data = Buffer.alloc(0);
         }
         else if (request.type == null) {
             this.type = ordinals_1.DATA_DESCRIPTOR_VDXF_ORDINAL;
@@ -86,7 +85,7 @@ class OrdinalVDXFObject {
         return 0;
     }
     toDataBuffer() {
-        return buffer_1.Buffer.alloc(0);
+        return Buffer.alloc(0);
     }
     fromDataBuffer(buffer, rootSystemName) { }
     getByteLength() {
@@ -96,7 +95,7 @@ class OrdinalVDXFObject {
             length += (0, address_1.fromBase58Check)(this.key).hash.length;
         }
         else if (this.isDefinedByTextVdxfKey() || this.isDefinedByIDOrCurrencyFQN()) {
-            const utf8Key = buffer_1.Buffer.from(this.key, 'utf8');
+            const utf8Key = Buffer.from(this.key, 'utf8');
             length += varuint_1.default.encodingLength(utf8Key.length);
             length += utf8Key.length;
         }
@@ -107,13 +106,13 @@ class OrdinalVDXFObject {
         return length;
     }
     toBuffer() {
-        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.type.toNumber());
         if (this.isDefinedByVdxfKey()) {
             writer.writeSlice((0, address_1.fromBase58Check)(this.key).hash);
         }
         else if (this.isDefinedByTextVdxfKey() || this.isDefinedByIDOrCurrencyFQN()) {
-            writer.writeVarSlice(buffer_1.Buffer.from(this.key, 'utf8'));
+            writer.writeVarSlice(Buffer.from(this.key, 'utf8'));
         }
         writer.writeVarInt(this.version);
         writer.writeVarSlice(this.toDataBuffer());
@@ -195,7 +194,7 @@ OrdinalVDXFObject.VERSION_CURRENT = new bn_js_1.BN(1, 10);
 class GeneralTypeOrdinalVDXFObject extends OrdinalVDXFObject {
     constructor(request = {
         type: ordinals_1.VDXF_OBJECT_RESERVED_BYTE_I_ADDR,
-        data: buffer_1.Buffer.alloc(0),
+        data: Buffer.alloc(0),
         key: vdxf_1.NULL_ADDRESS
     }) {
         super({
@@ -211,12 +210,12 @@ class GeneralTypeOrdinalVDXFObject extends OrdinalVDXFObject {
         return this.data;
     }
     fromDataBuffer(buffer, rootSystemName) {
-        this.data = buffer_1.Buffer.from(buffer);
+        this.data = Buffer.from(buffer);
     }
     static fromJson(details) {
         return new GeneralTypeOrdinalVDXFObject({
             key: details.vdxfkey,
-            data: details.data ? buffer_1.Buffer.from(details.data, 'hex') : undefined,
+            data: details.data ? Buffer.from(details.data, 'hex') : undefined,
             type: details.type ? new bn_js_1.BN(details.type) : ordinals_1.VDXF_OBJECT_RESERVED_BYTE_I_ADDR
         });
     }

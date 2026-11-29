@@ -17,7 +17,6 @@
  *
 
  */
-import { Buffer } from 'buffer';
 import { BigNumber } from '../../../utils/types/BigNumber';
 import { SerializableEntity } from '../../../utils/types/SerializableEntity';
 import { DataDescriptor, DataDescriptorJson } from '../../../pbaas';

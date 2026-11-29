@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SpendableKeyDetails = void 0;
-const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const SeedDetails_1 = require("./SeedDetails");
 class SpendableKeyDetails extends SeedDetails_1.SeedDetails {
@@ -15,7 +14,7 @@ class SpendableKeyDetails extends SeedDetails_1.SeedDetails {
             seedFormat: new bn_js_1.BN((_b = json.seedformat) !== null && _b !== void 0 ? _b : SpendableKeyDetails.DEFAULT_SEED_FORMAT.toNumber(), 10),
             encryptionFormat: new bn_js_1.BN((_c = json.encryptionformat) !== null && _c !== void 0 ? _c : SpendableKeyDetails.DEFAULT_ENCRYPTION_FORMAT.toNumber(), 10),
             KDFIters: new bn_js_1.BN((_d = json.KDFIters) !== null && _d !== void 0 ? _d : 0, 10),
-            data: json.data ? buffer_1.Buffer.from(json.data, 'hex') : buffer_1.Buffer.alloc(0)
+            data: json.data ? Buffer.from(json.data, 'hex') : Buffer.alloc(0)
         });
     }
 }

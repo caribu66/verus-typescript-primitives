@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { LOGIN_CONSENT_DECISION_VDXF_KEY, VDXFObject } from "..";
 import bufferutils from "../../utils/bufferutils";
 import varuint from "../../utils/varuint";

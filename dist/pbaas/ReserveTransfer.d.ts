@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { CurrencyValueMap } from './CurrencyValueMap';
 import { BigNumber } from '../utils/types/BigNumber';
 import { TokenOutput } from './TokenOutput';

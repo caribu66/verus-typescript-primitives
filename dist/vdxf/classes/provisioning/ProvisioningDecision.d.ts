@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { Decision } from "../Decision";
 import { Context } from "../Context";
 import { ProvisioningRequest } from "./ProvisioningRequest";

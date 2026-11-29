@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { BigNumber } from '../utils/types/BigNumber';
 import { IdentityID } from './IdentityID';
 import { KeyID } from './KeyID';

@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { BN } from 'bn.js'
 import { PartialSignData, PartialSignDataInitData } from '../../pbaas/PartialSignData'
 import { IdentityID } from '../../pbaas/IdentityID'

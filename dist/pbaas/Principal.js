@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Principal = exports.PRINCIPAL_VERSION_CURRENT = exports.PRINCIPAL_VERSION_INVALID = exports.PRINCIPAL_DEFAULT_FLAGS = void 0;
-const buffer_1 = require("buffer");
 const bufferutils_1 = require("../utils/bufferutils");
 const bn_js_1 = require("bn.js");
 const varuint_1 = require("../utils/varuint");
@@ -68,7 +67,7 @@ class Principal {
         return this.getSelfByteLength();
     }
     toBuffer() {
-        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getSelfByteLength()));
+        const writer = new BufferWriter(Buffer.alloc(this.getSelfByteLength()));
         if (this.containsVersion())
             writer.writeUInt32(this.version.toNumber());
         if (this.containsFlags())

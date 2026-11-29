@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { CompactAddressObject, CompactAddressXVariant, CompactXAddressObject } from '../../vdxf/classes/CompactAddressObject';
 import { BN } from "bn.js";
 

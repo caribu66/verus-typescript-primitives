@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import { DataDescriptor, } from "../../pbaas/DataDescriptor";
 import { PBaaSEvidenceRef } from "../../pbaas/PBaaSEvidenceRef";
 import { UTXORef } from "../../pbaas/UTXORef";
