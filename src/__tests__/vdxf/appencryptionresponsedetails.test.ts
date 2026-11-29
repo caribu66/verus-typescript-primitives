@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { SaplingExtendedViewingKey } from '../../pbaas/SaplingExtendedViewingKey';
 import { SaplingExtendedSpendingKey } from '../../pbaas/SaplingExtendedSpendingKey';
 import { SaplingPaymentAddress } from '../../pbaas/SaplingPaymentAddress';

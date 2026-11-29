@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { VERUSPAY_INVOICE_DETAILS_VDXF_ORDINAL } from "../../../constants/ordinals/ordinals";
 import { VERUSPAY_VERSION_CURRENT } from "../../../constants/vdxf/veruspay";
 import { SerializableDataEntity } from "../../../utils/types/SerializableEntity";

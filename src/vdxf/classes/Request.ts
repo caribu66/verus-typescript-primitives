@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import {
   LOGIN_CONSENT_REQUEST_VDXF_KEY,
   WALLET_VDXF_KEY,
@@ -12,7 +13,7 @@ import bufferutils from "../../utils/bufferutils";
 import { HASH160_BYTE_LENGTH, I_ADDR_VERSION, R_ADDR_VERSION, VERUS_DATA_SIGNATURE_PREFIX } from "../../constants/vdxf";
 import { fromBase58Check, toBase58Check } from "../../utils/address";
 import createHash = require("create-hash");
-import base64url from "base64url";
+import { decodeBase64Url } from '../../utils/base64url';
 
 export interface RequestInterface {
   system_id: string;
@@ -189,7 +190,7 @@ export class Request extends VDXFObject {
   static fromWalletDeeplinkUri(uri: string): Request {
     const split = uri.split(`${LOGIN_CONSENT_REQUEST_VDXF_KEY.vdxfid}=`);
     const req = new Request();
-    req.fromBuffer(base64url.toBuffer(split[1]));
+    req.fromBuffer(decodeBase64Url(split[1]));
 
     return req;
   }
@@ -202,7 +203,7 @@ export class Request extends VDXFObject {
 
   static fromQrString(qrstring: string): Request {
     const req = new Request();
-    req.fromBuffer(base64url.toBuffer(qrstring));
+    req.fromBuffer(decodeBase64Url(qrstring));
 
     return req;
   }

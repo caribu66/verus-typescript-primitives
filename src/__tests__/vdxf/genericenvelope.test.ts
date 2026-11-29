@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { DEFAULT_VERUS_CHAINID } from '../../constants/pbaas';
 import { createHash } from 'crypto';
 import { DataDescriptor } from '../../pbaas/DataDescriptor';

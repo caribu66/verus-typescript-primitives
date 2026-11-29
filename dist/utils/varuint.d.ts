@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 export declare const encode: (number: number, buffer: Buffer, offset: number) => {
     buffer: Buffer;
     bytes: number;

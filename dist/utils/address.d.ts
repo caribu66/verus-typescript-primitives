@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 export declare const fromBase58Check: (address: string) => {
     version: number;
     hash: Buffer;

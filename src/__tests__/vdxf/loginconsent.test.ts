@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { Context } from "../../vdxf/classes/Context";
 import { Credential } from "../../pbaas/Credential";
 import { Hash160 } from "../../vdxf/classes/Hash160";

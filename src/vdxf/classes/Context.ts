@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { VDXFObject, LOGIN_CONSENT_CONTEXT_VDXF_KEY } from "..";
 import { HASH160_BYTE_LENGTH, I_ADDR_VERSION } from "../../constants/vdxf";
 import { fromBase58Check, toBase58Check } from "../../utils/address";

@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DefinedKey = void 0;
+const buffer_1 = require("buffer");
 const bufferutils_1 = require("../utils/bufferutils");
 const bn_js_1 = require("bn.js");
 const varuint_1 = require("../utils/varuint");
@@ -42,7 +43,7 @@ class DefinedKey {
         return !!(this.flags.and(DefinedKey.DEFINEDKEY_COMBINES_INDEX_NUM).toNumber());
     }
     getFqnBuffer() {
-        return Buffer.from(this.vdxfuri, 'utf8');
+        return buffer_1.Buffer.from(this.vdxfuri, 'utf8');
     }
     getDataKey(testnet = false) {
         if (this.combinedVDXFKey || this.combinedHash || this.indexNum) {
@@ -75,7 +76,7 @@ class DefinedKey {
         return this.getSelfByteLength();
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getSelfByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getSelfByteLength()));
         writer.writeVarInt(this.version);
         writer.writeVarInt(this.flags);
         writer.writeVarSlice(this.getFqnBuffer());

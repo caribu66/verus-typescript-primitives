@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { ContentMultiMapRemove } from "../../pbaas/ContentMultiMapRemove";
 import { DATA_TYPE_STRING } from "../../vdxf";
 import { VDXF_UNI_VALUE_VERSION_CURRENT, VdxfUniValue } from "../../pbaas/VdxfUniValue";

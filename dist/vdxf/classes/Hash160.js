@@ -1,18 +1,19 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Hash160SerEnt = exports.Hash160 = void 0;
+const buffer_1 = require("buffer");
 const vdxf_1 = require("../../constants/vdxf");
 const address_1 = require("../../utils/address");
 const bufferutils_1 = require("../../utils/bufferutils");
 const varuint_1 = require("../../utils/varuint");
 class Hash160 {
-    constructor(hash = Buffer.alloc(20), version = vdxf_1.I_ADDR_VERSION, varlength = false) {
+    constructor(hash = buffer_1.Buffer.alloc(20), version = vdxf_1.I_ADDR_VERSION, varlength = false) {
         this.hash = hash;
         this.version = version;
         this.varlength = varlength;
     }
     static getEmpty() {
-        return new Hash160(Buffer.alloc(0), 0, true);
+        return new Hash160(buffer_1.Buffer.alloc(0), 0, true);
     }
     static fromAddress(address, varlength = false) {
         const base58 = (0, address_1.fromBase58Check)(address);
@@ -43,7 +44,7 @@ class Hash160 {
         return length;
     }
     toBuffer() {
-        const buffer = Buffer.alloc(this.getByteLength());
+        const buffer = buffer_1.Buffer.alloc(this.getByteLength());
         const writer = new bufferutils_1.default.BufferWriter(buffer);
         if (this.varlength) {
             writer.writeVarSlice(this.hash);
@@ -74,7 +75,7 @@ class Hash160 {
 }
 exports.Hash160 = Hash160;
 class Hash160SerEnt extends Hash160 {
-    constructor(hash = Buffer.alloc(20), version = vdxf_1.I_ADDR_VERSION, varlength = false) {
+    constructor(hash = buffer_1.Buffer.alloc(20), version = vdxf_1.I_ADDR_VERSION, varlength = false) {
         super(hash, version, varlength);
     }
     fromBuffer(buffer, offset, varlength) {

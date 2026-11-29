@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Context = void 0;
+const buffer_1 = require("buffer");
 const __1 = require("..");
 const vdxf_1 = require("../../constants/vdxf");
 const address_1 = require("../../utils/address");
@@ -18,7 +19,7 @@ class Context extends __1.VDXFObject {
         for (const key of keys) {
             const value = this.kv[key];
             if (value != null) {
-                const valueBuf = Buffer.from(value, "utf-8");
+                const valueBuf = buffer_1.Buffer.from(value, "utf-8");
                 length += (0, address_1.fromBase58Check)(key).hash.length;
                 length += valueBuf.length + varuint_1.default.encodingLength(valueBuf.length);
             }
@@ -26,13 +27,13 @@ class Context extends __1.VDXFObject {
         return length;
     }
     toDataBuffer() {
-        const buffer = Buffer.alloc(this.dataByteLength());
+        const buffer = buffer_1.Buffer.alloc(this.dataByteLength());
         const writer = new bufferutils_1.default.BufferWriter(buffer);
         const keys = Object.keys(this.kv);
         writer.writeCompactSize(keys.length);
         for (const key of Object.keys(this.kv)) {
             const value = this.kv[key];
-            const valueBuf = Buffer.from(value, "utf-8");
+            const valueBuf = buffer_1.Buffer.from(value, "utf-8");
             writer.writeSlice((0, address_1.fromBase58Check)(key).hash);
             writer.writeVarSlice(valueBuf);
         }

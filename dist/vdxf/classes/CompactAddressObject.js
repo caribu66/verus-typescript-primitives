@@ -9,6 +9,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CompactIAddressObject = exports.CompactXAddressObject = exports.CompactAddressObject = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const bufferutils_1 = require("../../utils/bufferutils");
 const { BufferReader, BufferWriter } = bufferutils_1.default;
@@ -130,13 +131,13 @@ class CompactAddressObject {
         else {
             // For FQN, use the address without the root system suffix
             const addrToSerialize = this.getFQNWithoutSuffix();
-            const addrLen = Buffer.from(addrToSerialize, 'utf8').byteLength;
+            const addrLen = buffer_1.Buffer.from(addrToSerialize, 'utf8').byteLength;
             length += varuint_1.default.encodingLength(addrLen) + addrLen;
         }
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.version.toNumber());
         writer.writeCompactSize(this.BNType.toNumber());
         if (this.isIaddress() || this.isXaddress()) {
@@ -145,7 +146,7 @@ class CompactAddressObject {
         else {
             // For FQN, write without the root system suffix to save space
             const addrToSerialize = this.getFQNWithoutSuffix();
-            writer.writeVarSlice(Buffer.from(addrToSerialize, 'utf8'));
+            writer.writeVarSlice(buffer_1.Buffer.from(addrToSerialize, 'utf8'));
         }
         return writer.buffer;
     }

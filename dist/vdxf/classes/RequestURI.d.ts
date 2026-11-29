@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BigNumber } from "../../utils/types/BigNumber";
 import { ResponseURI, ResponseURIJson } from "./ResponseURI";
 export type RequestURIJson = ResponseURIJson;

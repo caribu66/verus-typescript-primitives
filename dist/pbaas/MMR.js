@@ -4,6 +4,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MerkleMountainView = exports.MMRProof = exports.MMRBranch = exports.MerkleMountainRange = exports.MMRNode = exports.MMRLayer = void 0;
 var blake2b = require('blake2b');
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const varuint_1 = require("../utils/varuint");
 const bufferutils_1 = require("../utils/bufferutils");
@@ -44,18 +45,18 @@ class MMRNode {
         }
     }
     digest(input) {
-        var out = Buffer.allocUnsafe(32);
-        return blake2b(out.length, null, null, Buffer.from("VerusDefaultHash")).update(input).digest(out);
+        var out = buffer_1.Buffer.allocUnsafe(32);
+        return blake2b(out.length, null, null, buffer_1.Buffer.from("VerusDefaultHash")).update(input).digest(out);
     }
     hashObj(obj, onbjR) {
         if (!onbjR)
             return this.digest(obj);
         else
-            return this.digest(Buffer.concat([obj, onbjR]));
+            return this.digest(buffer_1.Buffer.concat([obj, onbjR]));
     }
     // add a right to this left and create a parent node
     createParentNode(nRight) {
-        return new MMRNode(this.digest(Buffer.concat([this.hash, nRight.hash])));
+        return new MMRNode(this.digest(buffer_1.Buffer.concat([this.hash, nRight.hash])));
     }
     getProofHash(opposite) {
         return [this.hash];
@@ -82,7 +83,7 @@ class MerkleMountainRange {
         return 1;
     }
     toBuffer() {
-        return Buffer.from([]);
+        return buffer_1.Buffer.from([]);
     }
     fromBuffer(bufferIn) {
         return new MerkleMountainRange();
@@ -156,7 +157,7 @@ class MMRBranch {
         return length;
     }
     toBuffer() {
-        const bufferWriter = new BufferWriter(Buffer.alloc(this.dataByteLength()));
+        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this.dataByteLength()));
         bufferWriter.writeCompactSize(this.branchType);
         bufferWriter.writeCompactSize(this.nIndex);
         bufferWriter.writeCompactSize(this.nSize);
@@ -179,21 +180,21 @@ class MMRBranch {
         return reader.offset;
     }
     digest(input) {
-        var out = Buffer.allocUnsafe(32);
-        return blake2b(out.length, null, null, Buffer.from("VerusDefaultHash")).update(input).digest(out);
+        var out = buffer_1.Buffer.allocUnsafe(32);
+        return blake2b(out.length, null, null, buffer_1.Buffer.from("VerusDefaultHash")).update(input).digest(out);
     }
     safeCheck(hash) {
         let index = (0, mmr_1.GetMMRProofIndex)(this.nIndex, this.nSize, 0);
-        let joined = Buffer.allocUnsafe(64);
+        let joined = buffer_1.Buffer.allocUnsafe(64);
         let hashInProgress = hash;
         for (let i = 0; i < this.branch.length; i++) {
             if (index.and(new bn_js_1.BN(1)).gt(new bn_js_1.BN(0))) {
                 if (this.branch[i] === hashInProgress)
                     throw new Error("Value can be equal to node but never on the right");
-                joined = Buffer.concat([this.branch[i], hashInProgress]);
+                joined = buffer_1.Buffer.concat([this.branch[i], hashInProgress]);
             }
             else {
-                joined = Buffer.concat([hashInProgress, this.branch[i]]);
+                joined = buffer_1.Buffer.concat([hashInProgress, this.branch[i]]);
             }
             hashInProgress = this.digest(joined);
             index = index.shrn(1);
@@ -218,7 +219,7 @@ class MMRProof {
         return length;
     }
     toBuffer() {
-        const bufferWriter = new BufferWriter(Buffer.alloc(this.dataByteLength()));
+        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this.dataByteLength()));
         bufferWriter.writeCompactSize(this.proofSequence.length);
         for (let i = 0; i < this.proofSequence.length; i++) {
             bufferWriter.writeSlice(this.proofSequence[i].toBuffer());
@@ -299,7 +300,7 @@ class MerkleMountainView {
         return this.peaks;
     }
     getRoot() {
-        let rootHash = Buffer.allocUnsafe(32);
+        let rootHash = buffer_1.Buffer.allocUnsafe(32);
         if (this.size() > 0 && this.peakMerkle.length == 0) {
             // get peaks and hash to a root
             this.calcPeaks();
@@ -352,7 +353,7 @@ class MerkleMountainView {
             return this.mmr.layer0[index].hash;
         }
         else {
-            return Buffer.allocUnsafe(32);
+            return buffer_1.Buffer.allocUnsafe(32);
         }
     }
     getBranchType() {

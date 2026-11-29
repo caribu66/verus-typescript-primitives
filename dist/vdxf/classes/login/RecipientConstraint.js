@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RecipientConstraint = void 0;
+const buffer_1 = require("buffer");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const varuint_1 = require("../../../utils/varuint");
 const CompactAddressObject_1 = require("../CompactAddressObject");
@@ -23,7 +24,7 @@ class RecipientConstraint {
         return varuint_1.default.encodingLength(this.type) + this.identity.getByteLength();
     }
     toBuffer() {
-        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.type);
         writer.writeSlice(this.identity.toBuffer());
         return writer.buffer;

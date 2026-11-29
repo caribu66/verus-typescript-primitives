@@ -5,6 +5,7 @@ exports.decodeSaplingExtendedSpendingKey = decodeSaplingExtendedSpendingKey;
 exports.encodeSaplingExtendedSpendingKey = encodeSaplingExtendedSpendingKey;
 exports.decodeSaplingExtendedViewingKey = decodeSaplingExtendedViewingKey;
 exports.encodeSaplingExtendedViewingKey = encodeSaplingExtendedViewingKey;
+const buffer_1 = require("buffer");
 const bech32_1 = require("bech32");
 const fromBech32 = (address) => {
     var result = bech32_1.bech32.decode(address, 1000); // Allow longer strings like extended keys
@@ -12,7 +13,7 @@ const fromBech32 = (address) => {
     return {
         version: result.words[0],
         prefix: result.prefix,
-        data: Buffer.from(data)
+        data: buffer_1.Buffer.from(data)
     };
 };
 exports.fromBech32 = fromBech32;
@@ -27,7 +28,7 @@ const convertBits = (data, from, to, strictMode) => {
         ? Math.floor((data.length * from) / to)
         : Math.ceil((data.length * from) / to);
     const mask = (1 << to) - 1;
-    const result = Buffer.alloc(length);
+    const result = buffer_1.Buffer.alloc(length);
     let index = 0;
     let accumulator = 0;
     let bits = 0;
@@ -58,11 +59,11 @@ const decodeSaplingAddress = (address) => {
     if (result.data.length !== 43) {
         throw new Error('Invalid sapling address');
     }
-    return { d: Buffer.from(result.data.subarray(0, 11)), pk_d: Buffer.from(result.data.subarray(11)) };
+    return { d: buffer_1.Buffer.from(result.data.subarray(0, 11)), pk_d: buffer_1.Buffer.from(result.data.subarray(11)) };
 };
 exports.decodeSaplingAddress = decodeSaplingAddress;
 const encodeSaplingAddress = (data) => {
-    const buffer = Buffer.concat([data.d, data.pk_d]);
+    const buffer = buffer_1.Buffer.concat([data.d, data.pk_d]);
     //const data = convertBits(buffer, 8, 5, false);
     return (0, exports.toBech32)('zs', buffer);
 };
@@ -80,19 +81,19 @@ function decodeSaplingExtendedSpendingKey(encoded) {
     let offset = 0;
     return {
         depth: result.data.readUInt8(offset++),
-        parentFVKTag: Buffer.from(result.data.subarray(offset, offset += 4)),
-        childIndex: Buffer.from(result.data.subarray(offset, offset += 4)),
-        chainCode: Buffer.from(result.data.subarray(offset, offset += 32)),
-        ask: Buffer.from(result.data.subarray(offset, offset += 32)),
-        nsk: Buffer.from(result.data.subarray(offset, offset += 32)),
-        ovk: Buffer.from(result.data.subarray(offset, offset += 32)),
-        dk: Buffer.from(result.data.subarray(offset, offset += 32))
+        parentFVKTag: buffer_1.Buffer.from(result.data.subarray(offset, offset += 4)),
+        childIndex: buffer_1.Buffer.from(result.data.subarray(offset, offset += 4)),
+        chainCode: buffer_1.Buffer.from(result.data.subarray(offset, offset += 32)),
+        ask: buffer_1.Buffer.from(result.data.subarray(offset, offset += 32)),
+        nsk: buffer_1.Buffer.from(result.data.subarray(offset, offset += 32)),
+        ovk: buffer_1.Buffer.from(result.data.subarray(offset, offset += 32)),
+        dk: buffer_1.Buffer.from(result.data.subarray(offset, offset += 32))
     };
 }
 function encodeSaplingExtendedSpendingKey(data, testnet = false) {
     const prefix = testnet ? 'secret-extended-key-test' : 'secret-extended-key-main';
-    const buffer = Buffer.concat([
-        Buffer.from([data.depth]),
+    const buffer = buffer_1.Buffer.concat([
+        buffer_1.Buffer.from([data.depth]),
         data.parentFVKTag,
         data.childIndex,
         data.chainCode,
@@ -116,19 +117,19 @@ function decodeSaplingExtendedViewingKey(encoded) {
     let offset = 0;
     return {
         depth: result.data.readUInt8(offset++),
-        parentFVKTag: Buffer.from(result.data.subarray(offset, offset += 4)),
-        childIndex: Buffer.from(result.data.subarray(offset, offset += 4)),
-        chainCode: Buffer.from(result.data.subarray(offset, offset += 32)),
-        ak: Buffer.from(result.data.subarray(offset, offset += 32)),
-        nk: Buffer.from(result.data.subarray(offset, offset += 32)),
-        ovk: Buffer.from(result.data.subarray(offset, offset += 32)),
-        dk: Buffer.from(result.data.subarray(offset, offset += 32))
+        parentFVKTag: buffer_1.Buffer.from(result.data.subarray(offset, offset += 4)),
+        childIndex: buffer_1.Buffer.from(result.data.subarray(offset, offset += 4)),
+        chainCode: buffer_1.Buffer.from(result.data.subarray(offset, offset += 32)),
+        ak: buffer_1.Buffer.from(result.data.subarray(offset, offset += 32)),
+        nk: buffer_1.Buffer.from(result.data.subarray(offset, offset += 32)),
+        ovk: buffer_1.Buffer.from(result.data.subarray(offset, offset += 32)),
+        dk: buffer_1.Buffer.from(result.data.subarray(offset, offset += 32))
     };
 }
 function encodeSaplingExtendedViewingKey(data, testnet = false) {
     const prefix = testnet ? 'zxviewtestsapling' : 'zxviews';
-    const buffer = Buffer.concat([
-        Buffer.from([data.depth]),
+    const buffer = buffer_1.Buffer.concat([
+        buffer_1.Buffer.from([data.depth]),
         data.parentFVKTag,
         data.childIndex,
         data.chainCode,

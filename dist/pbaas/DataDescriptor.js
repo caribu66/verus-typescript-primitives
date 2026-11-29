@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EHashTypes = exports.VDXFDataDescriptor = exports.DataDescriptor = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const varint_1 = require("../utils/varint");
 const varuint_1 = require("../utils/varuint");
@@ -14,7 +15,7 @@ class DataDescriptor {
     constructor(data) {
         this.flags = new bn_js_1.BN(0);
         this.version = DataDescriptor.DEFAULT_VERSION;
-        this.objectdata = Buffer.from([]);
+        this.objectdata = buffer_1.Buffer.from([]);
         if (data != null) {
             if (data.flags != null)
                 this.flags = data.flags;
@@ -57,13 +58,13 @@ class DataDescriptor {
             if (data.mimetype != null)
                 newDataDescriptor.mimeType = data.mimetype;
             if (data.salt != null)
-                newDataDescriptor.salt = Buffer.from(data.salt, 'hex');
+                newDataDescriptor.salt = buffer_1.Buffer.from(data.salt, 'hex');
             if (data.epk != null)
-                newDataDescriptor.epk = Buffer.from(data.epk, 'hex');
+                newDataDescriptor.epk = buffer_1.Buffer.from(data.epk, 'hex');
             if (data.ivk != null)
-                newDataDescriptor.ivk = Buffer.from(data.ivk, 'hex');
+                newDataDescriptor.ivk = buffer_1.Buffer.from(data.ivk, 'hex');
             if (data.ssk != null)
-                newDataDescriptor.ssk = Buffer.from(data.ssk, 'hex');
+                newDataDescriptor.ssk = buffer_1.Buffer.from(data.ssk, 'hex');
             if (newDataDescriptor.label && newDataDescriptor.label.length > 64) {
                 newDataDescriptor.label = newDataDescriptor.label.slice(0, 64);
             }
@@ -80,7 +81,7 @@ class DataDescriptor {
         vdxfData.fromBuffer(this.objectdata);
         const hashes = [];
         if (vdxfData.vdxfkey == VDXF_Data.VectorUint256Key.vdxfid) {
-            const reader = new BufferReader(Buffer.from(vdxfData.data, 'hex'));
+            const reader = new BufferReader(buffer_1.Buffer.from(vdxfData.data, 'hex'));
             const count = reader.readVarInt();
             for (let i = 0; i < count.toNumber(); i++) {
                 hashes.push(reader.readSlice(32));
@@ -127,15 +128,15 @@ class DataDescriptor {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeVarInt(this.version);
         writer.writeVarInt(this.flags);
         writer.writeVarSlice(this.objectdata);
         if (this.hasLabel()) {
-            writer.writeVarSlice(Buffer.from(this.label));
+            writer.writeVarSlice(buffer_1.Buffer.from(this.label));
         }
         if (this.hasMIME()) {
-            writer.writeVarSlice(Buffer.from(this.mimeType));
+            writer.writeVarSlice(buffer_1.Buffer.from(this.mimeType));
         }
         if (this.hasSalt()) {
             writer.writeVarSlice(this.salt);
@@ -223,12 +224,12 @@ class DataDescriptor {
         if ((_a = processedObject.values[0]) === null || _a === void 0 ? void 0 : _a[""]) {
             const keys = Object.keys(processedObject.values[0]);
             const values = Object.values(processedObject.values[0]);
-            if (isText && Buffer.isBuffer(values[0]) && keys[0] === "") {
+            if (isText && buffer_1.Buffer.isBuffer(values[0]) && keys[0] === "") {
                 const objectDataUni = { message: '' };
                 objectDataUni.message = values[0].toString('utf8');
                 retval['objectdata'] = objectDataUni;
             }
-            else if (Buffer.isBuffer(values[0])) {
+            else if (buffer_1.Buffer.isBuffer(values[0])) {
                 retval['objectdata'] = values[0].toString('hex');
             }
         }
@@ -275,7 +276,7 @@ class VDXFDataDescriptor extends index_1.BufferDataVdxfObject {
         const retval = new VDXFDataDescriptor();
         retval.version = data.version;
         retval.data = data.data;
-        retval.fromBuffer(Buffer.from(retval.data, 'hex'));
+        retval.fromBuffer(buffer_1.Buffer.from(retval.data, 'hex'));
         delete retval.data;
         return retval;
     }
@@ -291,7 +292,7 @@ class VDXFDataDescriptor extends index_1.BufferDataVdxfObject {
         const reader = new bufferutils_1.default.BufferReader(buffer, offset);
         this.data = reader.readVarSlice().toString('hex');
         this.dataDescriptor = new DataDescriptor();
-        this.dataDescriptor.fromBuffer(Buffer.from(this.data, 'hex'), reader.offset);
+        this.dataDescriptor.fromBuffer(buffer_1.Buffer.from(this.data, 'hex'), reader.offset);
         delete this.data;
         return reader.offset;
     }

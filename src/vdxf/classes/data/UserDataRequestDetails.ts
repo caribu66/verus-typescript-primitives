@@ -21,6 +21,7 @@
  * Flags are reserved for optional fields only (signer, requested keys, request ID).
  */
 
+import { Buffer } from 'buffer';
 import { BigNumber } from '../../../utils/types/BigNumber';
 import { BN } from 'bn.js';
 import varuint from '../../../utils/varuint';

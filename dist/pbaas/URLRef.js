@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.URLRef = void 0;
+const buffer_1 = require("buffer");
 const varint_1 = require("../utils/varint");
 const varuint_1 = require("../utils/varuint");
 const bufferutils_1 = require("../utils/bufferutils");
@@ -18,7 +19,7 @@ class URLRef {
             this.version = data.version || new bn_js_1.BN(2, 10);
             this.url = data.url || "";
             this.flags = data.flags || new bn_js_1.BN(0);
-            this.dataHash = data.dataHash || Buffer.alloc(0);
+            this.dataHash = data.dataHash || buffer_1.Buffer.alloc(0);
         }
     }
     /** @deprecated Use dataHash instead */
@@ -35,14 +36,14 @@ class URLRef {
                 byteLength += vdxf_1.HASH256_BYTE_LENGTH; // 32 bytes for the hash
             }
         }
-        byteLength += varuint_1.default.encodingLength(Buffer.from(this.url, 'utf8').length);
-        byteLength += Buffer.from(this.url, 'utf8').length;
+        byteLength += varuint_1.default.encodingLength(buffer_1.Buffer.from(this.url, 'utf8').length);
+        byteLength += buffer_1.Buffer.from(this.url, 'utf8').length;
         if (byteLength > 4096)
             throw new Error("URLRef exceeds maximum length of 4096 bytes");
         return byteLength;
     }
     toBuffer() {
-        const bufferWriter = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         bufferWriter.writeVarInt(this.version);
         if (this.version.gte(URLRef.HASHDATA_VERSION)) {
             // If the version is at least HASHDATA_VERSION, we include the URL length
@@ -53,7 +54,7 @@ class URLRef {
                 bufferWriter.writeSlice(this.dataHash);
             }
         }
-        bufferWriter.writeVarSlice(Buffer.from(this.url, 'utf8'));
+        bufferWriter.writeVarSlice(buffer_1.Buffer.from(this.url, 'utf8'));
         return bufferWriter.buffer;
     }
     fromBuffer(buffer, offset = 0) {
@@ -87,7 +88,7 @@ class URLRef {
         return new URLRef({
             version: new bn_js_1.BN(data.version, 10),
             flags: data.flags ? new bn_js_1.BN(data.flags, 10) : new bn_js_1.BN(0, 10),
-            dataHash: data.datahash ? Buffer.from(data.datahash, 'hex') : Buffer.alloc(0),
+            dataHash: data.datahash ? buffer_1.Buffer.from(data.datahash, 'hex') : buffer_1.Buffer.alloc(0),
             url: data.url
         });
     }

@@ -13,6 +13,7 @@
  * parent namespace, and the specific identity being created. This enables secure,
  * user-controlled identity provisioning with proper namespace management.
  */
+import { Buffer } from 'buffer';
 import { BigNumber } from "../../../utils/types/BigNumber";
 import { SerializableEntity } from "../../../utils/types/SerializableEntity";
 import { CompactIAddressObject, CompactAddressObjectJson } from "../CompactAddressObject";

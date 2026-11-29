@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 /**
  * On-chain marketplace offer listing primitives.
  *

@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import bufferutils from "../../../utils/bufferutils";
 import varuint from "../../../utils/varuint";
 import { LOGIN_CONSENT_PROVISIONING_CHALLENGE_VDXF_KEY } from "../../keys";

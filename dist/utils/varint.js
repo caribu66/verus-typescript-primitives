@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 // Signed varints
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const writeVarInt = (number) => {
     let tmp = [];
@@ -13,7 +14,7 @@ const writeVarInt = (number) => {
         len++;
     }
     tmp = tmp.reverse();
-    return Buffer.from(tmp);
+    return buffer_1.Buffer.from(tmp);
 };
 const readVarInt = (data, offset) => {
     let n = new bn_js_1.BN(0, 10);
@@ -33,8 +34,8 @@ const encodingLength = (number) => {
 };
 function encode(number, buffer, offset) {
     if (!buffer)
-        buffer = Buffer.alloc(encodingLength(number));
-    if (!Buffer.isBuffer(buffer))
+        buffer = buffer_1.Buffer.alloc(encodingLength(number));
+    if (!buffer_1.Buffer.isBuffer(buffer))
         throw new TypeError('buffer must be a Buffer instance');
     if (!offset)
         offset = 0;
@@ -46,7 +47,7 @@ function encode(number, buffer, offset) {
     return { buffer, bytes };
 }
 function decode(buffer, offset) {
-    if (!Buffer.isBuffer(buffer))
+    if (!buffer_1.Buffer.isBuffer(buffer))
         throw new TypeError('buffer must be a Buffer instance');
     if (!offset)
         offset = 0;

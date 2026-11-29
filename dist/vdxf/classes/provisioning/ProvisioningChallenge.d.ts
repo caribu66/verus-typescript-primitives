@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { Challenge } from "../Challenge";
 import { Context } from "../Context";
 export interface ProvisioningChallengeInterface {

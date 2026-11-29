@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BN } from 'bn.js'
 import { PartialMMRData, PartialMMRDataInitData } from '../../pbaas/PartialMMRData'
 

@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ContentMultiMapRemove = void 0;
+const buffer_1 = require("buffer");
 const varint_1 = require("../utils/varint");
 const address_1 = require("../utils/address");
 const bufferutils_1 = require("../utils/bufferutils");
@@ -27,7 +28,7 @@ class ContentMultiMapRemove {
         return byteLength;
     }
     toBuffer() {
-        const bufferWriter = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         bufferWriter.writeVarInt(this.version);
         bufferWriter.writeVarInt(this.action);
         if (!this.action.eq(ContentMultiMapRemove.ACTION_CLEAR_MAP)) {
@@ -57,7 +58,7 @@ class ContentMultiMapRemove {
             entryKey: data.entrykey,
             valueHash: data.action === ContentMultiMapRemove.ACTION_REMOVE_ONE_KEYVALUE.toNumber() ||
                 data.action === ContentMultiMapRemove.ACTION_REMOVE_ALL_KEYVALUE.toNumber() ?
-                Buffer.from(data.valuehash, 'hex').reverse() : undefined // Unit256 Reverse to match the original hash order
+                buffer_1.Buffer.from(data.valuehash, 'hex').reverse() : undefined // Unit256 Reverse to match the original hash order
         });
     }
     toJson() {
@@ -67,7 +68,7 @@ class ContentMultiMapRemove {
             entrykey: this.entryKey,
             valuehash: this.action.eq(ContentMultiMapRemove.ACTION_REMOVE_ALL_KEYVALUE) ||
                 this.action.eq(ContentMultiMapRemove.ACTION_REMOVE_ONE_KEYVALUE) ?
-                Buffer.from(this.valueHash).reverse().toString('hex') : undefined
+                buffer_1.Buffer.from(this.valueHash).reverse().toString('hex') : undefined
         };
     }
     isValid() {

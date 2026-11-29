@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ResponseURI = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const varuint_1 = require("../../utils/varuint");
 const bufferutils_1 = require("../../utils/bufferutils");
@@ -21,7 +22,7 @@ class ResponseURI {
         return this.uri.toString('utf-8');
     }
     static fromUriString(str, type = ResponseURI.TYPE_REDIRECT) {
-        return new ResponseURI({ uri: Buffer.from(str, 'utf-8'), type });
+        return new ResponseURI({ uri: buffer_1.Buffer.from(str, 'utf-8'), type });
     }
     getByteLength() {
         let length = 0;
@@ -32,7 +33,7 @@ class ResponseURI {
         return length;
     }
     toBuffer() {
-        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.type.toNumber());
         writer.writeVarSlice(this.uri);
         return writer.buffer;
@@ -52,7 +53,7 @@ class ResponseURI {
     static fromJson(json) {
         return new ResponseURI({
             type: new bn_js_1.BN(json.type, 10),
-            uri: Buffer.from(json.uri, 'utf-8')
+            uri: buffer_1.Buffer.from(json.uri, 'utf-8')
         });
     }
 }

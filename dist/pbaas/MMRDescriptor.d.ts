@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BigNumber } from '../utils/types/BigNumber';
 import { DataDescriptor, DataDescriptorJson } from './DataDescriptor';
 import { EHashTypes } from './DataDescriptor';

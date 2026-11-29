@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { IdentityUpdateRequestDetails } from "../../vdxf/classes/identity/IdentityUpdateRequestDetails";
 import { IdentityUpdateResponseDetails } from "../../vdxf/classes/identity/IdentityUpdateResponseDetails";
 import { ContentMultiMap } from "../../pbaas";

@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SignatureData = void 0;
+const buffer_1 = require("buffer");
 const varint_1 = require("../utils/varint");
 const varuint_1 = require("../utils/varuint");
 const address_1 = require("../utils/address");
@@ -35,13 +36,13 @@ class SignatureData {
             this.version = data.version || new bn_js_1.BN(1, 10);
             this.systemID = data.systemID || "";
             this.hashType = data.hashType || new bn_js_1.BN(0);
-            this.signatureHash = data.signatureHash || Buffer.alloc(0);
+            this.signatureHash = data.signatureHash || buffer_1.Buffer.alloc(0);
             this.identityID = data.identityID || "";
             this.sigType = data.sigType || new bn_js_1.BN(0);
             this.vdxfKeys = data.vdxfKeys || [];
             this.vdxfKeyNames = data.vdxfKeyNames || [];
             this.boundHashes = data.boundHashes || [];
-            this.signatureAsVch = data.signatureAsVch || Buffer.alloc(0);
+            this.signatureAsVch = data.signatureAsVch || buffer_1.Buffer.alloc(0);
         }
     }
     /** @deprecated Use systemID instead */
@@ -72,15 +73,15 @@ class SignatureData {
             signatureData.identityID = data.identityid;
             signatureData.sigType = new bn_js_1.BN(data.signaturetype);
             if (signatureData.hashType.eq(new bn_js_1.BN(Number(DataDescriptor_1.EHashTypes.HASH_SHA256)))) {
-                signatureData.signatureHash = Buffer.from(data.signaturehash, 'hex');
+                signatureData.signatureHash = buffer_1.Buffer.from(data.signaturehash, 'hex');
             }
             else {
-                signatureData.signatureHash = Buffer.from(data.signaturehash, 'hex').reverse();
+                signatureData.signatureHash = buffer_1.Buffer.from(data.signaturehash, 'hex').reverse();
             }
-            signatureData.signatureAsVch = Buffer.from(data.signature, 'base64');
+            signatureData.signatureAsVch = buffer_1.Buffer.from(data.signature, 'base64');
             signatureData.vdxfKeys = data.vdxfkeys || [];
             signatureData.vdxfKeyNames = data.vdxfkeynames || [];
-            signatureData.boundHashes = ((_a = data.boundhashes) === null || _a === void 0 ? void 0 : _a.map((hash) => Buffer.from(hash, 'hex').reverse())) || [];
+            signatureData.boundHashes = ((_a = data.boundhashes) === null || _a === void 0 ? void 0 : _a.map((hash) => buffer_1.Buffer.from(hash, 'hex').reverse())) || [];
         }
         return signatureData;
     }
@@ -119,8 +120,8 @@ class SignatureData {
         byteLength += this.vdxfKeys.length * 20;
         byteLength += varuint_1.default.encodingLength(this.vdxfKeyNames.length);
         for (const keyName of this.vdxfKeyNames) {
-            byteLength += varuint_1.default.encodingLength(Buffer.from(keyName, 'utf8').length);
-            byteLength += Buffer.from(keyName, 'utf8').length;
+            byteLength += varuint_1.default.encodingLength(buffer_1.Buffer.from(keyName, 'utf8').length);
+            byteLength += buffer_1.Buffer.from(keyName, 'utf8').length;
         }
         byteLength += varuint_1.default.encodingLength(this.boundHashes.length);
         byteLength += this.boundHashes.length * 32;
@@ -129,7 +130,7 @@ class SignatureData {
         return byteLength;
     }
     toBuffer() {
-        const bufferWriter = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         bufferWriter.writeVarInt(this.version);
         bufferWriter.writeSlice((0, address_1.fromBase58Check)(this.systemID).hash);
         bufferWriter.writeVarInt(this.hashType);
@@ -142,7 +143,7 @@ class SignatureData {
         }
         bufferWriter.writeCompactSize(this.vdxfKeyNames.length);
         for (const keyName of this.vdxfKeyNames) {
-            bufferWriter.writeVarSlice(Buffer.from(keyName, 'utf8'));
+            bufferWriter.writeVarSlice(buffer_1.Buffer.from(keyName, 'utf8'));
         }
         bufferWriter.writeCompactSize(this.boundHashes.length);
         for (const boundHash of this.boundHashes) {
@@ -193,10 +194,10 @@ class SignatureData {
             signature: this.signatureAsVch.toString('base64')
         };
         if (this.hashType.eq(new bn_js_1.BN(Number(DataDescriptor_1.EHashTypes.HASH_SHA256)))) {
-            returnObj.signaturehash = Buffer.from(this.signatureHash).toString('hex');
+            returnObj.signaturehash = buffer_1.Buffer.from(this.signatureHash).toString('hex');
         }
         else {
-            returnObj.signaturehash = Buffer.from(this.signatureHash).reverse().toString('hex');
+            returnObj.signaturehash = buffer_1.Buffer.from(this.signatureHash).reverse().toString('hex');
         }
         if (this.vdxfKeys && this.vdxfKeys.length > 0) {
             returnObj.vdxfkeys = this.vdxfKeys;
@@ -205,14 +206,14 @@ class SignatureData {
             returnObj.vdxfkeynames = this.vdxfKeyNames;
         }
         if (this.boundHashes && this.boundHashes.length > 0) {
-            returnObj.boundhashes = this.boundHashes.map((hash) => Buffer.from(hash).reverse().toString('hex'));
+            returnObj.boundhashes = this.boundHashes.map((hash) => buffer_1.Buffer.from(hash).reverse().toString('hex'));
         }
         return returnObj;
     }
     // To fully implement, refer to VerusCoin/src/pbaas/crosschainrpc.cpp line 337, IdentitySignatureHash
     // missing bound hashes and vdxf keys
     getIdentityHash(sigObject) {
-        var heightBuffer = Buffer.allocUnsafe(4);
+        var heightBuffer = buffer_1.Buffer.allocUnsafe(4);
         heightBuffer.writeUInt32LE(sigObject.height);
         if (sigObject.hash_type != Number(DataDescriptor_1.EHashTypes.HASH_SHA256)) {
             throw new Error("Invalid signature type for identity hash");

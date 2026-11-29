@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MMRDescriptor = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const varint_1 = require("../utils/varint");
 const varuint_1 = require("../utils/varuint");
@@ -64,7 +65,7 @@ class MMRDescriptor {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeVarInt(this.version);
         writer.writeVarInt(new bn_js_1.BN(this.objectHashType));
         writer.writeVarInt(new bn_js_1.BN(this.mmrHashType));

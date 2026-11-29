@@ -15,7 +15,8 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VerusIDSignature = exports.Utf8OrBase58Object = exports.HexDataVdxfObject = exports.Utf8DataVdxfObject = exports.VDXFData = exports.BufferDataVdxfObject = exports.VDXFObject = void 0;
-const base64url_1 = require("base64url");
+const buffer_1 = require("buffer");
+const base64url_1 = require("../utils/base64url");
 const createHash = require("create-hash");
 const vdxf_1 = require("../constants/vdxf");
 const address_1 = require("../utils/address");
@@ -44,13 +45,13 @@ class VDXFObject {
         return {};
     }
     toString(includeKey = this.serializekey) {
-        return base64url_1.default.encode(this.toBuffer(includeKey));
+        return (0, base64url_1.encodeBase64Url)(this.toBuffer(includeKey));
     }
     dataByteLength() {
         return 0;
     }
     toDataBuffer() {
-        return Buffer.alloc(0);
+        return buffer_1.Buffer.alloc(0);
     }
     fromDataBuffer(buffer, offset = 0) {
         return offset;
@@ -83,7 +84,7 @@ class VDXFObject {
     toBuffer(includeKey = this.serializekey) {
         const key = (0, address_1.fromBase58Check)(this.vdxfkey);
         const dataLength = this.dataByteLength();
-        const buffer = Buffer.alloc(this.byteLength(includeKey));
+        const buffer = buffer_1.Buffer.alloc(this.byteLength(includeKey));
         const writer = new bufferutils_1.default.BufferWriter(buffer);
         if (includeKey) {
             writer.writeSlice(key.hash);
@@ -110,7 +111,7 @@ class BufferDataVdxfObject extends VDXFObject {
         return this.toDataBuffer().length;
     }
     toDataBuffer() {
-        return Buffer.from(this.data, this.encoding);
+        return buffer_1.Buffer.from(this.data, this.encoding);
     }
     fromDataBuffer(buffer, offset) {
         const reader = new bufferutils_1.default.BufferReader(buffer, offset);
@@ -129,7 +130,7 @@ class BufferDataVdxfObject extends VDXFObject {
 }
 exports.BufferDataVdxfObject = BufferDataVdxfObject;
 class VDXFData extends VDXFObject {
-    constructor(data = Buffer.from(""), vdxfkey = "") {
+    constructor(data = buffer_1.Buffer.from(""), vdxfkey = "") {
         super(vdxfkey);
         this.data = data;
     }
@@ -183,7 +184,7 @@ class Utf8OrBase58Object extends VDXFObject {
     toDataBuffer() {
         return this.isBase58()
             ? (Hash160_1.Hash160.fromAddress(this.data, false)).toBuffer()
-            : Buffer.from(this.data, "utf-8");
+            : buffer_1.Buffer.from(this.data, "utf-8");
     }
     fromDataBuffer(buffer, offset) {
         const reader = new bufferutils_1.default.BufferReader(buffer, offset);
@@ -219,7 +220,7 @@ class VerusIDSignature extends VDXFObject {
         return this.toDataBuffer().length;
     }
     toDataBuffer() {
-        return Buffer.from(this.signature, "base64");
+        return buffer_1.Buffer.from(this.signature, "base64");
     }
     fromDataBuffer(buffer, offset) {
         const reader = new bufferutils_1.default.BufferReader(buffer, offset);

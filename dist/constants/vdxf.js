@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VERUS_DATA_SIGNATURE_PREFIX = exports.NULL_ADDRESS = exports.X_ADDR_VERSION = exports.R_ADDR_VERSION = exports.I_ADDR_VERSION = exports.HASH256_BYTE_LENGTH = exports.HASH160_BYTE_LENGTH = exports.VDXF_OBJECT_DEFAULT_VERSION = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const bufferutils_1 = require("../utils/bufferutils");
 exports.VDXF_OBJECT_DEFAULT_VERSION = new bn_js_1.BN(1, 10);
@@ -11,6 +12,6 @@ exports.R_ADDR_VERSION = 60;
 exports.X_ADDR_VERSION = 137;
 exports.NULL_ADDRESS = "i3UXS5QPRQGNRDDqVnyWTnmFCTHDbzmsYk";
 const VERUS_DATA_SIGNATURE_PREFIX_STRING = "Verus signed data:\n";
-var bufferWriter = new bufferutils_1.default.BufferWriter(Buffer.alloc(VERUS_DATA_SIGNATURE_PREFIX_STRING.length + 1));
-bufferWriter.writeVarSlice(Buffer.from(VERUS_DATA_SIGNATURE_PREFIX_STRING, "utf-8"));
+var bufferWriter = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(VERUS_DATA_SIGNATURE_PREFIX_STRING.length + 1));
+bufferWriter.writeVarSlice(buffer_1.Buffer.from(VERUS_DATA_SIGNATURE_PREFIX_STRING, "utf-8"));
 exports.VERUS_DATA_SIGNATURE_PREFIX = bufferWriter.buffer;

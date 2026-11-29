@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VerusPayInvoice = void 0;
+const buffer_1 = require("buffer");
 const __1 = require("../../");
 const keys_1 = require("../../keys");
 const Hash160_1 = require("./../Hash160");
@@ -8,7 +9,7 @@ const bufferutils_1 = require("../../../utils/bufferutils");
 const vdxf_1 = require("../../../constants/vdxf");
 const address_1 = require("../../../utils/address");
 const createHash = require("create-hash");
-const base64url_1 = require("base64url");
+const base64url_1 = require("../../../utils/base64url");
 const VerusPayInvoiceDetails_1 = require("./VerusPayInvoiceDetails");
 const bn_js_1 = require("bn.js");
 const veruspay_1 = require("../../../constants/vdxf/veruspay");
@@ -42,7 +43,7 @@ class VerusPayInvoice extends __1.VDXFObject {
     }
     getDetailsHash(signedBlockheight, signatureVersion = 2) {
         if (this.isSigned()) {
-            var heightBufferWriter = new bufferutils_1.default.BufferWriter(Buffer.allocUnsafe(4));
+            var heightBufferWriter = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.allocUnsafe(4));
             heightBufferWriter.writeUInt32(signedBlockheight);
             if (signatureVersion === 1) {
                 return createHash("sha256")
@@ -84,7 +85,7 @@ class VerusPayInvoice extends __1.VDXFObject {
             return this.details.getByteLength();
     }
     _toDataBuffer(signer = this.signing_id) {
-        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.dataByteLength()));
+        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.dataByteLength()));
         if (this.isSigned()) {
             const _signing_id = Hash160_1.Hash160.fromAddress(signer);
             const _signature = this.signature
@@ -133,7 +134,7 @@ class VerusPayInvoice extends __1.VDXFObject {
     static fromWalletDeeplinkUri(uri) {
         const split = uri.split(`${__1.VERUSPAY_INVOICE_VDXF_KEY.vdxfid}/`);
         const inv = new VerusPayInvoice();
-        inv.fromBuffer(base64url_1.default.toBuffer(split[1]), 0, __1.VERUSPAY_INVOICE_VDXF_KEY.vdxfid);
+        inv.fromBuffer((0, base64url_1.decodeBase64Url)(split[1]), 0, __1.VERUSPAY_INVOICE_VDXF_KEY.vdxfid);
         return inv;
     }
     toQrString() {
@@ -141,7 +142,7 @@ class VerusPayInvoice extends __1.VDXFObject {
     }
     static fromQrString(qrstring) {
         const inv = new VerusPayInvoice();
-        inv.fromBuffer(base64url_1.default.toBuffer(qrstring), 0);
+        inv.fromBuffer((0, base64url_1.decodeBase64Url)(qrstring), 0);
         return inv;
     }
     static fromJson(data) {

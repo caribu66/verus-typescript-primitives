@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CrossChainProof = exports.CHAIN_OBJECT_TYPES = void 0;
+const buffer_1 = require("buffer");
 const varint_1 = require("../utils/varint");
 const bufferutils_1 = require("../utils/bufferutils");
 const bn_js_1 = require("bn.js");
@@ -50,7 +51,7 @@ class CrossChainProof {
         return byteLength;
     }
     toBuffer() {
-        const bufferWriter = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         bufferWriter.writeUInt32(this.version.toNumber());
         bufferWriter.writeVarInt(new bn_js_1.BN(this.chainObjects.length));
         for (let i = 0; i < this.chainObjects.length; i++) {

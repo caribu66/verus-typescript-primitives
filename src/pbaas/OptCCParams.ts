@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import * as bscript from '../utils/script';
 import { EVALS } from '../utils/evals';
 import varuint from '../utils/varuint';

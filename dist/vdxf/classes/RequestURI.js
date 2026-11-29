@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RequestURI = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const ResponseURI_1 = require("./ResponseURI");
 class RequestURI extends ResponseURI_1.ResponseURI {
@@ -10,12 +11,12 @@ class RequestURI extends ResponseURI_1.ResponseURI {
             this.type = ResponseURI_1.ResponseURI.TYPE_POST;
         }
         if (this.uri == null) {
-            this.uri = Buffer.alloc(0);
+            this.uri = buffer_1.Buffer.alloc(0);
         }
         this.assertPostType();
     }
     static fromUriString(str) {
-        return new RequestURI({ uri: Buffer.from(str, 'utf-8'), type: ResponseURI_1.ResponseURI.TYPE_POST });
+        return new RequestURI({ uri: buffer_1.Buffer.from(str, 'utf-8'), type: ResponseURI_1.ResponseURI.TYPE_POST });
     }
     fromBuffer(buffer, offset) {
         const newOffset = super.fromBuffer(buffer, offset);
@@ -25,7 +26,7 @@ class RequestURI extends ResponseURI_1.ResponseURI {
     static fromJson(json) {
         return new RequestURI({
             type: new bn_js_1.BN(json.type, 10),
-            uri: Buffer.from(json.uri, 'utf-8')
+            uri: buffer_1.Buffer.from(json.uri, 'utf-8')
         });
     }
     assertPostType() {

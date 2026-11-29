@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import * as pushdata from './pushdata';
 import { OPS } from './ops';
 import REVERSE_OPS from './reverseops';

@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BigNumber } from '../utils/types/BigNumber';
 import { BN } from 'bn.js';
 import varint from '../utils/varint'

@@ -21,6 +21,7 @@
 // SOFTWARE.
 
 import { OPS } from "./ops"
+import { Buffer } from 'buffer';
 
 export function encodingLength (i: number): number {
   return i < OPS.OP_PUSHDATA1 ? 1

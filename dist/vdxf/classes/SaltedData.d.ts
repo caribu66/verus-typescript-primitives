@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { VDXFData } from '../../';
 export declare class SaltedData extends VDXFData {
     salt: Buffer;

@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RegisterIdentityRequestDetails = exports.RegisterIdentityParams = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const varuint_1 = require("../../../utils/varuint");
 const bufferutils_1 = require("../../../utils/bufferutils");
@@ -28,7 +29,7 @@ class RegisterIdentityParams {
     }
     getByteLength() {
         let length = 0;
-        const nameBuf = Buffer.from(this.name || '', 'utf8');
+        const nameBuf = buffer_1.Buffer.from(this.name || '', 'utf8');
         length += varuint_1.default.encodingLength(nameBuf.length) + nameBuf.length;
         length += vdxf_1.HASH160_BYTE_LENGTH; // parent i-addr
         length += varuint_1.default.encodingLength(this.primaryAddresses.length);
@@ -40,8 +41,8 @@ class RegisterIdentityParams {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
-        writer.writeVarSlice(Buffer.from(this.name || '', 'utf8'));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
+        writer.writeVarSlice(buffer_1.Buffer.from(this.name || '', 'utf8'));
         writer.writeSlice((0, address_1.fromBase58Check)(this.parent).hash);
         writer.writeCompactSize(this.primaryAddresses.length);
         for (const addr of this.primaryAddresses) {
@@ -49,9 +50,9 @@ class RegisterIdentityParams {
         }
         writer.writeSlice((0, address_1.fromBase58Check)(this.revocationAuthority).hash);
         writer.writeSlice((0, address_1.fromBase58Check)(this.recoveryAuthority).hash);
-        const txidBuf = Buffer.from(this.commitmentTxid, 'hex').reverse();
+        const txidBuf = buffer_1.Buffer.from(this.commitmentTxid, 'hex').reverse();
         writer.writeSlice(txidBuf);
-        const voutBuf = Buffer.alloc(4);
+        const voutBuf = buffer_1.Buffer.alloc(4);
         voutBuf.writeUInt32LE(this.commitmentVout >>> 0, 0);
         writer.writeSlice(voutBuf);
         return writer.buffer;
@@ -69,7 +70,7 @@ class RegisterIdentityParams {
         }
         this.revocationAuthority = (0, address_1.toBase58Check)(reader.readSlice(vdxf_1.HASH160_BYTE_LENGTH), vdxf_1.I_ADDR_VERSION);
         this.recoveryAuthority = (0, address_1.toBase58Check)(reader.readSlice(vdxf_1.HASH160_BYTE_LENGTH), vdxf_1.I_ADDR_VERSION);
-        this.commitmentTxid = Buffer.from(reader.readSlice(32)).reverse().toString('hex');
+        this.commitmentTxid = buffer_1.Buffer.from(reader.readSlice(32)).reverse().toString('hex');
         this.commitmentVout = reader.readSlice(4).readUInt32LE(0);
         return reader.offset;
     }
@@ -169,12 +170,12 @@ class RegisterIdentityRequestDetails {
         let length = 0;
         length += varuint_1.default.encodingLength(this.flags.toNumber());
         if (this.containsReturnTx()) {
-            length += varuint_1.default.encodingLength(Buffer.from(this.returnTxHex, 'hex').length);
-            length += Buffer.from(this.returnTxHex, 'hex').length;
+            length += varuint_1.default.encodingLength(buffer_1.Buffer.from(this.returnTxHex, 'hex').length);
+            length += buffer_1.Buffer.from(this.returnTxHex, 'hex').length;
         }
         if (this.containsDesc()) {
-            length += varuint_1.default.encodingLength(Buffer.from(this.description, 'utf8').length);
-            length += Buffer.from(this.description, 'utf8').length;
+            length += varuint_1.default.encodingLength(buffer_1.Buffer.from(this.description, 'utf8').length);
+            length += buffer_1.Buffer.from(this.description, 'utf8').length;
         }
         if (this.containsRegisterParams()) {
             const paramsLength = this.registerParams.getByteLength();
@@ -184,13 +185,13 @@ class RegisterIdentityRequestDetails {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.flags.toNumber());
         if (this.containsReturnTx()) {
-            writer.writeVarSlice(Buffer.from(this.returnTxHex, 'hex'));
+            writer.writeVarSlice(buffer_1.Buffer.from(this.returnTxHex, 'hex'));
         }
         if (this.containsDesc()) {
-            writer.writeVarSlice(Buffer.from(this.description, 'utf8'));
+            writer.writeVarSlice(buffer_1.Buffer.from(this.description, 'utf8'));
         }
         if (this.containsRegisterParams()) {
             writer.writeVarSlice(this.registerParams.toBuffer());

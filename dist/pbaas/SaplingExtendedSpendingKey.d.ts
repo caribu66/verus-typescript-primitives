@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { SaplingExtendedSpendingKeyData } from '../utils/sapling';
 import { SerializableEntity } from '../utils/types/SerializableEntity';
 export declare class SaplingExtendedSpendingKey implements SerializableEntity, SaplingExtendedSpendingKeyData {

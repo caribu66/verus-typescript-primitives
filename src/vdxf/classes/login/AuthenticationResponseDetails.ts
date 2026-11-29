@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import varint from '../../../utils/varint'
 import bufferutils from '../../../utils/bufferutils'
 import createHash = require('create-hash');

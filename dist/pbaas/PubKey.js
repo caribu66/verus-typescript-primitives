@@ -1,9 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PubKey = void 0;
+const buffer_1 = require("buffer");
 const bufferutils_1 = require("../utils/bufferutils");
 class PubKey {
-    constructor(bytes = Buffer.alloc(0), compressed = true) {
+    constructor(bytes = buffer_1.Buffer.alloc(0), compressed = true) {
         this.bytes = bytes;
         this.compressed = compressed;
     }
@@ -18,7 +19,7 @@ class PubKey {
         return reader.offset;
     }
     toBuffer() {
-        const buffer = Buffer.alloc(this.getByteLength());
+        const buffer = buffer_1.Buffer.alloc(this.getByteLength());
         const writer = new bufferutils_1.default.BufferWriter(buffer);
         writer.writeSlice(this.bytes);
         return writer.buffer;

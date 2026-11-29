@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BigNumber } from '../../../utils/types/BigNumber';
 import { TransferDestination, TransferDestinationJson } from '../../../pbaas/TransferDestination';
 import { SerializableEntity } from '../../../utils/types/SerializableEntity';

@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { CurrencyValueMap } from './CurrencyValueMap';
 import varint from '../utils/varint'
 import bufferutils from '../utils/bufferutils'

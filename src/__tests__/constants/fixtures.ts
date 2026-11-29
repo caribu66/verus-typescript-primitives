@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BN } from "bn.js"
 import { ContentMultiMap, IDENTITY_VERSION_PBAAS, IdentityID, KeyID, SaplingPaymentAddress } from "../../pbaas"
 import { PartialIdentity } from "../../pbaas/PartialIdentity"

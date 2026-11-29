@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import createHash = require("create-hash");
 import {
   VerusIDSignatureInterface,

@@ -18,6 +18,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppEncryptionRequestDetails = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const { BufferReader, BufferWriter } = bufferutils_1.default;
@@ -83,7 +84,7 @@ class AppEncryptionRequestDetails {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         // Write flags
         writer.writeCompactSize(this.flags.toNumber());
         if (this.hasEncryptResponseToAddress()) {

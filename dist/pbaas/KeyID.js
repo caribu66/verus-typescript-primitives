@@ -1,10 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.KeyID = void 0;
+const buffer_1 = require("buffer");
 const vdxf_1 = require("../constants/vdxf");
 const Hash160_1 = require("../vdxf/classes/Hash160");
 class KeyID extends Hash160_1.Hash160SerEnt {
-    constructor(hash = Buffer.alloc(0)) {
+    constructor(hash = buffer_1.Buffer.alloc(0)) {
         super(hash, vdxf_1.R_ADDR_VERSION, false);
     }
     fromBuffer(buffer, offset = 0) {

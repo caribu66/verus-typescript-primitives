@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BigNumber } from './types/BigNumber';
 declare function encode(number: BigNumber, buffer: Buffer, offset: number): {
     buffer: Buffer;

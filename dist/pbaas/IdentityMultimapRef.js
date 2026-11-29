@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.IdentityMultimapRef = void 0;
+const buffer_1 = require("buffer");
 const varint_1 = require("../utils/varint");
 const address_1 = require("../utils/address");
 const bufferutils_1 = require("../utils/bufferutils");
@@ -21,7 +22,7 @@ class IdentityMultimapRef {
             this.key = data.key || "";
             this.heightStart = data.heightStart || new bn_js_1.BN(0);
             this.heightEnd = data.heightEnd || new bn_js_1.BN(0);
-            this.dataHash = data.dataHash || Buffer.alloc(0);
+            this.dataHash = data.dataHash || buffer_1.Buffer.alloc(0);
             this.systemId = data.systemId || "";
         }
     }
@@ -62,7 +63,7 @@ class IdentityMultimapRef {
         return byteLength;
     }
     toBuffer() {
-        const bufferWriter = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         bufferWriter.writeVarInt(this.version);
         bufferWriter.writeVarInt(this.flags);
         bufferWriter.writeSlice((0, address_1.fromBase58Check)(this.idID).hash);
@@ -115,7 +116,7 @@ class IdentityMultimapRef {
             identityid: this.idID
         };
         if (this.hasDataHash()) {
-            retval.datahash = Buffer.from(this.dataHash).reverse().toString('hex');
+            retval.datahash = buffer_1.Buffer.from(this.dataHash).reverse().toString('hex');
         }
         if (this.hasSystemID()) {
             retval.systemid = this.systemId;
@@ -130,7 +131,7 @@ class IdentityMultimapRef {
             idID: data.identityid,
             heightStart: new bn_js_1.BN(data.startheight),
             heightEnd: new bn_js_1.BN(data.endheight),
-            dataHash: Buffer.from(data.datahash, 'hex').reverse(),
+            dataHash: buffer_1.Buffer.from(data.datahash, 'hex').reverse(),
             systemId: data.systemid
         });
     }

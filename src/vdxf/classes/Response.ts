@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { Decision, DecisionInterface } from "./Decision";
 import { LOGIN_CONSENT_RESPONSE_VDXF_KEY, VDXFObject, VerusIDSignature, VerusIDSignatureInterface } from "../";
 import { LOGIN_CONSENT_PROVISIONING_RESPONSE_VDXF_KEY, LOGIN_CONSENT_RESPONSE_SIG_VDXF_KEY } from "../keys";

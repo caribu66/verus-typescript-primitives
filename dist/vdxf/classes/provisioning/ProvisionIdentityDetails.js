@@ -16,6 +16,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ProvisionIdentityDetails = void 0;
+const buffer_1 = require("buffer");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const bn_js_1 = require("bn.js");
 const CompactAddressObject_1 = require("../CompactAddressObject");
@@ -63,7 +64,7 @@ class ProvisionIdentityDetails {
         return length;
     }
     toBuffer() {
-        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.flags.toNumber());
         if (this.hasUri()) {
             if (this.uri == null)

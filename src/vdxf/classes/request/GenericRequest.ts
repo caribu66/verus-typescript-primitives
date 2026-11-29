@@ -1,9 +1,10 @@
+import { Buffer } from 'buffer';
 import { BN } from 'bn.js';
 import { SerializableEntity } from "../../../utils/types/SerializableEntity";
 import { GenericEnvelope, GenericEnvelopeInterface, GenericEnvelopeJson, GenericRequestHandlerIdentifier } from "../envelope/GenericEnvelope";
 import { SaplingPaymentAddress } from '../../../pbaas/SaplingPaymentAddress';
 import bufferutils from '../../../utils/bufferutils';
-import base64url from 'base64url';
+import { decodeBase64Url } from '../../../utils/base64url';
 import { DEEPLINK_PROTOCOL_URL_CURRENT_VERSION, DEEPLINK_PROTOCOL_URL_STRING } from '../../../constants/deeplink';
 import { ResponseURI, ResponseURIJson } from '../ResponseURI';
 import varuint from '../../../utils/varuint';
@@ -201,14 +202,14 @@ export class GenericRequest extends GenericEnvelope implements SerializableEntit
     }
 
     const inv = new GenericRequest();
-    inv.fromBuffer(base64url.toBuffer(split[3]), 0);
+    inv.fromBuffer(decodeBase64Url(split[3]), 0);
 
     return inv;
   }
 
   static fromQrString(qrstring: string): GenericRequest {
     const inv = new GenericRequest();
-    inv.fromBuffer(base64url.toBuffer(qrstring), 0);
+    inv.fromBuffer(decodeBase64Url(qrstring), 0);
 
     return inv;
   }

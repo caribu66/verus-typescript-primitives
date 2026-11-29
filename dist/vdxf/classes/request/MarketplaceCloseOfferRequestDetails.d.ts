@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { SerializableEntity } from '../../../utils/types/SerializableEntity';
 import { BigNumber } from '../../../utils/types/BigNumber';
 export type MarketplaceCloseOfferParamsJson = {

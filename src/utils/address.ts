@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { DEFAULT_VERUS_CHAINID, DEFAULT_VERUS_CHAINNAME, KOMODO_ASSETCHAIN_MAXLEN, NULL_I_ADDR } from "../constants/pbaas";
 import { I_ADDR_VERSION, X_ADDR_VERSION } from "../constants/vdxf";
 import { hash, hash160 } from "./hash";

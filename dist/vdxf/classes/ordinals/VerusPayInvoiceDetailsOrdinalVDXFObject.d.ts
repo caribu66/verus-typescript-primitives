@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { SerializableDataEntity } from "../../../utils/types/SerializableEntity";
 import { VerusPayInvoiceDetails, VerusPayInvoiceDetailsJson } from "../payment/VerusPayInvoiceDetails";
 import { OrdinalVDXFObjectInterfaceTemplate, OrdinalVDXFObjectJsonTemplate } from "./OrdinalVDXFObject";

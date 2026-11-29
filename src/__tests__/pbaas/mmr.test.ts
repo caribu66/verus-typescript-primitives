@@ -13,6 +13,7 @@
  *
  * This ensures that the MMR and MMV implementations correctly aggregate a set of leaf hashes into the expected root hash.
  */
+import { Buffer } from 'buffer';
 import { VDXFData } from "../../vdxf";
 import { VdxfUniValue } from "../../pbaas/VdxfUniValue";
 import { SaltedData } from "../../pbaas/SaltedData";

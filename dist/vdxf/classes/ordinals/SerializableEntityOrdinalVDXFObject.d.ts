@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { OrdinalVDXFObjectReservedData } from "../../../constants/ordinals/types";
 import { SerializableDataEntity } from "../../../utils/types/SerializableEntity";
 import { OrdinalVDXFObject, OrdinalVDXFObjectDataClass, OrdinalVDXFObjectInterfaceTemplate } from "./OrdinalVDXFObject";

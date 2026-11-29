@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SeedDetails = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const varuint_1 = require("../../../utils/varuint");
@@ -11,7 +12,7 @@ class SeedDetails {
         this.seedFormat = (data === null || data === void 0 ? void 0 : data.seedFormat) || SeedDetails.DEFAULT_SEED_FORMAT;
         this.encryptionFormat = (data === null || data === void 0 ? void 0 : data.encryptionFormat) || SeedDetails.DEFAULT_ENCRYPTION_FORMAT;
         this.KDFIters = (data === null || data === void 0 ? void 0 : data.KDFIters) || new bn_js_1.BN(0, 10);
-        this.data = (data === null || data === void 0 ? void 0 : data.data) || Buffer.alloc(0);
+        this.data = (data === null || data === void 0 ? void 0 : data.data) || buffer_1.Buffer.alloc(0);
         if (data === null || data === void 0 ? void 0 : data.encrypted)
             this.setEncrypted();
         if (data === null || data === void 0 ? void 0 : data.containsKDFIters)
@@ -40,7 +41,7 @@ class SeedDetails {
         valid && (valid = this.seedFormat.gte(new bn_js_1.BN(1, 10)));
         valid && (valid = this.encryptionFormat.gte(new bn_js_1.BN(0, 10)));
         valid && (valid = this.KDFIters.gte(new bn_js_1.BN(0, 10)));
-        valid && (valid = Buffer.isBuffer(this.data));
+        valid && (valid = buffer_1.Buffer.isBuffer(this.data));
         if (this.isEncrypted() && this.usesSaltedTaggedAes256Gcm()) {
             valid && (valid = this.containsKDFIters());
         }
@@ -58,7 +59,7 @@ class SeedDetails {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.flags.toNumber());
         writer.writeCompactSize(this.seedFormat.toNumber());
         writer.writeCompactSize(this.encryptionFormat.toNumber());
@@ -94,7 +95,7 @@ class SeedDetails {
             seedFormat: new bn_js_1.BN((_b = json.seedformat) !== null && _b !== void 0 ? _b : SeedDetails.DEFAULT_SEED_FORMAT.toNumber(), 10),
             encryptionFormat: new bn_js_1.BN((_c = json.encryptionformat) !== null && _c !== void 0 ? _c : SeedDetails.DEFAULT_ENCRYPTION_FORMAT.toNumber(), 10),
             KDFIters: new bn_js_1.BN((_d = json.KDFIters) !== null && _d !== void 0 ? _d : 0, 10),
-            data: json.data ? Buffer.from(json.data, 'hex') : Buffer.alloc(0)
+            data: json.data ? buffer_1.Buffer.from(json.data, 'hex') : buffer_1.Buffer.alloc(0)
         });
     }
 }

@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { VDXFKeyInterface } from './keys';
 import { BigNumber } from "../utils/types/BigNumber";
 export * from './keys';

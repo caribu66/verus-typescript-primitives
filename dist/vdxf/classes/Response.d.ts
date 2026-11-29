@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { Decision, DecisionInterface } from "./Decision";
 import { VDXFObject, VerusIDSignature, VerusIDSignatureInterface } from "../";
 export interface ResponseInterface {

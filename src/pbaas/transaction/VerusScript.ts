@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import bufferutils from "../../utils/bufferutils";
 import { ScriptChunk, compile, decompile } from "../../utils/script";
 import { SerializableEntity } from "../../utils/types/SerializableEntity";

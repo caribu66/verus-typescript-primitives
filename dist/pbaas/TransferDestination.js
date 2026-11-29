@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TransferDestination = exports.FLAG_MASK = exports.FLAG_DEST_GATEWAY = exports.FLAG_DEST_AUX = exports.LAST_VALID_TYPE_NO_FLAGS = exports.DEST_RAW = exports.DEST_ETHNFT = exports.DEST_ETH = exports.DEST_NESTEDTRANSFER = exports.DEST_QUANTUM = exports.DEST_REGISTERCURRENCY = exports.DEST_FULLID = exports.DEST_ID = exports.DEST_SH = exports.DEST_PKH = exports.DEST_PK = exports.DEST_INVALID = void 0;
+const buffer_1 = require("buffer");
 const bufferutils_1 = require("../utils/bufferutils");
 const bn_js_1 = require("bn.js");
 const varuint_1 = require("../utils/varuint");
@@ -27,7 +28,7 @@ exports.FLAG_MASK = exports.FLAG_DEST_AUX.add(exports.FLAG_DEST_GATEWAY);
 class TransferDestination {
     constructor(data) {
         this.type = exports.DEST_INVALID;
-        this.destinationBytes = Buffer.alloc(0);
+        this.destinationBytes = buffer_1.Buffer.alloc(0);
         this.gatewayID = null;
         this.gatewayCode = null;
         this.fees = new bn_js_1.BN(0, 10);
@@ -129,7 +130,7 @@ class TransferDestination {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeUInt8(this.type.toNumber());
         writer.writeVarSlice(this.destinationBytes);
         if (this.isGateway()) {
@@ -138,7 +139,7 @@ class TransferDestination {
                 writer.writeSlice((0, address_1.fromBase58Check)(this.gatewayCode).hash);
             }
             else {
-                writer.writeSlice(Buffer.alloc(vdxf_1.HASH160_BYTE_LENGTH));
+                writer.writeSlice(buffer_1.Buffer.alloc(vdxf_1.HASH160_BYTE_LENGTH));
             }
             writer.writeInt64(this.fees);
         }

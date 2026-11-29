@@ -1,4 +1,4 @@
-import base64url from "base64url";
+import { decodeBase64Url } from '../utils/base64url';
 import { LoginConsentRequest, VerusPayInvoice } from "./classes";
 import { LOGIN_CONSENT_REQUEST_VDXF_KEY, VERUSPAY_INVOICE_VDXF_KEY } from "./keys";
 import bufferutils from "../utils/bufferutils";
@@ -25,7 +25,7 @@ export function parseVdxfObjectString(str: string): LoginConsentRequest | VerusP
       return VerusPayInvoice.fromWalletDeeplinkUri(str);
     } else throw new Error("Unrecognized vdxf object type " + deeplinkType);
   } else {
-    const objBuf = base64url.toBuffer(str);
+    const objBuf = decodeBase64Url(str);
     const reader = new bufferutils.BufferReader(objBuf, 0);
 
     const vdxfKeyBuf = reader.readSlice(HASH160_BYTE_LENGTH);

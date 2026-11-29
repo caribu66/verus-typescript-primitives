@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BN } from "bn.js";
 import { ContentMultiMap } from "../../pbaas/ContentMultiMap";
 import { IDENTITY_FLAG_TOKENIZED_CONTROL, IDENTITY_VERSION_PBAAS, Identity, IDENTITY_FLAG_ACTIVECURRENCY } from "../../pbaas/Identity";

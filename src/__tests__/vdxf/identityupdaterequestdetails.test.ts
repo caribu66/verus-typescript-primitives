@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BN } from 'bn.js';
 import { IdentityUpdateRequestDetails, SignDataMap } from '../../vdxf/classes/identity/IdentityUpdateRequestDetails';
 import { PartialSignData } from '../../pbaas/PartialSignData';

@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BN } from "bn.js";
 import { ContentMultiMap, FqnContentMultiMap } from "../../pbaas/ContentMultiMap";
 import { Identity, IDENTITY_VERSION_PBAAS } from "../../pbaas/Identity";

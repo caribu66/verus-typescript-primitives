@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.IdentityUpdateRequestDetails = void 0;
+const buffer_1 = require("buffer");
 const varuint_1 = require("../../../utils/varuint");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const address_1 = require("../../../utils/address");
@@ -135,7 +136,7 @@ class IdentityUpdateRequestDetails {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.flags.toNumber());
         if (this.containsRequestID()) {
             writer.writeSlice(this.requestID.toBuffer());
@@ -192,10 +193,10 @@ class IdentityUpdateRequestDetails {
         return reader.offset;
     }
     getTxidString() {
-        return (Buffer.from(this.txid.toString('hex'), 'hex').reverse()).toString('hex');
+        return (buffer_1.Buffer.from(this.txid.toString('hex'), 'hex').reverse()).toString('hex');
     }
     setTxidFromString(txid) {
-        this.txid = Buffer.from(txid, 'hex').reverse();
+        this.txid = buffer_1.Buffer.from(txid, 'hex').reverse();
         if (!this.containsTxid())
             this.toggleContainsTxid();
     }
@@ -232,7 +233,7 @@ class IdentityUpdateRequestDetails {
             expiryHeight: json.expiryheight ? new bn_js_1.BN(json.expiryheight, 10) : undefined,
             systemID: json.systemid ? pbaas_1.IdentityID.fromAddress(json.systemid) : undefined,
             signDataMap,
-            txid: json.txid ? Buffer.from(json.txid, 'hex').reverse() : undefined,
+            txid: json.txid ? buffer_1.Buffer.from(json.txid, 'hex').reverse() : undefined,
         });
     }
     toCLIJson() {
@@ -278,7 +279,7 @@ class IdentityUpdateRequestDetails {
             systemID: (details === null || details === void 0 ? void 0 : details.systemid) ? pbaas_1.IdentityID.fromAddress(details.systemid) : undefined,
             requestID: (details === null || details === void 0 ? void 0 : details.requestid) ? CompactAddressObject_1.CompactIAddressObject.fromCompactAddressObjectJson(details.requestid) : undefined,
             expiryHeight: (details === null || details === void 0 ? void 0 : details.expiryheight) ? new bn_js_1.BN(details.expiryheight, 10) : undefined,
-            txid: (details === null || details === void 0 ? void 0 : details.txid) ? Buffer.from(details.txid, 'hex').reverse() : undefined,
+            txid: (details === null || details === void 0 ? void 0 : details.txid) ? buffer_1.Buffer.from(details.txid, 'hex').reverse() : undefined,
         });
     }
 }

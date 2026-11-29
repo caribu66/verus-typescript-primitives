@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Challenge = exports.Attestation = exports.AltAuthFactor = exports.Audience = exports.RequestedPermission = exports.ProvisioningInfo = exports.Subject = exports.RedirectUri = void 0;
+const buffer_1 = require("buffer");
 const __1 = require("../");
 const bufferutils_1 = require("../../utils/bufferutils");
 const varuint_1 = require("../../utils/varuint");
@@ -15,7 +16,7 @@ class RedirectUri extends __1.VDXFObject {
         return this.toDataBuffer().length;
     }
     toDataBuffer() {
-        return Buffer.from(this.uri, "utf-8");
+        return buffer_1.Buffer.from(this.uri, "utf-8");
     }
     fromDataBuffer(buffer, offset) {
         const reader = new bufferutils_1.default.BufferReader(buffer, offset);
@@ -135,7 +136,7 @@ class Challenge extends __1.VDXFObject {
         return length;
     }
     toDataBuffer() {
-        const buffer = Buffer.alloc(this.dataByteLength());
+        const buffer = buffer_1.Buffer.alloc(this.dataByteLength());
         const writer = new bufferutils_1.default.BufferWriter(buffer);
         const _challenge_id = Hash160_1.Hash160.fromAddress(this.challenge_id, true);
         const _created_at = this.created_at;

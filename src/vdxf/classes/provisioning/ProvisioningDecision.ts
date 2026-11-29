@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import bufferutils from "../../../utils/bufferutils";
 import { Decision } from "../Decision";
 import { Context } from "../Context";

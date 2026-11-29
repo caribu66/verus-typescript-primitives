@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BN } from "bn.js";
 import { CurrencyValueMap } from "../../pbaas/CurrencyValueMap";
 import { TokenOutput, TOKEN_OUTPUT_VERSION_MULTIVALUE } from "../../pbaas/TokenOutput";

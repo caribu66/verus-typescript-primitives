@@ -14,6 +14,7 @@
  * authentication flows with granular permission management.
  */
 
+import { Buffer } from 'buffer';
 import bufferutils from "../../../utils/bufferutils";
 import { BigNumber } from "../../../utils/types/BigNumber";
 import { BN } from "bn.js";

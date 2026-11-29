@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthenticationResponseDetails = void 0;
+const buffer_1 = require("buffer");
 const varint_1 = require("../../../utils/varint");
 const bufferutils_1 = require("../../../utils/bufferutils");
 const createHash = require("create-hash");
@@ -37,7 +38,7 @@ class AuthenticationResponseDetails {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeVarInt(this.flags);
         if (this.hasRequestID()) {
             writer.writeSlice(this.requestID.toBuffer());

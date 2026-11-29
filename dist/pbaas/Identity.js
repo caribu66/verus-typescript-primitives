@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Identity = exports.IDENTITY_MAX_NAME_LEN = exports.IDENTITY_MAX_UNLOCK_DELAY = exports.IDENTITY_FLAG_TOKENIZED_CONTROL = exports.IDENTITY_FLAG_LOCKED = exports.IDENTITY_FLAG_ACTIVECURRENCY = exports.IDENTITY_FLAG_REVOKED = exports.IDENITTY_VERSION_INVALID = exports.IDENTITY_VERSION_PBAAS = exports.IDENTITY_VERSION_VAULT = void 0;
+const buffer_1 = require("buffer");
 const varuint_1 = require("../utils/varuint");
 const bufferutils_1 = require("../utils/bufferutils");
 const Principal_1 = require("./Principal");
@@ -106,7 +107,7 @@ class Identity extends Principal_1.Principal {
         if (this.containsParent())
             length += this.parent.getByteLength();
         if (this.containsName()) {
-            const nameLength = Buffer.from(this.name, "utf8").length;
+            const nameLength = buffer_1.Buffer.from(this.name, "utf8").length;
             length += varuint_1.default.encodingLength(nameLength);
             length += nameLength;
         }
@@ -158,12 +159,12 @@ class Identity extends Principal_1.Principal {
         this.contentMultiMap = new ContentMultiMap_1.ContentMultiMap({ kvContent: new ContentMultiMap_1.KvContent() });
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getIdentityByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getIdentityByteLength()));
         writer.writeSlice(super.toBuffer());
         if (this.containsParent())
             writer.writeSlice(this.parent.toBuffer());
         if (this.containsName())
-            writer.writeVarSlice(Buffer.from(this.name, "utf8"));
+            writer.writeVarSlice(buffer_1.Buffer.from(this.name, "utf8"));
         //contentmultimap
         if (this.containsContentMultiMap() && this.version.gte(exports.IDENTITY_VERSION_PBAAS)) {
             writer.writeSlice(this.contentMultiMap.toBuffer());
@@ -215,7 +216,7 @@ class Identity extends Principal_1.Principal {
             this.parent = _parent;
         }
         if (this.containsName())
-            this.name = Buffer.from(reader.readVarSlice()).toString('utf8');
+            this.name = buffer_1.Buffer.from(reader.readVarSlice()).toString('utf8');
         if (this.containsContentMultiMap()) {
             //contentmultimap
             if (this.version.gte(exports.IDENTITY_VERSION_PBAAS)) {
@@ -281,7 +282,7 @@ class Identity extends Principal_1.Principal {
         const contentmap = {};
         if (this.containsContentMap()) {
             for (const [key, value] of this.contentMap.entries()) {
-                const valueCopy = Buffer.from(value);
+                const valueCopy = buffer_1.Buffer.from(value);
                 contentmap[(0, address_1.fromBase58Check)(key).hash.reverse().toString('hex')] = valueCopy.reverse().toString('hex');
             }
         }
@@ -400,9 +401,9 @@ class Identity extends Principal_1.Principal {
         const contentmap = new Map();
         if (json.contentmap) {
             for (const key in json.contentmap) {
-                const reverseKey = Buffer.from(key, 'hex').reverse();
+                const reverseKey = buffer_1.Buffer.from(key, 'hex').reverse();
                 const iAddrKey = (0, address_1.toBase58Check)(reverseKey, vdxf_1.I_ADDR_VERSION);
-                contentmap.set(iAddrKey, Buffer.from(json.contentmap[key], 'hex').reverse());
+                contentmap.set(iAddrKey, buffer_1.Buffer.from(json.contentmap[key], 'hex').reverse());
             }
         }
         return new ctor({

@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 export interface SerializableEntity {
   toBuffer(): Buffer;
   fromBuffer(buffer: Buffer, offset?: number, ...additionalArgs: any[]): number;

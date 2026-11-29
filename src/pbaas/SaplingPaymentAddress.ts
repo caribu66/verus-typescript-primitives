@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import bufferutils from '../utils/bufferutils';
 import { decodeSaplingAddress, encodeSaplingAddress } from '../utils/sapling';
 import { SerializableEntity } from '../utils/types/SerializableEntity';

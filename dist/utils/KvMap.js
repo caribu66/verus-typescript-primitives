@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.KvMap = void 0;
+const buffer_1 = require("buffer");
 const CompactAddressObject_1 = require("../vdxf/classes/CompactAddressObject");
 /**
  * KvMap<T> is a generic map keyed by CompactIAddressObject, storing values of type T.
@@ -21,7 +22,7 @@ class KvMap {
     }
     static keyFromInternalKey(hexKey) {
         const key = new CompactAddressObject_1.CompactIAddressObject();
-        key.fromBuffer(Buffer.from(hexKey, 'hex'));
+        key.fromBuffer(buffer_1.Buffer.from(hexKey, 'hex'));
         return key;
     }
     get size() {

@@ -1,4 +1,5 @@
-import base64url from "base64url";
+import { Buffer } from 'buffer';
+import { encodeBase64Url } from '../utils/base64url';
 import createHash = require("create-hash");
 import { VDXF_OBJECT_DEFAULT_VERSION, HASH160_BYTE_LENGTH, I_ADDR_VERSION } from '../constants/vdxf';
 import { fromBase58Check, toBase58Check } from '../utils/address';
@@ -57,7 +58,7 @@ export class VDXFObject implements VDXFObjectInterface {
   }
 
   toString(includeKey: boolean = this.serializekey) {
-    return base64url.encode(this.toBuffer(includeKey))
+    return encodeBase64Url(this.toBuffer(includeKey));
   }
 
   dataByteLength() {

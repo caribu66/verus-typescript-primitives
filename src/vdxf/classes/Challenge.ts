@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import {
   LOGIN_CONSENT_CHALLENGE_VDXF_KEY,
   ID_ADDRESS_VDXF_KEY,

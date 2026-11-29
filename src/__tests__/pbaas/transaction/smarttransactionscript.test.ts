@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BN } from "bn.js";
 import { IdentityID } from "../../../pbaas/IdentityID";
 import { SmartTransactionScript } from "../../../pbaas/transaction/SmartTransactionScript";

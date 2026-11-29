@@ -1,11 +1,12 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.GenericRequest = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const GenericEnvelope_1 = require("../envelope/GenericEnvelope");
 const SaplingPaymentAddress_1 = require("../../../pbaas/SaplingPaymentAddress");
 const bufferutils_1 = require("../../../utils/bufferutils");
-const base64url_1 = require("base64url");
+const base64url_1 = require("../../../utils/base64url");
 const deeplink_1 = require("../../../constants/deeplink");
 const ResponseURI_1 = require("../ResponseURI");
 const varuint_1 = require("../../../utils/varuint");
@@ -64,7 +65,7 @@ class GenericRequest extends GenericEnvelope_1.GenericEnvelope {
         return length;
     }
     toBufferOptionalSig(includeSig = true, forHashing = false) {
-        const writer = new bufferutils_1.default.BufferWriter(Buffer.alloc(this.getByteLengthOptionalSig(includeSig, forHashing)));
+        const writer = new bufferutils_1.default.BufferWriter(buffer_1.Buffer.alloc(this.getByteLengthOptionalSig(includeSig, forHashing)));
         const superBuf = super.toBufferOptionalSig(includeSig, forHashing);
         writer.writeSlice(superBuf);
         if (this.hasResponseURIs()) {
@@ -128,12 +129,12 @@ class GenericRequest extends GenericEnvelope_1.GenericEnvelope {
             throw new Error("Unrecognized or incompatible generic request protocol version");
         }
         const inv = new GenericRequest();
-        inv.fromBuffer(base64url_1.default.toBuffer(split[3]), 0);
+        inv.fromBuffer((0, base64url_1.decodeBase64Url)(split[3]), 0);
         return inv;
     }
     static fromQrString(qrstring) {
         const inv = new GenericRequest();
-        inv.fromBuffer(base64url_1.default.toBuffer(qrstring), 0);
+        inv.fromBuffer((0, base64url_1.decodeBase64Url)(qrstring), 0);
         return inv;
     }
     toWalletDeeplinkUri() {

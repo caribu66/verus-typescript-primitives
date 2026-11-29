@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { HexDataVdxfObject, VDXFObject } from "../..";
 export interface ProvisioningResultInterface {
     state: string;

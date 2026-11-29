@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { HexDataVdxfObject, VDXFObject } from "../..";
 import bufferutils, { reverseBuffer } from "../../../utils/bufferutils";
 import varuint from "../../../utils/varuint";

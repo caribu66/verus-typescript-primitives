@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import varuint from '../utils/varuint'
 import bufferutils from '../utils/bufferutils'
 import { BigNumber } from '../utils/types/BigNumber';

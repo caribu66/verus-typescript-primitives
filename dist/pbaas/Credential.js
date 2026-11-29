@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Credential = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const bufferutils_1 = require("../utils/bufferutils");
 const varuint_1 = require("../utils/varuint");
@@ -53,19 +54,19 @@ class Credential {
         length += scopesLength;
         if (this.hasLabel()) {
             length += varuint_1.default.encodingLength(this.label.length);
-            length += Buffer.from(this.label).length;
+            length += buffer_1.Buffer.from(this.label).length;
         }
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeVarInt(this.version);
         writer.writeVarInt(this.flags);
         writer.writeSlice((0, address_1.fromBase58Check)(this.credentialKey).hash);
-        writer.writeVarSlice(Buffer.from(JSON.stringify(this.credential)));
-        writer.writeVarSlice(Buffer.from(JSON.stringify(this.scopes)));
+        writer.writeVarSlice(buffer_1.Buffer.from(JSON.stringify(this.credential)));
+        writer.writeVarSlice(buffer_1.Buffer.from(JSON.stringify(this.scopes)));
         if (this.hasLabel()) {
-            writer.writeVarSlice(Buffer.from(this.label));
+            writer.writeVarSlice(buffer_1.Buffer.from(this.label));
         }
         return writer.buffer;
     }
@@ -74,10 +75,10 @@ class Credential {
         this.version = new bn_js_1.BN(reader.readVarInt(), 10);
         this.flags = new bn_js_1.BN(reader.readVarInt(), 10);
         this.credentialKey = (0, address_1.toBase58Check)(reader.readSlice(20), vdxf_1.I_ADDR_VERSION);
-        this.credential = JSON.parse(Buffer.from((0, string_1.readLimitedString)(reader, Credential.MAX_JSON_STRING_LENGTH)).toString());
-        this.scopes = JSON.parse(Buffer.from((0, string_1.readLimitedString)(reader, Credential.MAX_JSON_STRING_LENGTH)).toString());
+        this.credential = JSON.parse(buffer_1.Buffer.from((0, string_1.readLimitedString)(reader, Credential.MAX_JSON_STRING_LENGTH)).toString());
+        this.scopes = JSON.parse(buffer_1.Buffer.from((0, string_1.readLimitedString)(reader, Credential.MAX_JSON_STRING_LENGTH)).toString());
         if (this.hasLabel()) {
-            this.label = Buffer.from((0, string_1.readLimitedString)(reader, Credential.MAX_JSON_STRING_LENGTH)).toString();
+            this.label = buffer_1.Buffer.from((0, string_1.readLimitedString)(reader, Credential.MAX_JSON_STRING_LENGTH)).toString();
         }
         return reader.offset;
     }

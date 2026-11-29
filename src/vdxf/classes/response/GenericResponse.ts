@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { BN } from 'bn.js';
 import { SerializableEntity } from "../../../utils/types/SerializableEntity";
 import { GenericEnvelope, GenericEnvelopeInterface, GenericEnvelopeJson, GenericRequestHandlerIdentifier } from "../envelope/GenericEnvelope";

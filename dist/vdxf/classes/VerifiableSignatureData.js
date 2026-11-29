@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VerifiableSignatureData = void 0;
+const buffer_1 = require("buffer");
 const varuint_1 = require("../../utils/varuint");
 const address_1 = require("../../utils/address");
 const bufferutils_1 = require("../../utils/bufferutils");
@@ -35,7 +36,7 @@ class VerifiableSignatureData {
         this.vdxfKeyNames = data ? data.vdxfKeyNames : undefined;
         this.boundHashes = data ? data.boundHashes : undefined;
         this.statements = data ? data.statements : undefined;
-        this.signatureAsVch = data && data.signatureAsVch ? data.signatureAsVch : Buffer.alloc(0);
+        this.signatureAsVch = data && data.signatureAsVch ? data.signatureAsVch : buffer_1.Buffer.alloc(0);
         this.setFlags();
     }
     hasFlag(flag) {
@@ -111,7 +112,7 @@ class VerifiableSignatureData {
         if (this.vdxfKeyNames && this.vdxfKeyNames.length > 0) {
             byteLength += varuint_1.default.encodingLength(this.vdxfKeyNames.length);
             for (const name of this.vdxfKeyNames) {
-                byteLength += this.getBufferEncodingLength(Buffer.from(name, 'utf8'));
+                byteLength += this.getBufferEncodingLength(buffer_1.Buffer.from(name, 'utf8'));
             }
         }
         if (this.boundHashes && this.boundHashes.length > 0) {
@@ -123,23 +124,23 @@ class VerifiableSignatureData {
     getExtraHashData() {
         const byteLength = this.getExtraHashDataByteLength();
         if (byteLength === 0) {
-            return Buffer.alloc(0);
+            return buffer_1.Buffer.alloc(0);
         }
-        const bufferWriter = new BufferWriter(Buffer.alloc(byteLength));
+        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(byteLength));
         if (this.vdxfKeys && this.vdxfKeys.length > 0) {
             // Sort vdxfKeys by their 20-byte buffer values before writing
             const keyBuffers = this.vdxfKeys.map(x => (0, address_1.fromBase58Check)(x).hash);
-            const sortedBuffers = keyBuffers.sort(Buffer.compare);
+            const sortedBuffers = keyBuffers.sort(buffer_1.Buffer.compare);
             bufferWriter.writeArray(sortedBuffers);
         }
         if (this.vdxfKeyNames && this.vdxfKeyNames.length > 0) {
             // Sort vdxfKeyNames before writing
             const sortedNames = [...this.vdxfKeyNames].sort();
-            bufferWriter.writeVector(sortedNames.map(x => Buffer.from(x, 'utf8')));
+            bufferWriter.writeVector(sortedNames.map(x => buffer_1.Buffer.from(x, 'utf8')));
         }
         if (this.boundHashes && this.boundHashes.length > 0) {
             // Sort boundHashes before writing
-            const sortedHashes = [...this.boundHashes].sort(Buffer.compare);
+            const sortedHashes = [...this.boundHashes].sort(buffer_1.Buffer.compare);
             bufferWriter.writeArray(sortedHashes);
         }
         return bufferWriter.buffer;
@@ -165,7 +166,7 @@ class VerifiableSignatureData {
         if (this.hasVdxfKeyNames()) {
             byteLength += varuint_1.default.encodingLength(this.vdxfKeyNames.length);
             for (const key of this.vdxfKeyNames) {
-                byteLength += this.getBufferEncodingLength(Buffer.from(key, 'utf8'));
+                byteLength += this.getBufferEncodingLength(buffer_1.Buffer.from(key, 'utf8'));
             }
         }
         if (this.hasBoundHashes()) {
@@ -190,7 +191,7 @@ class VerifiableSignatureData {
         return this._getByteLength(true);
     }
     _toBuffer(forHashing) {
-        const bufferWriter = new BufferWriter(Buffer.alloc(this._getByteLength(forHashing)));
+        const bufferWriter = new BufferWriter(buffer_1.Buffer.alloc(this._getByteLength(forHashing)));
         bufferWriter.writeVarInt(this.version);
         bufferWriter.writeCompactSize(this.flags.toNumber());
         bufferWriter.writeCompactSize(this.signatureVersion.toNumber());
@@ -205,7 +206,7 @@ class VerifiableSignatureData {
             bufferWriter.writeArray(this.vdxfKeys.map(x => (0, address_1.fromBase58Check)(x).hash));
         }
         if (this.hasVdxfKeyNames()) {
-            bufferWriter.writeVector(this.vdxfKeyNames.map(x => Buffer.from(x, 'utf8')));
+            bufferWriter.writeVector(this.vdxfKeyNames.map(x => buffer_1.Buffer.from(x, 'utf8')));
         }
         if (this.hasBoundHashes()) {
             bufferWriter.writeVector(this.boundHashes);
@@ -251,7 +252,7 @@ class VerifiableSignatureData {
     }
     // To fully implement, refer to VerusCoin/src/pbaas/crosschainrpc.cpp line 337, IdentitySignatureHash
     getIdentityHash(height, sigHash) {
-        var heightBuffer = Buffer.allocUnsafe(4);
+        var heightBuffer = buffer_1.Buffer.allocUnsafe(4);
         heightBuffer.writeUInt32LE(height);
         if (!this.hashType.eq(new bn_js_1.BN(DataDescriptor_1.EHashTypes.HASH_SHA256))) {
             throw new Error("Only SHA256 hash type is currently supported.");
@@ -327,9 +328,9 @@ class VerifiableSignatureData {
         instance.identityID = CompactAddressObject_1.CompactIAddressObject.fromCompactAddressObjectJson(json.identityid);
         instance.vdxfKeys = json === null || json === void 0 ? void 0 : json.vdxfkeys;
         instance.vdxfKeyNames = json === null || json === void 0 ? void 0 : json.vdxfkeynames;
-        instance.boundHashes = (_a = json.boundhashes) === null || _a === void 0 ? void 0 : _a.map(x => Buffer.from(x, 'hex'));
-        instance.statements = (_b = json.statements) === null || _b === void 0 ? void 0 : _b.map(x => Buffer.from(x, 'hex'));
-        instance.signatureAsVch = Buffer.from(json.signature, 'hex');
+        instance.boundHashes = (_a = json.boundhashes) === null || _a === void 0 ? void 0 : _a.map(x => buffer_1.Buffer.from(x, 'hex'));
+        instance.statements = (_b = json.statements) === null || _b === void 0 ? void 0 : _b.map(x => buffer_1.Buffer.from(x, 'hex'));
+        instance.signatureAsVch = buffer_1.Buffer.from(json.signature, 'hex');
         return instance;
     }
     static fromCLIJson(json, rootSystemName = 'VRSC') {
@@ -343,9 +344,9 @@ class VerifiableSignatureData {
         // Set optional fields
         instance.vdxfKeys = json.vdxfkeys;
         instance.vdxfKeyNames = json.vdxfkeynames;
-        instance.boundHashes = (_a = json.boundhashes) === null || _a === void 0 ? void 0 : _a.map(x => Buffer.from(x, 'hex'));
+        instance.boundHashes = (_a = json.boundhashes) === null || _a === void 0 ? void 0 : _a.map(x => buffer_1.Buffer.from(x, 'hex'));
         // Store the full signature (from daemon in base64 format)
-        instance.signatureAsVch = Buffer.from(json.signature, 'base64');
+        instance.signatureAsVch = buffer_1.Buffer.from(json.signature, 'base64');
         instance.setFlags();
         return instance;
     }

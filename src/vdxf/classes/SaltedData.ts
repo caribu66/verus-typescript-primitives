@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import varint from '../../utils/varint'
 import varuint from '../../utils/varuint'
 import { fromBase58Check, toBase58Check } from "../../utils/address";

@@ -7,6 +7,7 @@
  * and validation of the compact id object.
  */
 
+import { Buffer } from 'buffer';
 import { BN } from 'bn.js';
 import bufferutils from '../../utils/bufferutils';
 import { BigNumber } from '../../utils/types/BigNumber';

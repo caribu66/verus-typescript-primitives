@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { SerializableEntity } from "../../../utils/types/SerializableEntity";
 import { CompactAddressObjectJson, CompactIAddressObject } from "../CompactAddressObject";
 export interface RecipientConstraintJson {

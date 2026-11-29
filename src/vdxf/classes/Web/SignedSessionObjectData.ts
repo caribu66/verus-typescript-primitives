@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { VDXFObject, SIGNED_SESSION_OBJECT_DATA } from "../../";
 import bufferutils from "../../../utils/bufferutils";
 import varuint from "../../../utils/varuint";

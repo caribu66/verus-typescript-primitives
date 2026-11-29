@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { I_ADDR_VERSION } from '../constants/vdxf';
 import { SerializableEntity } from '../utils/types/SerializableEntity';
 import { Hash160SerEnt } from '../vdxf/classes/Hash160';

@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TokenOutput = exports.TOKEN_OUTPUT_VERSION_MULTIVALUE = exports.TOKEN_OUTPUT_VERSION_LASTVALID = exports.TOKEN_OUTPUT_VERSION_FIRSTVALID = exports.TOKEN_OUTPUT_VERSION_CURRENT = exports.TOKEN_OUTPUT_VERSION_INVALID = void 0;
+const buffer_1 = require("buffer");
 const CurrencyValueMap_1 = require("./CurrencyValueMap");
 const varint_1 = require("../utils/varint");
 const bufferutils_1 = require("../utils/bufferutils");
@@ -38,7 +39,7 @@ class TokenOutput {
             this.reserveValues.multivalue = true;
         }
         const serializedSize = this.getByteLength();
-        const writer = new BufferWriter(Buffer.alloc(serializedSize));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(serializedSize));
         writer.writeVarInt(this.version);
         writer.writeSlice(this.reserveValues.toBuffer());
         return writer.buffer;

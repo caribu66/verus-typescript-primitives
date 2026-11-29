@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { VDXFObject, VerusIDSignature, VerusIDSignatureInterface } from "../../";
 import { SignedSessionObjectData } from "./SignedSessionObjectData";
 export interface AuthorizedWebRequestInterface {

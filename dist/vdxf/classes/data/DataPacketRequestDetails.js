@@ -20,6 +20,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DataPacketRequestDetails = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const varuint_1 = require("../../../utils/varuint");
 const bufferutils_1 = require("../../../utils/bufferutils");
@@ -83,7 +84,7 @@ class DataPacketRequestDetails {
         for (const obj of this.signableObjects) {
             if (typeof obj === 'string') {
                 length += varuint_1.default.encodingLength(DataPacketRequestDetails.SIGNABLE_OBJECT_TYPE_STRING);
-                const strBytes = Buffer.byteLength(obj, 'utf8');
+                const strBytes = buffer_1.Buffer.byteLength(obj, 'utf8');
                 length += varuint_1.default.encodingLength(strBytes);
                 length += strBytes;
             }
@@ -96,8 +97,8 @@ class DataPacketRequestDetails {
         if (this.hasStatements()) {
             length += varuint_1.default.encodingLength(this.statements.length);
             for (const stmt of this.statements) {
-                length += varuint_1.default.encodingLength(Buffer.byteLength(stmt, 'utf8'));
-                length += Buffer.byteLength(stmt, 'utf8');
+                length += varuint_1.default.encodingLength(buffer_1.Buffer.byteLength(stmt, 'utf8'));
+                length += buffer_1.Buffer.byteLength(stmt, 'utf8');
             }
         }
         if (this.hasSignature() && this.signature) {
@@ -109,14 +110,14 @@ class DataPacketRequestDetails {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeCompactSize(this.flags.toNumber());
         // Write signableObjects array
         writer.writeCompactSize(this.signableObjects.length);
         for (const obj of this.signableObjects) {
             if (typeof obj === 'string') {
                 writer.writeCompactSize(DataPacketRequestDetails.SIGNABLE_OBJECT_TYPE_STRING);
-                writer.writeVarSlice(Buffer.from(obj, 'utf8'));
+                writer.writeVarSlice(buffer_1.Buffer.from(obj, 'utf8'));
             }
             else {
                 writer.writeCompactSize(DataPacketRequestDetails.SIGNABLE_OBJECT_TYPE_DATA_DESCRIPTOR);
@@ -127,7 +128,7 @@ class DataPacketRequestDetails {
         if (this.hasStatements()) {
             writer.writeCompactSize(this.statements.length);
             for (const stmt of this.statements) {
-                writer.writeVarSlice(Buffer.from(stmt, 'utf8'));
+                writer.writeVarSlice(buffer_1.Buffer.from(stmt, 'utf8'));
             }
         }
         if (this.hasSignature() && this.signature) {

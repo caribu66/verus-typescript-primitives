@@ -1,5 +1,6 @@
+import { Buffer } from 'buffer';
 import { BN } from 'bn.js';
-import base64url from 'base64url';
+import { decodeBase64Url } from '../../utils/base64url';
 import { DEFAULT_VERUS_CHAINID, HASH_TYPE_SHA256, NULL_I_ADDR } from '../../constants/pbaas';
 import { GenericResponse, IdentityID, IdentityUpdateResponseDetails } from '../../';
 import { DataDescriptor } from '../../pbaas/DataDescriptor';
@@ -257,7 +258,7 @@ describe('GenericResponse — buffer / URI / QR operations', () => {
     const req = new GenericResponse({ details: [detail] });
 
     const str = req.toString();
-    const buf = base64url.toBuffer(str);
+    const buf = decodeBase64Url(str);
     const parsed = new GenericResponse();
     parsed.fromBuffer(buf, 0);
     expect(parsed.details[0].toJson()).toEqual(detail.toJson());

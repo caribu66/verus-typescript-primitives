@@ -37,6 +37,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DataResponseDetails = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const varint_1 = require("../../../utils/varint");
 const bufferutils_1 = require("../../../utils/bufferutils");
@@ -73,7 +74,7 @@ class DataResponseDetails {
         return length;
     }
     toBuffer() {
-        const writer = new BufferWriter(Buffer.alloc(this.getByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getByteLength()));
         writer.writeVarInt(this.flags);
         if (this.containsRequestID()) {
             writer.writeSlice(this.requestID.toBuffer());

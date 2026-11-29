@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PartialSignData = void 0;
+const buffer_1 = require("buffer");
 const bn_js_1 = require("bn.js");
 const bufferutils_1 = require("../utils/bufferutils");
 const IdentityID_1 = require("./IdentityID");
@@ -238,7 +239,7 @@ class PartialSignData {
     toBuffer() {
         // Allocate the required size for partial sign data.
         // Make sure getPartialSignDataByteLength() accounts for all fields in your updated model.
-        const writer = new BufferWriter(Buffer.alloc(this.getPartialSignDataByteLength()));
+        const writer = new BufferWriter(buffer_1.Buffer.alloc(this.getPartialSignDataByteLength()));
         // Serialize flags
         writer.writeCompactSize(this.flags.toNumber());
         // Address
@@ -342,18 +343,18 @@ class PartialSignData {
         return new PartialSignData({
             flags: json.flags ? new bn_js_1.BN(json.flags, 10) : undefined,
             address: addr,
-            prefixString: json.prefixstring ? Buffer.from(json.prefixstring, 'utf-8') : undefined,
+            prefixString: json.prefixstring ? buffer_1.Buffer.from(json.prefixstring, 'utf-8') : undefined,
             vdxfKeys: json.vdxfkeys ? json.vdxfkeys.map(x => IdentityID_1.IdentityID.fromAddress(x)) : undefined,
-            vdxfKeyNames: json.vdxfkeynames ? json.vdxfkeynames.map(x => Buffer.from(x, 'utf-8')) : undefined,
-            boundHashes: json.boundhashes ? json.boundhashes.map(x => Buffer.from(x, 'hex')) : undefined,
+            vdxfKeyNames: json.vdxfkeynames ? json.vdxfkeynames.map(x => buffer_1.Buffer.from(x, 'utf-8')) : undefined,
+            boundHashes: json.boundhashes ? json.boundhashes.map(x => buffer_1.Buffer.from(x, 'hex')) : undefined,
             hashType: json.hashtype ? new bn_js_1.BN(json.hashtype, 10) : undefined,
             encryptToAddress: json.encrypttoaddress ? SaplingPaymentAddress_1.SaplingPaymentAddress.fromAddressString(json.encrypttoaddress) : undefined,
             createMMR: json.createmmr,
-            signature: json.signature ? Buffer.from(json.signature, 'base64') : undefined,
+            signature: json.signature ? buffer_1.Buffer.from(json.signature, 'base64') : undefined,
             dataType: json.datatype ? new bn_js_1.BN(json.datatype, 10) : undefined,
             data: json.data ?
                 typeof json.data === 'string' ?
-                    Buffer.from(json.data, 'hex')
+                    buffer_1.Buffer.from(json.data, 'hex')
                     :
                         dataType && dataType.eq(pbaas_1.DATA_TYPE_MMRDATA) ?
                             PartialMMRData_1.PartialMMRData.fromJson(json.data)
@@ -444,13 +445,13 @@ class PartialSignData {
         }
         const config = {
             address: addr,
-            prefixString: json.prefixString ? Buffer.from(json.prefixString, 'utf-8') : undefined,
+            prefixString: json.prefixString ? buffer_1.Buffer.from(json.prefixString, 'utf-8') : undefined,
             vdxfKeys: json.vdxfKeys ? json.vdxfKeys.map(x => IdentityID_1.IdentityID.fromAddress(x)) : undefined,
-            vdxfKeyNames: json.vdxfKeyNames ? json.vdxfKeyNames.map(x => Buffer.from(x, 'utf-8')) : undefined,
-            boundHashes: json.boundHashes ? json.boundHashes.map(x => Buffer.from(x, 'hex')) : undefined,
+            vdxfKeyNames: json.vdxfKeyNames ? json.vdxfKeyNames.map(x => buffer_1.Buffer.from(x, 'utf-8')) : undefined,
+            boundHashes: json.boundHashes ? json.boundHashes.map(x => buffer_1.Buffer.from(x, 'hex')) : undefined,
             encryptToAddress: json.encryptToAddress ? SaplingPaymentAddress_1.SaplingPaymentAddress.fromAddressString(json.encryptToAddress) : undefined,
             createMMR: json.createMMR,
-            signature: json.signature ? Buffer.from(json.signature, 'base64') : undefined
+            signature: json.signature ? buffer_1.Buffer.from(json.signature, 'base64') : undefined
         };
         if ('mmrdata' in json) {
             const pmd = PartialMMRData_1.PartialMMRData.fromCLIJson({
@@ -463,11 +464,11 @@ class PartialSignData {
             config.dataType = pbaas_1.DATA_TYPE_MMRDATA;
         }
         else if (json.filename) {
-            config.data = Buffer.from(json.filename, 'utf-8');
+            config.data = buffer_1.Buffer.from(json.filename, 'utf-8');
             config.dataType = pbaas_1.DATA_TYPE_FILENAME;
         }
         else if (json.message) {
-            config.data = Buffer.from(json.message, 'utf-8');
+            config.data = buffer_1.Buffer.from(json.message, 'utf-8');
             config.dataType = pbaas_1.DATA_TYPE_MESSAGE;
         }
         else if (json.vdxfdata) {
@@ -475,15 +476,15 @@ class PartialSignData {
             config.dataType = pbaas_1.DATA_TYPE_VDXFDATA;
         }
         else if (json.messagehex) {
-            config.data = Buffer.from(json.messagehex, 'hex');
+            config.data = buffer_1.Buffer.from(json.messagehex, 'hex');
             config.dataType = pbaas_1.DATA_TYPE_HEX;
         }
         else if (json.messagebase64) {
-            config.data = Buffer.from(json.messagebase64, 'base64');
+            config.data = buffer_1.Buffer.from(json.messagebase64, 'base64');
             config.dataType = pbaas_1.DATA_TYPE_BASE64;
         }
         else if (json.datahash) {
-            config.data = Buffer.from(json.datahash, 'hex');
+            config.data = buffer_1.Buffer.from(json.datahash, 'hex');
             config.dataType = pbaas_1.DATA_TYPE_DATAHASH;
         }
         if (json.hashType) {

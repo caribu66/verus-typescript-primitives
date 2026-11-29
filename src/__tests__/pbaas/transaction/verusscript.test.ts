@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { VerusScript } from "../../../pbaas/transaction/VerusScript";
 
 describe('Serializes and deserializes VerusScripts', () => {
