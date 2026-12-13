@@ -30,7 +30,7 @@ export interface GenericEnvelopeInterface {
   appOrDelegatorID?: CompactIAddressObject;
   /** Override when the delegator identity is resolved on a different system from the delegate. */
   delegatorSystemID?: string;
-  details: Array<OrdinalVDXFObject>;
+  details: Array<OrdinalVDXFObject<any>>;
 }
 
 export type GenericEnvelopeJson = {
@@ -57,7 +57,7 @@ export class GenericEnvelope extends SerializableEntityBase implements Serializa
   appOrDelegatorID?: CompactIAddressObject;
   delegatorSystemID?: string;
   protected decodedDelegatorSystemID?: string;
-  details: Array<OrdinalVDXFObject>;
+  details: Array<OrdinalVDXFObject<any>>;
 
   static VERSION_CURRENT = new BN(1, 10)
   static VERSION_FIRSTVALID = new BN(1, 10)

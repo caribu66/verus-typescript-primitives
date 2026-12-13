@@ -22,7 +22,7 @@ export interface GenericEnvelopeInterface {
     appOrDelegatorID?: CompactIAddressObject;
     /** Override when the delegator identity is resolved on a different system from the delegate. */
     delegatorSystemID?: string;
-    details: Array<OrdinalVDXFObject>;
+    details: Array<OrdinalVDXFObject<any>>;
 }
 export type GenericEnvelopeJson = {
     version: string;
@@ -46,7 +46,7 @@ export declare class GenericEnvelope extends SerializableEntityBase implements S
     appOrDelegatorID?: CompactIAddressObject;
     delegatorSystemID?: string;
     protected decodedDelegatorSystemID?: string;
-    details: Array<OrdinalVDXFObject>;
+    details: Array<OrdinalVDXFObject<any>>;
     static VERSION_CURRENT: import("bn.js");
     static VERSION_FIRSTVALID: import("bn.js");
     static VERSION_LASTVALID: import("bn.js");

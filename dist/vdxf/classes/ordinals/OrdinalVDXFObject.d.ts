@@ -19,18 +19,18 @@ export type StringOrOrdinalVDXFObjectReservedDataJson = string | OrdinalVDXFObje
 export type OrdinalVDXFObjectInterface = OrdinalVDXFObjectInterfaceTemplate<BufferOrOrdinalVDXFObjectReservedData>;
 export type OrdinalVDXFObjectJson = OrdinalVDXFObjectJsonTemplate<StringOrOrdinalVDXFObjectReservedDataJson>;
 export type OrdinalVDXFObjectDataClass = new (...args: any[]) => OrdinalVDXFObjectReservedData;
-export type OrdinalVDXFObjectClass = new (...args: any[]) => OrdinalVDXFObject;
+export type OrdinalVDXFObjectClass = new (...args: any[]) => OrdinalVDXFObject<any>;
 export declare const getOrdinalVDXFObjectClassForType: (type: BigNumber) => OrdinalVDXFObjectClass;
-export declare class OrdinalVDXFObject extends SerializableEntityBase implements SerializableEntity {
+export declare class OrdinalVDXFObject<TData = BufferOrOrdinalVDXFObjectReservedData> extends SerializableEntityBase implements SerializableEntity {
     version: BigNumber;
     type: BigNumber;
     key?: string;
-    data?: BufferOrOrdinalVDXFObjectReservedData;
+    data?: TData;
     static VERSION_INVALID: import("bn.js");
     static VERSION_FIRST: import("bn.js");
     static VERSION_LAST: import("bn.js");
     static VERSION_CURRENT: import("bn.js");
-    constructor(request?: OrdinalVDXFObjectInterfaceTemplate<BufferOrOrdinalVDXFObjectReservedData>);
+    constructor(request?: OrdinalVDXFObjectInterfaceTemplate<TData>);
     isDefinedByVdxfKey(): boolean;
     isDefinedByTextVdxfKey(): boolean;
     isDefinedByIDOrCurrencyFQN(): boolean;

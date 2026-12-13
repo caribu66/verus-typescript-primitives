@@ -1,14 +1,16 @@
 import { OrdinalVDXFObjectReservedData } from "../../../constants/ordinals/types";
-import { SerializableDataEntity } from "../../../utils/types/SerializableEntity";
-import { OrdinalVDXFObject, OrdinalVDXFObjectDataClass, OrdinalVDXFObjectInterfaceTemplate } from "./OrdinalVDXFObject";
+import { SerializableDataEntity, SerializableEntity } from "../../../utils/types/SerializableEntity";
+import { OrdinalVDXFObject, OrdinalVDXFObjectInterfaceTemplate } from "./OrdinalVDXFObject";
 
-export class SerializableEntityOrdinalVDXFObject extends OrdinalVDXFObject implements SerializableDataEntity {
-  data: OrdinalVDXFObjectReservedData;
-  entity: OrdinalVDXFObjectDataClass;
+export class SerializableEntityOrdinalVDXFObject<
+  TData extends SerializableEntity = OrdinalVDXFObjectReservedData
+> extends OrdinalVDXFObject<TData> implements SerializableDataEntity {
+  data: TData;
+  entity: new (...args: any[]) => TData;
 
   constructor(
-    request: OrdinalVDXFObjectInterfaceTemplate<OrdinalVDXFObjectReservedData>,
-    entity: OrdinalVDXFObjectDataClass
+    request: OrdinalVDXFObjectInterfaceTemplate<TData>,
+    entity: new (...args: any[]) => TData
   ) {
     if (!request || !request.type) throw new Error("Expected request with data and type")
 

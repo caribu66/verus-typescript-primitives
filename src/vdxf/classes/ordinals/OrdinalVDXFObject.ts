@@ -38,7 +38,7 @@ export type OrdinalVDXFObjectInterface = OrdinalVDXFObjectInterfaceTemplate<Buff
 export type OrdinalVDXFObjectJson = OrdinalVDXFObjectJsonTemplate<StringOrOrdinalVDXFObjectReservedDataJson>;
 
 export type OrdinalVDXFObjectDataClass = new (...args: any[]) => OrdinalVDXFObjectReservedData;
-export type OrdinalVDXFObjectClass = new (...args: any[]) => OrdinalVDXFObject; 
+export type OrdinalVDXFObjectClass = new (...args: any[]) => OrdinalVDXFObject<any>;
 
 export const getOrdinalVDXFObjectClassForType = (type: BigNumber): OrdinalVDXFObjectClass => {
   if (OrdinalVDXFObjectOrdinalMap.isRecognizedOrdinal(type.toNumber())) {
@@ -57,11 +57,11 @@ export const getOrdinalVDXFObjectClassForType = (type: BigNumber): OrdinalVDXFOb
   else throw new Error("Unrecognized vdxf ordinal object type " + type.toNumber());
 }
 
-export class OrdinalVDXFObject extends SerializableEntityBase implements SerializableEntity {
+export class OrdinalVDXFObject<TData = BufferOrOrdinalVDXFObjectReservedData> extends SerializableEntityBase implements SerializableEntity {
   version: BigNumber;
   type: BigNumber;
   key?: string;
-  data?: BufferOrOrdinalVDXFObjectReservedData;
+  data?: TData;
 
   static VERSION_INVALID = new BN(0, 10)
   static VERSION_FIRST = new BN(1, 10)
@@ -69,7 +69,7 @@ export class OrdinalVDXFObject extends SerializableEntityBase implements Seriali
   static VERSION_CURRENT = new BN(1, 10)
 
   constructor(
-    request: OrdinalVDXFObjectInterfaceTemplate<BufferOrOrdinalVDXFObjectReservedData> = {
+    request: OrdinalVDXFObjectInterfaceTemplate<TData> = {
       type: DATA_DESCRIPTOR_VDXF_ORDINAL
     }
   ) {
@@ -80,7 +80,7 @@ export class OrdinalVDXFObject extends SerializableEntityBase implements Seriali
 
       if (request.data) {
         this.data = request.data;
-      } else this.data = Buffer.alloc(0);
+      } else this.data = Buffer.alloc(0) as unknown as TData;
     } else if (request.type == null) {
       this.type = DATA_DESCRIPTOR_VDXF_ORDINAL;
     } else {
@@ -210,7 +210,7 @@ export class OrdinalVDXFObject extends SerializableEntityBase implements Seriali
       type: this.type ? this.type.toString() : undefined,
       version: this.version ? this.version.toString() : undefined,
       vdxfkey: this.key,
-      data: this.data ? this.isDefinedByCustomKey() ? this.data.toString('hex') : (this.data as OrdinalVDXFObjectReservedData).toJson() : undefined
+      data: this.data ? this.isDefinedByCustomKey() ? (this.data as unknown as Buffer).toString('hex') : (this.data as OrdinalVDXFObjectReservedData).toJson() : undefined
     };
   }
 
